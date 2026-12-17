@@ -139,7 +139,7 @@
       // a click on a bubble or a theme name shows only that theme; a second click shows all again
       var themeOn = null, held = null;  // held: a paper whose card is open in the other pane
       var setTheme = function (k) {
-        if (pinned !== null) { pinned = null; pop.hidden = true; }
+        if (pinned !== null) { pinned = null; pop.hidden = true; moved = null; }
         held = null;
         themeOn = k;
         svg.classList.toggle("rmap-dim", k !== null);
@@ -350,7 +350,37 @@
         placePop(p);
       };
       pop.addEventListener("click", function (e) { e.stopPropagation(); });
+      // drag the card with the mouse to see the dots under it; it then stays where it was put, for the
+      // next paper too, until it is closed (touch screens scroll instead)
+      var moved = null;
+      pop.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0 || e.target.closest("a, button")) return;
+        var x0 = e.clientX, y0 = e.clientY, l0 = pop.offsetLeft, t0 = pop.offsetTop, on = false;
+        var move = function (m) {
+          var dx = m.clientX - x0, dy = m.clientY - y0;
+          if (!on) {
+            if (dx * dx + dy * dy < 16) return;  // a short wobble is still a click
+            on = true; pop.classList.add("rmap-drag");
+            var sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges();
+          }
+          m.preventDefault();
+          var w = popHost.getBoundingClientRect();
+          moved = [Math.max(0, Math.min(l0 + dx, w.width - pop.offsetWidth)), Math.max(0, Math.min(t0 + dy, w.height - 30))];
+          pop.style.left = moved[0] + "px"; pop.style.top = moved[1] + "px";
+        };
+        var up = function () {
+          window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+          if (!on) return;
+          pop.classList.remove("rmap-drag");
+          // the click that ends a drag must not close the card
+          var eat = function (c) { c.stopPropagation(); window.removeEventListener("click", eat, true); };
+          window.addEventListener("click", eat, true);
+          setTimeout(function () { window.removeEventListener("click", eat, true); }, 0);
+        };
+        window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+      });
       var placePop = function (p) {
+        if (moved) { pop.style.left = moved[0] + "px"; pop.style.top = moved[1] + "px"; return; }
         var r = svg.getBoundingClientRect(), w = popHost.getBoundingClientRect(), k = r.width / W;
         var x = r.left - w.left + (p.x + p.dx) * k, y = r.top - w.top + (p.y + p.dy) * k, pw = pop.offsetWidth, ph = pop.offsetHeight, gap = R * k + 14;
         // beside the dot if a side has room; otherwise above or below it
@@ -366,7 +396,7 @@
       };
       var closePop = function () {
         var was = pinned;
-        pinned = null; pop.hidden = true; unfocus();
+        pinned = null; pop.hidden = true; moved = null; unfocus();
         if (was !== null) others(function (q) { q.peerUnpin(); });
       };
 
