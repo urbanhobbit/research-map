@@ -10,9 +10,8 @@ The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and j
 papers it is linked to. Click it to open a card with the abstract. Click a bubble to show one theme.
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
-Live: [the example](https://teaching.yiqingxu.org/research-map/), and
-[the same papers with overlapping circles](https://teaching.yiqingxu.org/research-map/overlap/),
-where a paper can sit in two themes at once.
+See it live: [the example](https://teaching.yiqingxu.org/research-map/). Three options change the
+look; see [Options](#options).
 
 ## Make your own
 
@@ -50,20 +49,13 @@ div, a script in the header puts the map at the end of the page.
 `authors`, `year`, `venue`, `url` and `abstract`. Optional: `status: working` for a working paper
 (a hollow dot), a `handle` (a short label for a long title), a one-sentence `summary` to show on the
 card instead of the abstract, and an `image` for the card (a file in this repository, such as
-`images/mypaper.png`, or a web address). For a published paper, `posted:` gives the year it first
-came out as a working paper; pointing at the paper on the timeline then shows that year too, joined
-to the published dot. Put your `name` at the top; it is shown in bold in author
+`images/mypaper.png`, or a web address), and `posted:` (see [Options](#options)). Put your `name` at the top; it is shown in bold in author
 lists. The comments at the top of the file explain each field. Put a title in quotes if it contains a
 colon: `title: "Who Answers? Nonresponse Bias in Surveys"`.
 
 **`themes.yaml`** names your themes and lists the keys of the papers in each. Every paper goes into
 exactly one theme. Two to six themes read best; most scholars work in two or three areas. List
 related themes next to each other, since the map places them around a ring in that order.
-
-If some papers belong to two themes, set `layout: overlap` in `themes.yaml`. The themes are then
-drawn as two or three overlapping circles. List such a paper under `papers:` of its home theme, which
-sets its color, and under `also:` of the other theme; it then sits where the two circles overlap.
-[`examples/overlap-themes.yaml`](examples/overlap-themes.yaml) does this for the example papers.
 
 The themes are yours to choose: they say how you see your own work, which no algorithm knows. If
 you want a first draft, give `papers.yaml` to an AI assistant with a request like this, then rename
@@ -72,6 +64,54 @@ and move papers until the groups feel right:
 > Here are my papers. Suggest two or three themes that describe my research, with short names a
 > reader outside my field would understand. Put each paper in exactly one theme. Answer in the
 > format of themes.yaml.
+
+## Options
+
+Three settings change how the map looks. Each is off unless you turn it on, and each has a live
+example built from the same made-up papers.
+
+| Option | Where | What it does | Example |
+|---|---|---|---|
+| `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/overlap/) · [file](examples/overlap-themes.yaml) |
+| `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/beside/) · [file](examples/beside-themes.yaml) |
+| `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
+
+### Overlapping circles: `layout: overlap`
+
+![Three overlapping circles; papers in two themes sit where the circles overlap](assets/option-overlap.png)
+
+With `layout: overlap`, two or three themes are drawn as overlapping circles. A paper that belongs to
+two themes is listed under `papers:` of its home theme, which sets its color and its row on the
+timeline, and under `also:` of the other theme. It then sits where the two circles overlap, and its
+card names both themes. The circles are sized so each overlap holds its papers.
+
+```yaml
+layout: overlap
+themes:
+  - name: Survey methods
+    papers: [placeholder2025weighting, placeholder2023list]
+    also: [placeholder2022validated]          # its home theme is Elections and turnout
+  - name: Elections and turnout
+    papers: [placeholder2022validated, placeholder2020wait]
+```
+
+### Map and timeline side by side: `timeline: beside`
+
+![The map on the left and the timeline on the right; the paper pointed at is lit up in both](assets/option-beside.png)
+
+With `timeline: beside`, a wide screen shows the map and the timeline next to each other instead of
+the Map · Timeline switch. Pointing at a paper in either one lights it up in both, and a click on a
+theme filters both. Where both do not fit (a narrow column, a phone), the map switches to the
+timeline as usual. It works with either layout.
+
+### Working-paper years: `posted:`
+
+![The timeline: a dashed dot at 2022 joined by an arc to the paper published in 2025](assets/option-posted.png)
+
+`posted: 2022` on a published paper gives the year it first came out as a working paper. Pointing at
+the paper on the timeline then shows that year too, as a dashed dot joined to the published one, and
+its card says "Working paper 2022 → published 2025". Three papers in the example's `papers.yaml`
+have it.
 
 ## How papers are linked
 

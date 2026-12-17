@@ -7,6 +7,8 @@
 .rmap a { color: var(--rmap-link); text-decoration: none; }
 .rmap a:hover { text-decoration: underline; }
 .rmap-wrap { position: relative; }
+.rmap-row { position: relative; display: flex; align-items: center; gap: 28px; }  /* timeline: beside */
+.rmap-row > .rmap-wrap { min-width: 0; }
 .rmap-svg { width: 100%; height: auto; display: block; overflow: visible; margin: 0 auto; }
 .rmap-key { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; color: var(--rmap-muted); font-size: 13px; margin: 6px 0 0; }
 .rmap-views a.rmap-on { color: var(--rmap-ink); font-weight: 600; }

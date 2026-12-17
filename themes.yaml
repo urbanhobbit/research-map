@@ -11,7 +11,10 @@
 #         overlap draws two or three themes as overlapping circles. A paper listed under also: of a
 #         second theme sits where the two circles overlap; its home theme (where it is under papers:)
 #         sets its color. See examples/overlap-themes.yaml.
+# timeline: switch (the default): Map and Timeline links swap the two views.
+#           beside: on a wide screen, the map and the timeline sit side by side.
 layout: bubbles
+timeline: switch
 
 themes:
   - name: Survey methods

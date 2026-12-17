@@ -26,8 +26,9 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python build.py
-      # the same papers drawn with layout: overlap, at <your site>/overlap/ (delete this line if you like)
+      # the same papers with the options, at <your site>/overlap/ and /beside/ (delete these if you like)
       - run: python build.py --themes examples/overlap-themes.yaml --out site/overlap
+      - run: python build.py --themes examples/beside-themes.yaml --out site/beside
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

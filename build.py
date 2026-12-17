@@ -14,7 +14,8 @@ Links between papers come from the words their titles and abstracts share (TF-ID
 similarity: each paper's three closest papers, if close enough). themes.yaml can cut a link or
 add one by hand. The layout is computed here, once, so every visitor sees the same picture.
 themes.yaml picks one of two layouts: bubbles (each theme its own bubble) or overlap (two or three
-overlapping circles, so a paper can sit in two themes at once).
+overlapping circles, so a paper can sit in two themes at once), and with timeline: beside also lays out
+the map and a compact timeline side by side.
 """
 import argparse
 import json
@@ -559,11 +560,11 @@ def split(out, papers):
     return [out[i] for i in range(n)], [[i] + out[n + i] for i in range(n) if n + i in out]
 
 
-def timeline(papers, themes, W, H, step=19):
+def timeline(papers, themes, W, H, step=19, right=40):
     """A lane per theme (its name in the left margin), a column per year; papers of the same theme and
     year sit in a small grid."""
     left = 46 + 7 * max(len(t["name"]) for t in themes)
-    right, top = 40, 8
+    top = 8
     ent = entries(papers)
     y0, y1 = min(e[1] for e in ent), max(e[1] for e in ent)
     span = max(y1 - y0, 1)
@@ -687,6 +688,19 @@ def main():
         W, pos = fit_width(pos, labels, halos, 320, 720)
     tpos, ghost, axis, Ht = timeline_tall(papers, themes, W)
     tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
+    layouts = dict(wide=wide, tall=tall)
+    # timeline: beside puts the map and a compact timeline side by side on a wide screen
+    view = str(tdoc.get("timeline") or "switch").strip().lower()
+    if view not in ("switch", "beside"):
+        fail(f"themes.yaml: timeline should be switch or beside, not {tdoc.get('timeline')!r}")
+    if view == "beside":
+        # overlapping circles: names above and below the circles (as on a phone), which takes less width
+        pos, labels, halos, H = venn(papers, themes, tall=True) if overlap else bubbles(papers, themes, E, W=1000)
+        W, pos = fit_width(pos, labels, halos, 280, 1200)
+        Wt = 46 + 7 * max(len(t["name"]) for t in themes) + 14 + 30 * (max(ys) - min(ys) + 1)
+        tpos, ghost, axis, Ht = timeline(papers, themes, Wt, min(H, 70 * len(themes) + 58), right=14)
+        layouts["beside"] = dict(map=dict(W=W, H=H, map=pos, labels=labels, halos=halos),
+                                 time=dict(W=Wt, H=Ht, time=tpos, ghost=ghost, axis=axis))
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -706,7 +720,7 @@ def main():
         p["image"] = rel
         images.append((src, rel))
     data = dict(
-        owner=pdoc.get("name") or "", style=layout, layouts=dict(wide=wide, tall=tall),
+        owner=pdoc.get("name") or "", style=layout, layouts=layouts,
         themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
         papers=[dict(
