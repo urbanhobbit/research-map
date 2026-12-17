@@ -8,7 +8,7 @@ hangs together and click through to any paper.
 
 The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and journals. Point at a dot to see its title and the
 papers it is linked to. Click it to open a card with the abstract. Click a bubble to show one theme.
-**Timeline** lays the same papers out by year. On a phone, the map becomes a list by theme.
+**Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
 ## Make your own
 

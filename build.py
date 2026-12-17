@@ -210,11 +210,11 @@ def links(papers, tdoc):
 
 # --- layout ---------------------------------------------------------------------------------------
 
-def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56):
+def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56, tall=False):
     """Each theme a bubble whose area grows with its number of papers, its dots packed inside. The bubbles
     start on a ring in the order of themes.yaml (so list related themes next to each other), lean toward
     the themes they share links with, and never overlap. A dot linked to another theme sits on the side
-    of its bubble that faces that theme."""
+    of its bubble that faces that theme. tall=True turns the ring on its side for narrow screens."""
     nt, th = len(themes), [p["theme"] for p in papers]
     cnt = [th.count(t) for t in range(nt)]
     rb = [g * grow * math.sqrt(c) + dot + pad for c in cnt]
@@ -226,7 +226,11 @@ def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56):
     # starting places: a ring with a flat top (2 themes: side by side; 3: two above, one below; ...)
     ang = [math.radians(-90 - 180 / nt + 360 * t / nt) for t in range(nt)] if nt > 1 else [0.0]
     ring = 0 if nt == 1 else (2 * max(rb) + 70) / (2 * math.sin(math.pi / nt))
-    S0 = [[W / 2 + ring * math.cos(a), H / 2 + 0.8 * ring * math.sin(a)] for a in ang]
+    if tall:  # the same ring, transposed: what was across is now down
+        S0 = [[W / 2 + 0.8 * ring * math.sin(a), H / 2 + ring * math.cos(a)] for a in ang]
+    else:
+        S0 = [[W / 2 + ring * math.cos(a), H / 2 + 0.8 * ring * math.sin(a)] for a in ang]
+    room = 34 if tall else 16  # tall: room between stacked bubbles for a name
     C = [c[:] for c in S0]
     for _ in range(1500):
         F = [[0.06 * (S0[a][0] - C[a][0]), 0.06 * (S0[a][1] - C[a][1])] for a in range(nt)]
@@ -238,15 +242,16 @@ def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56):
                 dist = math.hypot(dx, dy) or 1e-6
                 F[a][0] += 0.0003 * Wt[a][b] * dx
                 F[a][1] += 0.0003 * Wt[a][b] * dy
-                over = rb[a] + rb[b] + 16 - dist
+                over = rb[a] + rb[b] + room - dist
                 if over > 0:
                     F[a][0] -= 0.5 * over * dx / dist
                     F[a][1] -= 0.5 * over * dy / dist
         for a in range(nt):
             C[a][0] += F[a][0]
             C[a][1] += F[a][1]
-    for a in range(nt):  # inside the box
-        C[a][0] = min(max(C[a][0], rb[a] + 8), W - rb[a] - 8)
+    if not tall:  # inside the box (the tall box is sized to fit afterwards)
+        for a in range(nt):
+            C[a][0] = min(max(C[a][0], rb[a] + 8), W - rb[a] - 8)
     # dots inside each bubble
     rng = random.Random(5)
     P = [[C[t][0] + rng.gauss(0, 6), C[t][1] + rng.gauss(0, 6)] for t in th]
@@ -300,26 +305,56 @@ def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56):
                 P[i] = [C[t][0] + dx / r * lim, C[t][1] + dy / r * lim]
         if not moved:
             break
-    # theme names: above a bubble in the top half of the ring, below it in the bottom half
+    # theme names
     labels = []
     for t in range(nt):
         size = round(min(16.5, 12.5 + 0.36 * cnt[t]), 1)
         name = themes[t]["name"]
-        if len(name) > 22:  # two lines, split at the space nearest the middle
+        if len(name) > (16 if tall else 22):  # two lines, split at the space nearest the middle
             cut = min((i for i, ch in enumerate(name) if ch == " "), key=lambda i: abs(i - len(name) / 2), default=None)
             lines = [name[:cut], name[cut + 1:]] if cut else [name]
         else:
             lines = [name]
         lh, w = size * 1.15, max(len(s) for s in lines) * size * 0.56
-        if nt > 2 and abs(math.cos(ang[t])) > 0.9:  # a bubble at the side of the ring: its name outside it
+        if not tall and nt > 2 and abs(math.cos(ang[t])) > 0.9:  # a bubble at the side of the ring: its name outside it
             right = math.cos(ang[t]) > 0
             x = C[t][0] + (rb[t] + 10 if right else -rb[t] - 10)
             y = C[t][1] - (len(lines) - 1) * lh / 2 + size * 0.35
             labels.append(dict(x=round(x, 1), y=round(y, 1), size=size, lines=lines, w=round(w), anchor="start" if right else "end"))
             continue
-        up = math.sin(ang[t]) < 1e-9
+        # wide: above a bubble in the top half of the ring, below one in the bottom half; tall: the same
+        # on the turned ring, so a lower bubble's name sits under it, clear of the link that comes from above
+        up = (nt == 1 or math.cos(ang[t]) < 1e-9) if tall else math.sin(ang[t]) < 1e-9
         y = C[t][1] - rb[t] - 8 - (len(lines) - 1) * lh if up else C[t][1] + rb[t] + size + 2
-        labels.append(dict(x=round(C[t][0], 1), y=round(y, 1), size=size, lines=lines, w=round(w), anchor="middle"))
+        x, anchor = C[t][0], "middle"
+        if tall and nt > 2 and abs(math.sin(ang[t])) > 0.9:  # a bubble at the side: its name leans outward,
+            right = math.sin(ang[t]) > 0                      # on two lines if it is wider than the bubble
+            x, anchor = (C[t][0] + rb[t] - 4, "end") if right else (C[t][0] - rb[t] + 4, "start")
+            if w > 1.6 * rb[t] and " " in name:
+                per, wrapped, line = max(8, int(1.6 * rb[t] / (size * 0.56))), [], ""
+                for word in name.split():
+                    if line and len(line) + 1 + len(word) > per:
+                        wrapped.append(line)
+                        line = word
+                    else:
+                        line = (line + " " + word).strip()
+                wrapped.append(line)
+                if up:  # the last line stays just above the bubble
+                    y -= (len(wrapped) - len(lines)) * lh
+                lines = wrapped
+                w = max(len(s) for s in lines) * size * 0.56
+        lb = dict(x=round(x, 1), y=round(y, 1), size=size, lines=lines, w=round(w), anchor=anchor)
+        # a name that would sit on another bubble moves away from its own bubble until it is clear
+        def hits(lb):
+            x0 = lb["x"] - lb["w"] / 2 if lb["anchor"] == "middle" else lb["x"] if lb["anchor"] == "start" else lb["x"] - lb["w"]
+            y0, y1 = lb["y"] - lb["size"], lb["y"] + (len(lb["lines"]) - 1) * lh + 3
+            return any(math.hypot(min(max(C[j][0], x0), x0 + lb["w"]) - C[j][0], min(max(C[j][1], y0), y1) - C[j][1]) < rb[j] + 2
+                       for j in range(nt) if j != t)
+        for _ in range(30):
+            if not hits(lb):
+                break
+            lb["y"] = round(lb["y"] + (-2 if up else 2), 1)
+        labels.append(lb)
     # trim the box to what is drawn
     top = min(min(l["y"] - l["size"] for l in labels), min(C[t][1] - rb[t] for t in range(nt))) - 8
     bottom = max(max(l["y"] + (len(l["lines"]) - 1) * l["size"] * 1.15 for l in labels),
@@ -358,6 +393,58 @@ def timeline(papers, themes, W, H, step=19):
     return out, dict(left=left, right=right, top=top, lane=round(lane, 1), y0=y0, y1=y1), int(top + len(themes) * lane + 50)
 
 
+def timeline_tall(papers, themes, W, step=19):
+    """The timeline turned on its side for narrow screens: a column per theme (its name on top), a row
+    per year (years down the left side); papers of the same theme and year sit side by side."""
+    left, right = 44, 6
+    nt = len(themes)
+    colw = (W - left - right) / nt
+    # column heads: small enough that the longest word fits its column, then wrapped to the column
+    longest = max(len(w) for t in themes for w in t["name"].split())
+    fs = round(min(12.5, max(8.5, (colw - 6) / (0.6 * longest))), 1)
+    per = max(4, int((colw - 6) // (fs * 0.55)))
+    names = []
+    for t in themes:
+        lines, line = [], ""
+        for word in t["name"].split():
+            if line and len(line) + 1 + len(word) > per:
+                lines.append(line)
+                line = word
+            else:
+                line = (line + " " + word).strip()
+        names.append(lines + [line])
+    top = 16 + round(fs * 1.2) * (max(len(n) for n in names) - 1) + 18
+    y0, y1 = min(p["ynum"] for p in papers), max(p["ynum"] for p in papers)
+    cells, out = {}, [None] * len(papers)
+    for i, p in sorted(enumerate(papers), key=lambda ip: ip[1]["key"]):
+        cells.setdefault((p["theme"], p["ynum"]), []).append(i)
+    fit = max(1, int((colw - 8) // step))
+    rows = max(-(-len(idx) // fit) for idx in cells.values())
+    yh = max(26, rows * step + 8)
+    for (t, yr), idx in cells.items():
+        cx, cy = left + (t + 0.5) * colw, top + (yr - y0 + 0.5) * yh
+        cols = min(len(idx), fit)
+        nr = -(-len(idx) // cols)
+        for m, i in enumerate(idx):
+            r, c = divmod(m, cols)
+            out[i] = [round(cx + (c - (cols - 1) / 2) * step, 1), round(cy + (r - (nr - 1) / 2) * step, 1)]
+    axis = dict(tall=True, left=left, top=top, colw=round(colw, 1), yh=yh, y0=y0, y1=y1, names=names, fs=fs)
+    return out, axis, int(top + (y1 - y0 + 1) * yh + 10)
+
+
+def fit_width(pos, labels, halos, lo, hi, need=0):
+    """Center what is drawn in a box just wide enough for it (between lo and hi, and at least need)."""
+    ext = [(l["x"] - l["w"] / 2, l["x"] + l["w"] / 2) if l["anchor"] == "middle" else
+           (l["x"], l["x"] + l["w"]) if l["anchor"] == "start" else (l["x"] - l["w"], l["x"]) for l in labels]
+    x0 = min(min(h["x"] - h["r"] for h in halos), min(e[0] for e in ext)) - 6
+    x1 = max(max(h["x"] + h["r"] for h in halos), max(e[1] for e in ext)) + 6
+    W = int(min(hi, max(lo, x1 - x0 + (80 if lo >= 600 else 16), need)))
+    dx = W / 2 - (x0 + x1) / 2
+    for o in labels + halos:
+        o["x"] = round(o["x"] + dx, 1)
+    return W, [[round(x + dx, 1), y] for x, y in pos]
+
+
 # --- output ---------------------------------------------------------------------------------------
 
 def trim(s, words=70):
@@ -374,23 +461,20 @@ def main():
 
     pdoc, tdoc, papers, themes = load(args.papers, args.themes)
     E = links(papers, tdoc)
-    W = 1000
-    pos, labels, halos, H = bubbles(papers, themes, E, W=W)
-    # fit the box to what is drawn, but leave the timeline room for every year
-    ext = [(l["x"] - l["w"] / 2, l["x"] + l["w"] / 2) if l["anchor"] == "middle" else
-           (l["x"], l["x"] + l["w"]) if l["anchor"] == "start" else (l["x"] - l["w"], l["x"]) for l in labels]
-    x0 = min(min(h["x"] - h["r"] for h in halos), min(e[0] for e in ext)) - 6
-    x1 = max(max(h["x"] + h["r"] for h in halos), max(e[1] for e in ext)) + 6
+    # wide screens: fit the box to what is drawn, but leave the timeline room for every year
+    pos, labels, halos, H = bubbles(papers, themes, E, W=1000)
     years = max(p["ynum"] for p in papers) - min(p["ynum"] for p in papers) + 1
     need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * years
-    W = int(min(1600, max(600, x1 - x0 + 80, need)))
-    dx = W / 2 - (x0 + x1) / 2
-    pos = [[round(x + dx, 1), y] for x, y in pos]
-    for o in labels + halos:
-        o["x"] = round(o["x"] + dx, 1)
+    W, pos = fit_width(pos, labels, halos, 600, 1600, need)
     H = max(H, 70 * len(themes) + 60)
     tpos, axis, Ht = timeline(papers, themes, W, H)
     H = max(H, Ht)
+    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, labels=labels, halos=halos, axis=axis)
+    # narrow screens: the same map turned on its side
+    pos, labels, halos, H = bubbles(papers, themes, E, W=440, H=900, tall=True)
+    W, pos = fit_width(pos, labels, halos, 320, 720)
+    tpos, axis, Ht = timeline_tall(papers, themes, W)
+    tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, labels=labels, halos=halos, axis=axis)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -410,14 +494,14 @@ def main():
         p["image"] = rel
         images.append((src, rel))
     data = dict(
-        W=W, H=H, owner=pdoc.get("name") or "", axis=axis, labels=labels, halos=halos,
+        owner=pdoc.get("name") or "", layouts=dict(wide=wide, tall=tall),
         themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
         papers=[dict(
             t=plain(p["title"]), h=plain(p.get("handle")), a=[str(x) for x in p.get("authors") or []],
             v=plain(p.get("venue")), y=p["ylabel"], w=str(p.get("status", "published")).lower().startswith("work"),
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
-            th=p["theme"], m=pos[i], tm=tpos[i]) for i, p in enumerate(papers)],
+            th=p["theme"]) for i, p in enumerate(papers)],
         links=E,
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
