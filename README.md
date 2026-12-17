@@ -7,7 +7,7 @@ hangs together and click through to any paper.
 ![A research map: a paper's card dragged aside to show its links, then the overlapping circles and the side-by-side views](assets/demo.gif)
 
 The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and journals. Point at a dot to see its title and the
-papers it is linked to. Click it to open a card with the abstract; drag the card aside to see the dots under it. Click a bubble to show one theme.
+papers it is linked to. Click it to open a card with the abstract; drag the card aside to see the dots under it. Click a bubble to show one theme. Drag a dot, or a bubble's empty space, to move it around; it glides back when you let go.
 On a touch screen, tap a dot for its card, and drag the card aside with a finger. To point without tapping, hold a finger on the map for a moment and slide it over the dots. Hold a finger on a dot, or on a theme circle's empty space, to pick it up and move it around; it glides back when you let go.
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
@@ -136,6 +136,13 @@ python3 build.py
 Then open `site/index.html` in a browser. `build.py` writes `site/research-map.js` (the map) and
 `site/index.html` (a page that shows it). To change the colors or fonts of the map, edit
 `src/map.css`; to change the page around it, edit `src/page.html`.
+
+## Versions
+
+`python3 build.py --version` prints the version you have, and the first line of `site/research-map.js`
+names it too. [CHANGELOG.md](CHANGELOG.md) lists what each version changed; each one is also a
+[release](https://github.com/xuyiqing/research-map/releases). To update, copy the new `build.py` and
+`src/` into your copy (or `git pull`), keep your `papers.yaml` and `themes.yaml`, and build again.
 
 ## Credits
 

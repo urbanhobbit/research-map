@@ -29,6 +29,7 @@
 .rmap-venn .rmap-halo { fill-opacity: .1; stroke-opacity: .35; stroke-width: 1.2; }
 .rmap-venn .rmap-halo:hover { fill-opacity: .17; }
 .rmap-halo.rmap-held, .rmap-venn .rmap-halo.rmap-held { fill-opacity: .22; }
+.rmap-svg.rmap-grabbing, .rmap-svg.rmap-grabbing * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
 /* the year a published paper first came out (posted:), shown on the timeline while you point at it */
 .rmap-ghost { pointer-events: none; }
 .rmap-ghost path { fill: none; stroke-width: 1.8; stroke-opacity: .8; }
