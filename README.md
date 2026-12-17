@@ -1,0 +1,90 @@
+# research-map
+
+A map of your papers for your website. Each paper is a dot. You sort your papers into a few themes,
+and each theme is a bubble. Papers on related topics are linked, so a reader can see how your work
+hangs together and click through to any paper.
+
+![A research map: three themes, a paper's card, and the timeline view](assets/demo.gif)
+
+The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and journals. Point at a dot to see its title and the
+papers it is linked to. Click it to open a card with the abstract. Click a bubble to show one theme.
+**Timeline** lays the same papers out by year. On a phone, the map becomes a list by theme.
+
+## Make your own
+
+You need a GitHub account. Nothing to install.
+
+1. Click **Use this template** (top right) to make your own copy of this repository.
+2. In your copy, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Edit two files in the browser (click the file, then the pencil):
+   - `papers.yaml`: your papers (title, authors, year, venue, link, abstract).
+   - `themes.yaml`: your themes, and which papers go in each.
+
+Each time you save a change, GitHub rebuilds the map within a minute or two. It appears at
+`https://<your-username>.github.io/<repository-name>/`. If a file has a mistake, the build stops,
+and the **Actions** tab says what to fix (for example, "these papers have no theme yet: ...").
+
+## Put it on your own website
+
+Add this line where you want the map:
+
+```html
+<script src="https://<your-username>.github.io/<repository-name>/research-map.js"></script>
+```
+
+That one file holds the map, its data and its styles. It takes the width of the space it sits in,
+uses your site's font, and does not change anything else on the page. It works on any site that lets
+you add a script tag: Hugo, Jekyll, Quarto, a self-hosted WordPress, or plain HTML.
+
+If your site only lets you add scripts in one place (for example the page header), put the script
+there and add an empty `<div data-research-map></div>` where the map should appear. Without that
+div, a script in the header puts the map at the end of the page.
+
+## The two files
+
+**`papers.yaml`** lists your papers. Each needs a `key` (a short id of your choice), `title`,
+`authors`, `year`, `venue`, `url` and `abstract`. Optional: `status: working` for a working paper
+(a hollow dot), a `handle` (a short label for a long title), a one-sentence `summary` to show on the
+card instead of the abstract, and an `image` for the card (a file in this repository, such as
+`images/mypaper.png`, or a web address). Put your `name` at the top; it is shown in bold in author
+lists. The comments at the top of the file explain each field. Put a title in quotes if it contains a
+colon: `title: "Who Answers? Nonresponse Bias in Surveys"`.
+
+**`themes.yaml`** names your themes and lists the keys of the papers in each. Every paper goes into
+exactly one theme. Two to six themes read best; most scholars work in two or three areas. List
+related themes next to each other, since the map places them around a ring in that order.
+
+The themes are yours to choose: they say how you see your own work, which no algorithm knows. If
+you want a first draft, give `papers.yaml` to an AI assistant with a request like this, then rename
+and move papers until the groups feel right:
+
+> Here are my papers. Suggest two or three themes that describe my research, with short names a
+> reader outside my field would understand. Put each paper in exactly one theme. Answer in the
+> format of themes.yaml.
+
+## How papers are linked
+
+Two papers are linked when their titles and abstracts use the same distinctive words. Each paper is
+linked to its three closest papers, if they are close enough. (The measure is TF-IDF cosine
+similarity, which weighs words by how rare they are across your papers.)
+
+Words can mislead, so `themes.yaml` lets you fix links by hand:
+
+- `cut:` removes a link between two papers that share words but not a topic.
+- `add:` links two papers that belong together though their words differ.
+- `ignore_words:` lists words so common in your field that they say nothing about topic.
+
+## Build it on your computer
+
+```bash
+pip install pyyaml
+python3 build.py
+```
+
+Then open `site/index.html` in a browser. `build.py` writes `site/research-map.js` (the map) and
+`site/index.html` (a page that shows it). To change the colors or fonts of the map, edit
+`src/map.css`; to change the page around it, edit `src/page.html`.
+
+## Credits
+
+Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. MIT license.
