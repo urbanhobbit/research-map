@@ -5,6 +5,13 @@
 #   name     the theme's name, shown on the map
 #   color    optional; a default color is used if you leave it out
 #   papers   the keys of its papers (from papers.yaml)
+#   also     optional, with layout: overlap only: papers from another theme that belong here too
+#
+# layout: bubbles (the default) draws each theme as its own bubble.
+#         overlap draws two or three themes as overlapping circles. A paper listed under also: of a
+#         second theme sits where the two circles overlap; its home theme (where it is under papers:)
+#         sets its color. See examples/overlap-themes.yaml.
+layout: bubbles
 
 themes:
   - name: Survey methods

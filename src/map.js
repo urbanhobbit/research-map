@@ -2,7 +2,8 @@
 // file (the two placeholders below) and writes the result to site/research-map.js.
 // Each theme is a bubble and each paper a dot (filled: published; hollow: working paper). Pointing at a
 // dot shows its title and the papers it is linked to; clicking it opens a card. Clicking a bubble or a
-// theme name shows only that theme. Map / Timeline switches the view. A narrow screen (a phone) gets the
+// theme name shows only that theme. Map / Timeline switches the view. With layout: overlap the bubbles
+// are overlapping circles, and a paper in two themes sits where they overlap. A narrow screen (a phone) gets the
 // same map turned on its side: themes stacked down the page, years running down the timeline.
 (function () {
   var D = /*DATA*/null, CSS = /*CSS*/"";
@@ -47,10 +48,12 @@
     var render = function (mode) {
       var L = D.layouts[mode], W = L.W, H = L.H;
 
+      var venn = D.style === "overlap";
       var count = T.map(function () { return 0; });
       var P = D.papers.map(function (f) {
-        count[f.th]++;
-        return { f: f, theme: f.th, nb: {} };
+        var ts = f.ts || [f.th];  // every theme the paper is in; f.th, its home theme, sets its color
+        ts.forEach(function (k) { count[k]++; });
+        return { f: f, theme: f.th, ts: ts, nb: {} };
       });
       P.forEach(function (p, i) { p.m = L.map[i]; p.tm = L.time[i]; p.x = p.m[0]; p.y = p.m[1]; });
 
@@ -61,6 +64,7 @@
         '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a> \u00b7 <a href="#" data-mv="time">Timeline</a></span></p>';
       var svg = box.querySelector("svg"), pop = box.querySelector(".rmap-pop"), wrap = box.querySelector(".rmap-wrap");
       svg.style.maxWidth = Math.round(W * 1.3) + "px";  // a small map is not blown up past 1.3 times its size
+      if (venn) svg.classList.add("rmap-venn");
 
       var byLine = function (f) {
         return f.a.map(function (a) { return a === D.owner ? "<b>" + esc(a) + "</b>" : esc(a); }).join(", ");
@@ -92,7 +96,8 @@
       }
 
       var haloG = el("g", { class: "rmap-halos" }, svg), bandG = el("g", { class: "rmap-bands" }, svg);
-      var linkG = el("g", {}, svg), labelG = el("g", {}, svg), nodeG = el("g", {}, svg), hoverG = el("g", {}, svg);
+      var linkG = el("g", {}, svg), labelG = el("g", {}, svg), ghostG = el("g", { class: "rmap-ghost" }, svg);
+      var nodeG = el("g", {}, svg), hoverG = el("g", {}, svg);
 
       var tapNearest = function (ev) {
         var m = svg.getScreenCTM(); if (!m) return false;
@@ -110,11 +115,11 @@
         closePop();
         themeOn = themeOn === k ? null : k;
         svg.classList.toggle("rmap-dim", themeOn !== null);
-        P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.theme === themeOn); });
+        P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.ts.indexOf(themeOn) >= 0); });
         labels.forEach(function (e, j) { e.classList.toggle("rmap-on", j === themeOn); });
       };
       L.halos.forEach(function (h, k) {
-        var c = el("circle", { class: "rmap-halo", cx: h.x, cy: h.y, r: h.r, style: "fill:" + T[k].color }, haloG);
+        var c = el("circle", { class: "rmap-halo", cx: h.x, cy: h.y, r: h.r, style: "fill:" + T[k].color + ";stroke:" + T[k].color }, haloG);
         el("title", {}, c).textContent = T[k].name + ": " + count[k] + (count[k] === 1 ? " paper" : " papers");
         c.addEventListener("click", function (ev) {
           ev.stopPropagation();
@@ -125,7 +130,7 @@
       // one soft band per pair of linked themes, thicker for more links; paper-to-paper lines show only for
       // the paper you point at
       var pair = {};
-      D.links.forEach(function (l) {
+      if (!venn) D.links.forEach(function (l) {  // overlapping circles need no bands
         var a = P[l[0]], b = P[l[1]];
         if (a.theme === b.theme) return;
         var k = Math.min(a.theme, b.theme) + "-" + Math.max(a.theme, b.theme);
@@ -264,9 +269,26 @@
         P.forEach(function (q, j) { q.g.classList.toggle("rmap-on", j === i || p.nb[j] !== undefined); });
         links.forEach(function (l) { l.e.classList.toggle("rmap-on", l.a === i || l.b === i); });
         hoverLabel(p);
+        showPosted(i);
+      };
+      // on the timeline, a published paper with posted: also shows the year it first came out (a hollow
+      // dot in a slot kept free for it), joined to the published dot by a curve
+      var G = {};
+      (L.ghost || []).forEach(function (g) { G[g[0]] = [g[1], g[2]]; });
+      var showPosted = function (i) {
+        ghostG.textContent = "";
+        var g = G[i], p = P[i];
+        if (!g || !svg.classList.contains("rmap-time")) return;
+        // an arc that bows over the dots between the two years (to the left of them on the tall timeline)
+        var c = T[p.theme].color, x = p.tm[0], y = p.tm[1];
+        var bow = Math.min(0.22 * Math.hypot(x - g[0], y - g[1]) + 8, A.tall ? 0.45 * A.colw : 0.45 * A.lane);
+        var d = "M" + g[0] + "," + g[1] + " Q" + (A.tall ? Math.min(g[0], x) - 2 * bow + "," + (g[1] + y) / 2
+                                                          : (g[0] + x) / 2 + "," + (Math.min(g[1], y) - 2 * bow)) + " " + x + "," + y;
+        el("path", { d: d, style: "stroke:" + c }, ghostG);
+        el("circle", { cx: g[0], cy: g[1], r: R, style: "stroke:" + c }, ghostG);
       };
       var unfocus = function () {
-        hoverG.textContent = "";
+        hoverG.textContent = ""; ghostG.textContent = "";
         svg.classList.remove("rmap-dim");
         P.forEach(function (p) { p.g.classList.remove("rmap-on"); });
         links.forEach(function (l) { l.e.classList.remove("rmap-on"); });
@@ -274,15 +296,16 @@
 
       // the card: opens beside the dot, inside the map's box, never over the dot
       var openPop = function (i) {
-        var p = P[i], f = p.f, th = T[p.theme], u = safeUrl(f.u), img = safeUrl(f.f);
+        var p = P[i], f = p.f, u = safeUrl(f.u), img = safeUrl(f.f);
         if (themeOn !== null) { themeOn = null; labels.forEach(function (e) { e.classList.remove("rmap-on"); }); }
         pinned = i; focus(i);
         pop.innerHTML =
           '<button type="button" class="rmap-x" aria-label="Close">\u00d7</button>' +
           '<div class="rmap-head">' + (img ? '<img src="' + esc(/^(https?:|\/)/i.test(img) ? img : here + img) + '" alt="">' : "") +
-          '<div><span class="rmap-tag" style="color:' + esc(th.color) + '">' + esc(th.name) + "</span>" +
+          '<div><span class="rmap-tag">' + p.ts.map(function (k) { return '<span style="color:' + esc(T[k].color) + '">' + esc(T[k].name) + "</span>"; }).join(" \u00b7 ") + "</span>" +
           (u ? '<a class="rmap-t" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(f.t) + "</a>" : '<span class="rmap-t">' + esc(f.t) + "</span>") +
-          '<div class="rmap-au">' + byLine(f) + '</div><div class="rmap-ve"><em>' + esc(f.v) + "</em>" + yearOf(f) + "</div></div></div>" +
+          '<div class="rmap-au">' + byLine(f) + '</div><div class="rmap-ve"><em>' + esc(f.v) + "</em>" + yearOf(f) + "</div>" +
+          (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") + "</div></div>" +
           (f.s ? '<p class="rmap-s">' + esc(f.s) + "</p>" : f.ab ? '<p class="rmap-ab">' + esc(f.ab) + "</p>" : "") +
           (u ? '<p class="rmap-go"><a href="' + esc(u) + '" target="_blank" rel="noopener">Read the paper \u2197</a></p>' : "");
         pop.hidden = false;

@@ -10,6 +10,10 @@ The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and j
 papers it is linked to. Click it to open a card with the abstract. Click a bubble to show one theme.
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
+Live: [the example](https://teaching.yiqingxu.org/research-map/), and
+[the same papers with overlapping circles](https://teaching.yiqingxu.org/research-map/overlap/),
+where a paper can sit in two themes at once.
+
 ## Make your own
 
 You need a GitHub account. Nothing to install.
@@ -46,13 +50,20 @@ div, a script in the header puts the map at the end of the page.
 `authors`, `year`, `venue`, `url` and `abstract`. Optional: `status: working` for a working paper
 (a hollow dot), a `handle` (a short label for a long title), a one-sentence `summary` to show on the
 card instead of the abstract, and an `image` for the card (a file in this repository, such as
-`images/mypaper.png`, or a web address). Put your `name` at the top; it is shown in bold in author
+`images/mypaper.png`, or a web address). For a published paper, `posted:` gives the year it first
+came out as a working paper; pointing at the paper on the timeline then shows that year too, joined
+to the published dot. Put your `name` at the top; it is shown in bold in author
 lists. The comments at the top of the file explain each field. Put a title in quotes if it contains a
 colon: `title: "Who Answers? Nonresponse Bias in Surveys"`.
 
 **`themes.yaml`** names your themes and lists the keys of the papers in each. Every paper goes into
 exactly one theme. Two to six themes read best; most scholars work in two or three areas. List
 related themes next to each other, since the map places them around a ring in that order.
+
+If some papers belong to two themes, set `layout: overlap` in `themes.yaml`. The themes are then
+drawn as two or three overlapping circles. List such a paper under `papers:` of its home theme, which
+sets its color, and under `also:` of the other theme; it then sits where the two circles overlap.
+[`examples/overlap-themes.yaml`](examples/overlap-themes.yaml) does this for the example papers.
 
 The themes are yours to choose: they say how you see your own work, which no algorithm knows. If
 you want a first draft, give `papers.yaml` to an AI assistant with a request like this, then rename
@@ -87,4 +98,6 @@ Then open `site/index.html` in a browser. `build.py` writes `site/research-map.j
 
 ## Credits
 
-Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. MIT license.
+Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. The overlapping circles
+and the working-paper years on the timeline come from [Shengqiao Lin](https://shengqiaolin.com)'s
+version of the map on his website. MIT license.

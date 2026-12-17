@@ -13,6 +13,8 @@ site/index.html is a plain page that shows it.
 Links between papers come from the words their titles and abstracts share (TF-IDF cosine
 similarity: each paper's three closest papers, if close enough). themes.yaml can cut a link or
 add one by hand. The layout is computed here, once, so every visitor sees the same picture.
+themes.yaml picks one of two layouts: bubbles (each theme its own bubble) or overlap (two or three
+overlapping circles, so a paper can sit in two themes at once).
 """
 import argparse
 import json
@@ -114,6 +116,12 @@ def load(papers_path, themes_path):
     dup = [k for k, c in Counter(keys).items() if c > 1]
     if dup:
         fail(f"{papers_path}: keys used twice: {', '.join(dup)}")
+    layout = str(tdoc.get("layout") or "bubbles").strip().lower()
+    if layout not in ("bubbles", "overlap"):
+        fail(f"{themes_path}: layout should be bubbles or overlap, not {tdoc.get('layout')!r}")
+    if layout == "overlap" and len(themes) > 3:
+        fail(f"{themes_path}: layout: overlap draws two or three overlapping circles, and you have {len(themes)} "
+             f"themes. Merge some themes, or use layout: bubbles")
     theme_of = {}
     for t, th in enumerate(themes):
         if not isinstance(th, dict) or th.get("name") in (None, ""):
@@ -128,8 +136,15 @@ def load(papers_path, themes_path):
         th["papers"] = [str(k) for k in ps]
         for k in th["papers"]:
             if k in theme_of:
-                fail(f"{themes_path}: '{k}' is in two themes ({themes[theme_of[k]]['name']}, {th['name']})")
+                fail(f"{themes_path}: '{k}' is in two themes ({themes[theme_of[k]]['name']}, {th['name']}). "
+                     f"To show a paper in two themes, set layout: overlap and list it under also: in the second theme")
             theme_of[k] = t
+        also = th.get("also") or []
+        if not isinstance(also, list):
+            fail(f"{themes_path}: also: of '{th['name']}' should be a list, like [key1, key2]")
+        if also and layout != "overlap":
+            fail(f"{themes_path}: '{th['name']}' has also:, which only works with layout: overlap")
+        th["also"] = [str(k) for k in also]
     missing = [k for k in keys if k not in theme_of]
     unknown = [k for k in theme_of if k not in set(keys)]
     if missing:
@@ -140,13 +155,29 @@ def load(papers_path, themes_path):
         fail(f"{themes_path}: every theme needs at least one paper")
     for p in papers:
         p["theme"] = theme_of[p["key"]]
+        p["themes"] = [p["theme"]]
+    byk = {p["key"]: p for p in papers}
+    for t, th in enumerate(themes):
+        for k in th["also"]:
+            if k not in byk:
+                fail(f"{themes_path}: also: of '{th['name']}' lists '{k}', which is not in {papers_path}")
+            if t in byk[k]["themes"]:
+                fail(f"{themes_path}: '{k}' is listed twice in '{th['name']}'")
+            byk[k]["themes"] = sorted(byk[k]["themes"] + [t])
     numeric = [int(p["year"]) for p in papers if str(p.get("year", "")).strip().isdigit()]
     latest = max(numeric) if numeric else 2026
     for p in papers:
         y = str(p.get("year", "")).strip()
         p["ynum"] = int(y) if y.isdigit() else latest   # "forthcoming" sits with the latest year
         p["ylabel"] = y if y.isdigit() else y.capitalize()
-    return pdoc, tdoc, papers, themes
+        # posted: the year a published paper first came out as a working paper (optional); the timeline
+        # shows that year too when you point at the paper
+        ps = str(p.get("posted", "")).strip()
+        if ps and not ps.isdigit():
+            fail(f"{papers_path}: posted: of '{p['key']}' should be a year, like 2022, not {p.get('posted')!r}")
+        working = str(p.get("status", "published")).lower().startswith("work")
+        p["posted"] = int(ps) if ps and not working and int(ps) < p["ynum"] else None
+    return pdoc, tdoc, papers, themes, layout
 
 
 # --- links from shared words ----------------------------------------------------------------------
@@ -367,16 +398,178 @@ def bubbles(papers, themes, E, W=1000, H=440, g=21, dot=8, pad=12, grow=0.56, ta
     return [[round(x, 1), round(y, 1)] for x, y in P], labels, halos, int(round(bottom - top))
 
 
+def venn(papers, themes, g=26, dot=8, tall=False):
+    """layout: overlap. Each theme a circle (sized by its number of papers) and the circles overlap, so a
+    paper listed in two or three themes sits where their circles meet. Two themes side by side (tall:
+    one above the other); three in a triangle, two above and one below. The circles are made as small as
+    they can be while every region still holds its papers."""
+    nt = len(themes)
+    sets = [tuple(p["themes"]) for p in papers]
+    need = Counter(sets)
+    members = [sum(t in st for st in sets) for t in range(nt)]
+    scale = [max(0.62, math.sqrt(m / max(members))) for m in members]
+    edge = dot + 4  # a dot keeps this far from every circle's edge
+    step_y = g * math.sqrt(3) / 2
+
+    def centers(r, k):
+        R = [r * f for f in scale]
+        if nt == 1:
+            return [(0.0, 0.0)], R
+        if nt == 2:
+            d = k * (R[0] + R[1]) / 2
+            return ([(0.0, -d / 2), (0.0, d / 2)] if tall else [(-d / 2, 0.0), (d / 2, 0.0)]), R
+        d01, d02, d12 = (k * (R[a] + R[b]) / 2 for a, b in ((0, 1), (0, 2), (1, 2)))
+        x = (d02 ** 2 - d12 ** 2 + d01 ** 2) / (2 * d01)
+        return [(0.0, 0.0), (d01, 0.0), (x, math.sqrt(max(d02 ** 2 - x ** 2, 0.0)))], R
+
+    def slots(C, R):  # points of a honeycomb grid, by the set of circles they sit in, clear of every edge
+        x0, x1 = min(c[0] - r for c, r in zip(C, R)), max(c[0] + r for c, r in zip(C, R))
+        y0, y1 = min(c[1] - r for c, r in zip(C, R)), max(c[1] + r for c, r in zip(C, R))
+        out, row, y = {}, 0, y0
+        while y <= y1:
+            x = x0 + (g / 2 if row % 2 else 0)
+            while x <= x1:
+                d = [math.hypot(x - c[0], y - c[1]) for c in C]
+                if all(abs(d[t] - R[t]) >= edge for t in range(nt)):
+                    st = tuple(t for t in range(nt) if d[t] < R[t])
+                    if st:
+                        out.setdefault(st, []).append((x, y))
+                x += g
+            y += step_y
+            row += 1
+        return out
+
+    def fits(r, k):
+        C, R = centers(r, k)
+        S = slots(C, R)
+        room = min(len(S.get(st, [])) / (math.ceil(1.5 * n) + 1) for st, n in need.items())  # with room to spare
+        return room, C, R, S
+
+    best = None
+    for r in range(30, 2000, 3):
+        tries = [fits(r, k) for k in ((1.0,) if nt == 1 else (1.0, 1.1, 1.2, 1.3, 1.4, 1.5))]
+        ok = [f for f in tries if f[0] >= 1]
+        if ok:
+            best = max(ok, key=lambda f: f[0])
+            break
+    if best is None:
+        fail("layout: overlap could not fit the papers; use layout: bubbles")
+    _, C, R, S = best
+    # each region's papers on the grid points nearest the middle of the region, newest first
+    rng = random.Random(5)
+    P = [None] * len(papers)
+    region = {}
+
+    def inside(i, x, y):  # still in its own region, clear of every edge
+        d = [math.hypot(x - c[0], y - c[1]) for c in C]
+        return all((d[t] <= R[t] - edge + 2) if t in region[i] else (d[t] >= R[t] + edge - 2) for t in range(nt))
+
+    for st in need:
+        pts = S[st]
+        mx, my = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
+        pts = sorted(pts, key=lambda q: (q[0] - mx) ** 2 + (q[1] - my) ** 2)
+        idx = sorted((i for i in range(len(papers)) if sets[i] == st), key=lambda i: (-papers[i]["ynum"], papers[i]["key"]))
+        for i, q in zip(idx, pts):  # a small shake, so the dots do not sit on a rigid grid
+            region[i] = st
+            x, y = q[0] + rng.gauss(0, 2.5), q[1] + rng.gauss(0, 2.5)
+            P[i] = [x, y] if inside(i, x, y) else [q[0], q[1]]
+
+    for _ in range(200):  # the small shake above may bring two dots too close: pull them apart
+        moved = False
+        for i in range(len(P)):
+            for j in range(i + 1, len(P)):
+                dx, dy = P[i][0] - P[j][0], P[i][1] - P[j][1]
+                d = math.hypot(dx, dy) or 1e-6
+                if d < g - 0.5:
+                    f = (g - d) / d / 2
+                    for a, sg in ((i, 1), (j, -1)):
+                        nx, ny = P[a][0] + sg * f * dx, P[a][1] + sg * f * dy
+                        if inside(a, nx, ny):
+                            P[a] = [nx, ny]
+                    moved = True
+        if not moved:
+            break
+    # theme names. Wide: outside each circle, on the side away from the others. Tall: above the circles
+    # of the top row, below the one at the bottom, wrapped to fit
+    ox, oy = sum(c[0] for c in C) / nt, sum(c[1] for c in C) / nt
+    tops = [t for t in range(nt) if nt == 1 or C[t][1] < oy - 1]
+    labels = []
+    for t in range(nt):
+        size = round(min(16.5 if not tall else 14.5, 12.5 + 0.36 * members[t]), 1)
+        name, lh = themes[t]["name"], size * 1.15
+        ux, uy = (0.0, -1.0) if nt == 1 else (C[t][0] - ox, C[t][1] - oy)
+        n = math.hypot(ux, uy) or 1
+        ux, uy = ux / n, uy / n
+        if tall or abs(ux) <= 0.35:
+            if tall and nt == 3 and t in tops:
+                wmax = max(70, abs(C[tops[0]][0] - C[tops[-1]][0]) - 14)
+            else:
+                wmax = max(90, 2 * R[t])
+            per, lines, line = max(6, int(wmax / (size * 0.56))), [], ""
+            for word in name.split():
+                if line and len(line) + 1 + len(word) > per:
+                    lines.append(line)
+                    line = word
+                else:
+                    line = (line + " " + word).strip()
+            lines.append(line)
+            if t in tops:  # the top row's names share one line, clear of every circle
+                y = min(C[a][1] - R[a] for a in tops) - 8 - (len(lines) - 1) * lh
+            else:
+                y = C[t][1] + R[t] + size + 2
+            x, anchor = C[t][0], "middle"
+        else:
+            if len(name) > 22:
+                cut = min((i for i, ch in enumerate(name) if ch == " "), key=lambda i: abs(i - len(name) / 2), default=None)
+                lines = [name[:cut], name[cut + 1:]] if cut else [name]
+            else:
+                lines = [name]
+            px, py = C[t][0] + ux * (R[t] + 10), C[t][1] + uy * (R[t] + 10)
+            x, anchor = px, "start" if ux > 0 else "end"
+            if uy < -0.2:
+                y = py - (len(lines) - 1) * lh
+            elif uy > 0.2:
+                y = py + size * 0.8
+            else:
+                y = py - (len(lines) - 1) * lh / 2 + size * 0.35
+        w = max(len(s) for s in lines) * size * 0.56
+        labels.append(dict(x=round(x, 1), y=round(y, 1), size=size, lines=lines, w=round(w), anchor=anchor))
+    top = min(min(l["y"] - l["size"] for l in labels), min(C[t][1] - R[t] for t in range(nt))) - 8
+    bottom = max(max(l["y"] + (len(l["lines"]) - 1) * l["size"] * 1.15 for l in labels),
+                 max(C[t][1] + R[t] for t in range(nt))) + 10
+    for q in P:
+        q[1] -= top
+    for l in labels:
+        l["y"] = round(l["y"] - top, 1)
+    halos = [dict(x=round(C[t][0], 1), y=round(C[t][1] - top, 1), r=round(R[t], 1)) for t in range(nt)]
+    return [[round(x, 1), round(y, 1)] for x, y in P], labels, halos, int(round(bottom - top))
+
+
+def entries(papers):
+    """The timeline's dots: each paper in its year; and for a published paper with posted:, a slot in the
+    year it first came out (shown only while you point at the paper). Slot ids are len(papers) + i.
+    Each entry: theme, year, id, slot or not, key."""
+    n = len(papers)
+    return ([(p["theme"], p["ynum"], i, 0, p["key"]) for i, p in enumerate(papers)] +
+            [(p["theme"], p["posted"], n + i, 1, p["key"]) for i, p in enumerate(papers) if p["posted"]])
+
+
+def split(out, papers):
+    n = len(papers)
+    return [out[i] for i in range(n)], [[i] + out[n + i] for i in range(n) if n + i in out]
+
+
 def timeline(papers, themes, W, H, step=19):
     """A lane per theme (its name in the left margin), a column per year; papers of the same theme and
     year sit in a small grid."""
     left = 46 + 7 * max(len(t["name"]) for t in themes)
     right, top = 40, 8
-    y0, y1 = min(p["ynum"] for p in papers), max(p["ynum"] for p in papers)
+    ent = entries(papers)
+    y0, y1 = min(e[1] for e in ent), max(e[1] for e in ent)
     span = max(y1 - y0, 1)
-    cells, out = {}, [None] * len(papers)
-    for i, p in sorted(enumerate(papers), key=lambda ip: ip[1]["key"]):
-        cells.setdefault((p["theme"], p["ynum"]), []).append(i)
+    cells, out = {}, {}
+    for t, yr, i, _, _ in sorted(ent, key=lambda e: (e[3], e[4])):
+        cells.setdefault((t, yr), []).append(i)
     # as many columns per year as fit between years (at most 3), then as many rows as needed;
     # lanes grow to hold the tallest cell
     colw = (W - left - right) / span if y1 > y0 else W
@@ -390,7 +583,8 @@ def timeline(papers, themes, W, H, step=19):
         for m, i in enumerate(idx):
             r, c = divmod(m, cols)
             out[i] = [round(cx + (c - (cols - 1) / 2) * step, 1), round(cy + (r - (rows - 1) / 2) * step, 1)]
-    return out, dict(left=left, right=right, top=top, lane=round(lane, 1), y0=y0, y1=y1), int(top + len(themes) * lane + 50)
+    return split(out, papers) + (dict(left=left, right=right, top=top, lane=round(lane, 1), y0=y0, y1=y1),
+                                 int(top + len(themes) * lane + 50))
 
 
 def timeline_tall(papers, themes, W, step=19):
@@ -421,10 +615,11 @@ def timeline_tall(papers, themes, W, step=19):
     high = max(len(names[i]) for i in range(0, nt, 2))
     off = [0 if i % 2 == 0 or not stagger else high * lh + 4 for i in range(nt)]
     top = 16 + max(off[i] + (len(names[i]) - 1) * lh for i in range(nt)) + 18
-    y0, y1 = min(p["ynum"] for p in papers), max(p["ynum"] for p in papers)
-    cells, out = {}, [None] * len(papers)
-    for i, p in sorted(enumerate(papers), key=lambda ip: ip[1]["key"]):
-        cells.setdefault((p["theme"], p["ynum"]), []).append(i)
+    ent = entries(papers)
+    y0, y1 = min(e[1] for e in ent), max(e[1] for e in ent)
+    cells, out = {}, {}
+    for t, yr, i, _, _ in sorted(ent, key=lambda e: (e[3], e[4])):
+        cells.setdefault((t, yr), []).append(i)
     fit = max(1, int((colw - 8) // step))
     ys, y = {}, top
     for yr in range(y0, y1 + 1):
@@ -441,7 +636,7 @@ def timeline_tall(papers, themes, W, step=19):
             out[i] = [round(cx + (c - (cols - 1) / 2) * step, 1), round(cy + (r - (nr - 1) / 2) * step, 1)]
     axis = dict(tall=True, left=left, top=top, colw=round(colw, 1), y0=y0, y1=y1, names=names, fs=fs, off=off,
                 years=[[yr, round(ys[yr], 1)] for yr in range(y0, y1 + 1)])
-    return out, axis, int(y + 10)
+    return split(out, papers) + (axis, int(y + 10))
 
 
 def fit_width(pos, labels, halos, lo, hi, need=0):
@@ -471,22 +666,27 @@ def main():
     ap.add_argument("--out", default=str(HERE / "site"))
     args = ap.parse_args()
 
-    pdoc, tdoc, papers, themes = load(args.papers, args.themes)
+    pdoc, tdoc, papers, themes, layout = load(args.papers, args.themes)
     E = links(papers, tdoc)
+    overlap = layout == "overlap"
     # wide screens: fit the box to what is drawn, but leave the timeline room for every year
-    pos, labels, halos, H = bubbles(papers, themes, E, W=1000)
-    years = max(p["ynum"] for p in papers) - min(p["ynum"] for p in papers) + 1
-    need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * years
+    pos, labels, halos, H = venn(papers, themes) if overlap else bubbles(papers, themes, E, W=1000)
+    ys = [e[1] for e in entries(papers)]
+    need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * (max(ys) - min(ys) + 1)
     W, pos = fit_width(pos, labels, halos, 600, 1600, need)
     H = max(H, 70 * len(themes) + 60)
-    tpos, axis, Ht = timeline(papers, themes, W, H)
+    tpos, ghost, axis, Ht = timeline(papers, themes, W, H)
     H = max(H, Ht)
-    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, labels=labels, halos=halos, axis=axis)
+    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
     # narrow screens: the same map turned on its side
-    pos, labels, halos, H = bubbles(papers, themes, E, W=440, H=900, tall=True)
-    W, pos = fit_width(pos, labels, halos, 320, 720)
-    tpos, axis, Ht = timeline_tall(papers, themes, W)
-    tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, labels=labels, halos=halos, axis=axis)
+    if overlap:
+        pos, labels, halos, H = venn(papers, themes, tall=True)
+        W, pos = fit_width(pos, labels, halos, 320, 2000)
+    else:
+        pos, labels, halos, H = bubbles(papers, themes, E, W=440, H=900, tall=True)
+        W, pos = fit_width(pos, labels, halos, 320, 720)
+    tpos, ghost, axis, Ht = timeline_tall(papers, themes, W)
+    tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -506,14 +706,15 @@ def main():
         p["image"] = rel
         images.append((src, rel))
     data = dict(
-        owner=pdoc.get("name") or "", layouts=dict(wide=wide, tall=tall),
+        owner=pdoc.get("name") or "", style=layout, layouts=dict(wide=wide, tall=tall),
         themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
                 for k, t in enumerate(themes)],
         papers=[dict(
             t=plain(p["title"]), h=plain(p.get("handle")), a=[str(x) for x in p.get("authors") or []],
             v=plain(p.get("venue")), y=p["ylabel"], w=str(p.get("status", "published")).lower().startswith("work"),
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
-            th=p["theme"]) for i, p in enumerate(papers)],
+            th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
+            **({"ps": p["posted"]} if p["posted"] else {})) for i, p in enumerate(papers)],
         links=E,
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
@@ -534,7 +735,9 @@ def main():
         if dst.resolve() != src:
             shutil.copyfile(src, dst)
     cross = sum(papers[a]["theme"] != papers[b]["theme"] for a, b, _, _ in E)
-    print(f"{len(papers)} papers, {len(themes)} theme{'s' * (len(themes) != 1)}, {len(E)} links ({cross} across themes) -> "
+    both = sum(len(p["themes"]) > 1 for p in papers)
+    print(f"{len(papers)} papers, {len(themes)} theme{'s' * (len(themes) != 1)}"
+          f"{f' ({both} in more than one)' if both else ''}, {len(E)} links ({cross} across themes) -> "
           f"{out / 'index.html'} and {out / 'research-map.js'}")
 
 

@@ -1,0 +1,38 @@
+# The same made-up papers as papers.yaml, drawn with layout: overlap: the themes are circles that
+# overlap. Build it with
+#   python3 build.py --themes examples/overlap-themes.yaml --out site/overlap
+#
+# A paper that belongs to two themes is listed under papers: of its home theme (which sets its color
+# and its row on the timeline) and under also: of the other theme. It then sits where the two circles
+# overlap. layout: overlap takes two or three themes.
+
+layout: overlap
+
+themes:
+  - name: Survey methods
+    color: '#0b4f6c'
+    papers: [placeholder2026satisficing, placeholder2025weighting, placeholder2024nonresponse, placeholder2023list,
+             placeholder2021mode, placeholder2019attention, placeholder2017panel, placeholder2015social]
+    also: [placeholder2022validated, placeholder2019measuring]
+  - name: Elections and turnout
+    color: '#5f8a3a'
+    papers: [placeholder2026mail, placeholder2025registration, placeholder2024polling, placeholder2022validated,
+             placeholder2020wait, placeholder2018reminders, placeholder2016local]
+    also: [placeholder2025weighting, placeholder2015social, placeholder2024weather]
+  - name: Climate opinion
+    color: '#c2563f'
+    papers: [placeholder2026heat, placeholder2025carbon, placeholder2024weather, placeholder2023trust, placeholder2021local,
+             placeholder2019measuring]
+
+# Links come from the words papers share. Fix them by hand where the words mislead (all optional).
+#
+# cut: links to leave out, because two papers share words but not a topic
+cut:
+  - [placeholder2018reminders, placeholder2021local]      # both say "local", nothing more
+
+# add: links to add, because two papers belong together though their words differ: [paper, paper, why]
+add:
+  - [placeholder2017panel, placeholder2022validated, measuring turnout in surveys]
+
+# ignore_words: words so common in your field that they say nothing about topic
+ignore_words: [survey, surveys, respondents, effects, people]

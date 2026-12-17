@@ -11,6 +11,8 @@
 #   authors   a list of names
 #   year      a year, or a word such as "forthcoming"
 #   status    published (filled dot) or working (hollow dot); default published
+#   posted    optional, for a published paper: the year it first came out as a working paper. The
+#             timeline then shows that year too when you point at the paper
 #   venue     the journal or "Working paper"
 #   url       where the paper lives (a PDF, a journal page, SSRN, arXiv ...)
 #   summary   optional: one sentence shown on the card instead of the abstract
@@ -44,6 +46,7 @@ papers:
     title: Weighting Online Panels to Election Benchmarks
     authors: [Alex Placeholder, B. Coauthor]
     year: 2025
+    posted: 2022
     venue: Fictional Methods Review
     url: https://example.org/placeholder2025weighting
     abstract: >
@@ -69,6 +72,7 @@ papers:
     title: "Asking About Sensitive Topics: A Validation Study of List Experiments"
     authors: [Alex Placeholder, E. Coauthor]
     year: 2023
+    posted: 2020
     venue: Fictional Methods Review
     url: https://example.org/placeholder2023list
     abstract: >
@@ -241,6 +245,7 @@ papers:
     title: Extreme Weather and Vote Choice
     authors: [Alex Placeholder, I. Coauthor, F. Coauthor]
     year: 2024
+    posted: 2022
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024weather
     abstract: >
