@@ -74,12 +74,13 @@
       if (A.tall) {
         T.forEach(function (t, i) {
           if (i) el("line", { x1: A.left + i * A.colw, x2: A.left + i * A.colw, y1: 4, y2: L.Ht - 4 }, axis);
-          var e = el("text", { x: A.left + (i + .5) * A.colw, y: 16, style: "fill:" + t.color + ";font-size:" + A.fs + "px", class: "rmap-lane rmap-lane-top" }, axis);
+          var e = el("text", { x: A.left + (i + .5) * A.colw, y: 16 + A.off[i], style: "fill:" + t.color + ";font-size:" + A.fs + "px", class: "rmap-lane rmap-lane-top" }, axis);
           A.names[i].forEach(function (s, j) { el("tspan", { x: A.left + (i + .5) * A.colw, dy: j ? Math.round(A.fs * 1.2) : 0 }, e).textContent = s; });
         });
         el("line", { x1: 4, x2: W - 4, y1: A.top - 6, y2: A.top - 6 }, axis);
-        for (var y = A.y0; y <= A.y1; y++) if ((y - A.y0) % every === 0 || y === A.y1)
-          el("text", { x: A.left - 8, y: A.top + (y - A.y0 + .5) * A.yh + 4, class: "rmap-year rmap-year-side" }, axis).textContent = y;
+        A.years.forEach(function (yy) {
+          if ((yy[0] - A.y0) % every === 0 || yy[0] === A.y1) el("text", { x: A.left - 8, y: yy[1] + 4, class: "rmap-year rmap-year-side" }, axis).textContent = yy[0];
+        });
       } else {
         var xOf = function (y) { return A.y1 > A.y0 ? A.left + (y - A.y0) / span * (W - A.left - A.right) : (A.left + W - A.right) / 2; };
         T.forEach(function (t, i) {

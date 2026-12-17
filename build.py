@@ -395,14 +395,18 @@ def timeline(papers, themes, W, H, step=19):
 
 def timeline_tall(papers, themes, W, step=19):
     """The timeline turned on its side for narrow screens: a column per theme (its name on top), a row
-    per year (years down the left side); papers of the same theme and year sit side by side."""
+    per year (years down the left side); papers of the same theme and year sit side by side, and a year
+    with more papers gets a taller row."""
     left, right = 44, 6
     nt = len(themes)
     colw = (W - left - right) / nt
-    # column heads: small enough that the longest word fits its column, then wrapped to the column
+    # column heads: when the longest word does not fit one column at a readable size, every other head
+    # drops a level (staggered), so each head may spread over two columns
     longest = max(len(w) for t in themes for w in t["name"].split())
-    fs = round(min(12.5, max(8.5, (colw - 6) / (0.6 * longest))), 1)
-    per = max(4, int((colw - 6) // (fs * 0.55)))
+    stagger = nt > 1 and (colw - 6) / (0.6 * longest) < 10
+    span = 2 * colw - 10 if stagger else colw - 6
+    fs = round(min(12.5, max(8.5, span / (0.6 * longest))), 1)
+    per = max(4, int(span // (fs * 0.55)))
     names = []
     for t in themes:
         lines, line = [], ""
@@ -413,23 +417,31 @@ def timeline_tall(papers, themes, W, step=19):
             else:
                 line = (line + " " + word).strip()
         names.append(lines + [line])
-    top = 16 + round(fs * 1.2) * (max(len(n) for n in names) - 1) + 18
+    lh = round(fs * 1.2)
+    high = max(len(names[i]) for i in range(0, nt, 2))
+    off = [0 if i % 2 == 0 or not stagger else high * lh + 4 for i in range(nt)]
+    top = 16 + max(off[i] + (len(names[i]) - 1) * lh for i in range(nt)) + 18
     y0, y1 = min(p["ynum"] for p in papers), max(p["ynum"] for p in papers)
     cells, out = {}, [None] * len(papers)
     for i, p in sorted(enumerate(papers), key=lambda ip: ip[1]["key"]):
         cells.setdefault((p["theme"], p["ynum"]), []).append(i)
     fit = max(1, int((colw - 8) // step))
-    rows = max(-(-len(idx) // fit) for idx in cells.values())
-    yh = max(26, rows * step + 8)
+    ys, y = {}, top
+    for yr in range(y0, y1 + 1):
+        rows = max([-(-len(idx) // fit) for (t, yy), idx in cells.items() if yy == yr] or [0])
+        h = max(26, rows * step + 8)
+        ys[yr] = y + h / 2
+        y += h
     for (t, yr), idx in cells.items():
-        cx, cy = left + (t + 0.5) * colw, top + (yr - y0 + 0.5) * yh
+        cx, cy = left + (t + 0.5) * colw, ys[yr]
         cols = min(len(idx), fit)
         nr = -(-len(idx) // cols)
         for m, i in enumerate(idx):
             r, c = divmod(m, cols)
             out[i] = [round(cx + (c - (cols - 1) / 2) * step, 1), round(cy + (r - (nr - 1) / 2) * step, 1)]
-    axis = dict(tall=True, left=left, top=top, colw=round(colw, 1), yh=yh, y0=y0, y1=y1, names=names, fs=fs)
-    return out, axis, int(top + (y1 - y0 + 1) * yh + 10)
+    axis = dict(tall=True, left=left, top=top, colw=round(colw, 1), y0=y0, y1=y1, names=names, fs=fs, off=off,
+                years=[[yr, round(ys[yr], 1)] for yr in range(y0, y1 + 1)])
+    return out, axis, int(y + 10)
 
 
 def fit_width(pos, labels, halos, lo, hi, need=0):
