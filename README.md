@@ -8,6 +8,7 @@ hangs together and click through to any paper.
 
 The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and journals. Point at a dot to see its title and the
 papers it is linked to. Click it to open a card with the abstract; drag the card aside to see the dots under it. Click a bubble to show one theme.
+On a touch screen, tap a dot for its card; to point without tapping, hold a finger on the map for a moment and slide it over the dots. Hold a finger on the card the same way to drag it.
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
 See it live: [the example](https://teaching.yiqingxu.org/research-map/), with a tab for each look.

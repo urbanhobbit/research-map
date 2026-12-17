@@ -43,6 +43,32 @@
     var lastTouch = 0, touchy = navigator.maxTouchPoints > 0;
     document.addEventListener("touchstart", function () { lastTouch = Date.now(); }, { passive: true, capture: true });
     var fromTouch = function () { return Date.now() - lastTouch < 900; };
+    // a finger held still for a moment, then slid: the page does not scroll, and the slide drives
+    // start/move/end. A finger that moves first scrolls the page as usual.
+    var hold = function (elm, ok, start, move, end) {
+      elm.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1 || !ok(e)) return;
+        var last = e.touches[0], x0 = last.clientX, y0 = last.clientY, on = false;
+        var timer = setTimeout(function () { on = true; start(last); }, 250);
+        var tm = function (m) {
+          last = m.touches[0];
+          if (on) { m.preventDefault(); move(last); }
+          else if (Math.abs(last.clientX - x0) + Math.abs(last.clientY - y0) > 10) stop();
+        };
+        var stop = function () {
+          clearTimeout(timer);
+          elm.removeEventListener("touchmove", tm); window.removeEventListener("touchend", stop); window.removeEventListener("touchcancel", stop);
+          if (!on) return;
+          on = false; end();
+          // the tap a browser may send when the finger lifts must not open or close a card
+          var eat = function (c) { c.stopPropagation(); c.preventDefault(); };
+          window.addEventListener("click", eat, true);
+          setTimeout(function () { window.removeEventListener("click", eat, true); }, 500);
+        };
+        elm.addEventListener("touchmove", tm, { passive: false });
+        window.addEventListener("touchend", stop); window.addEventListener("touchcancel", stop);
+      }, { passive: true });
+    };
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur.esc) cur.esc(); });
     document.addEventListener("click", function (e) { if (cur.outside && !box.contains(e.target)) cur.outside(); });
 
@@ -198,23 +224,30 @@
                           "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);
         el("circle", { r: R, style: "fill:" + (p.f.w ? "#fff" : c) + ";stroke:" + c }, g);  // inline, so the host page's CSS cannot recolor it
         // hover: the title at once; the card only on a click or tap
-        g.addEventListener("mouseenter", function () {
-          if (fromTouch()) return;
-          if (pinned === null && themeOn === null && held === null) focus(i); else hoverLabel(p);
-          nudge(i);
-          others(function (q) { q.peerHover(i); });
-        });
-        g.addEventListener("mouseleave", function () {
-          if (fromTouch()) return;
-          nudge(null);
-          if (pinned === null && themeOn === null && held === null) unfocus(); else hoverG.textContent = "";
-          others(function (q) { q.peerLeave(); });
-        });
+        g.addEventListener("mouseenter", function () { if (!fromTouch()) enter(i); });
+        g.addEventListener("mouseleave", function () { if (!fromTouch()) leave(); });
         var toggle = function () { if (pinned === i) closePop(); else openPop(i); };
         g.addEventListener("click", function (ev) { ev.stopPropagation(); toggle(); });
         g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
         p.g = g;
       });
+      // touch: hold a finger on the map for a moment, then slide it; the paper nearest the finger shows as
+      // if pointed at (its title and links), and lifting the finger clears it
+      var touched = null;
+      var nearest = function (t) {
+        var m = svg.getScreenCTM(); if (!m) return null;
+        var pt = new DOMPoint(t.clientX, t.clientY).matrixTransform(m.inverse()), best = null, bd = (R * 4) * (R * 4);
+        P.forEach(function (p, j) { var dx = p.x - pt.x, dy = p.y - pt.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = j; } });
+        return best;
+      };
+      var scrub = function (t) {
+        var i = nearest(t);
+        if (i === touched) return;
+        if (touched !== null) leave();
+        touched = i;
+        if (i !== null) enter(i);
+      };
+      hold(svg, function () { return true; }, scrub, scrub, function () { if (touched !== null) leave(); touched = null; });
       svg.addEventListener("click", function (ev) {
         if (touchy && fromTouch() && tapNearest(ev)) return;
         if (pinned !== null) closePop();
@@ -299,6 +332,16 @@
         while (w > W - 8 && s.length > 8) { s = s.slice(0, Math.floor(s.length * (W - 8) / w) - 1); t.textContent = s + "\u2026"; w = t.getComputedTextLength(); }
         if (w) t.setAttribute("x", Math.min(Math.max(p.x, w / 2 + 4), W - w / 2 - 4));
       };
+      var enter = function (i) {
+        if (pinned === null && themeOn === null && held === null) focus(i); else hoverLabel(P[i]);
+        nudge(i);
+        others(function (q) { q.peerHover(i); });
+      };
+      var leave = function () {
+        nudge(null);
+        if (pinned === null && themeOn === null && held === null) unfocus(); else hoverG.textContent = "";
+        others(function (q) { q.peerLeave(); });
+      };
       var focus = function (i, quiet) {  // quiet: no title (the reader points at the paper in the other pane)
         var p = P[i];
         svg.classList.add("rmap-dim");
@@ -351,7 +394,7 @@
       };
       pop.addEventListener("click", function (e) { e.stopPropagation(); });
       // drag the card with the mouse to see the dots under it; it then stays where it was put, for the
-      // next paper too, until it is closed (touch screens scroll instead)
+      // next paper too, until it is closed (a finger: hold it on the card first)
       var moved = null;
       pop.addEventListener("pointerdown", function (e) {
         if (e.pointerType === "touch" || e.button !== 0 || e.target.closest("a, button")) return;
@@ -379,6 +422,16 @@
         };
         window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
       });
+      // a finger held on the card for a moment drags it too
+      var grab = null;
+      hold(pop, function (e) { return !e.target.closest("a, button"); },
+        function (t) { grab = [t.clientX, t.clientY, pop.offsetLeft, pop.offsetTop]; pop.classList.add("rmap-drag"); },
+        function (t) {
+          var w = popHost.getBoundingClientRect();
+          moved = [Math.max(0, Math.min(grab[2] + t.clientX - grab[0], w.width - pop.offsetWidth)), Math.max(0, Math.min(grab[3] + t.clientY - grab[1], w.height - 30))];
+          pop.style.left = moved[0] + "px"; pop.style.top = moved[1] + "px";
+        },
+        function () { pop.classList.remove("rmap-drag"); });
       var placePop = function (p) {
         if (moved) { pop.style.left = moved[0] + "px"; pop.style.top = moved[1] + "px"; return; }
         var r = svg.getBoundingClientRect(), w = popHost.getBoundingClientRect(), k = r.width / W;
