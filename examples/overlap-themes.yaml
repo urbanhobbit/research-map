@@ -1,6 +1,6 @@
 # The same made-up papers as papers.yaml, drawn with layout: overlap: the themes are circles that
 # overlap. Build it with
-#   python3 build.py --themes examples/overlap-themes.yaml --out site/overlap
+#   python3 build.py --themes examples/overlap-themes.yaml
 #
 # A paper that belongs to two themes is listed under papers: of its home theme (which sets its color
 # and its row on the timeline) and under also: of the other theme. It then sits where the two circles

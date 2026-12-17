@@ -660,14 +660,9 @@ def trim(s, words=70):
     return " ".join(w) if len(w) <= words else " ".join(w[:words]).rstrip(",;:.") + " …"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--papers", default=str(HERE / "papers.yaml"))
-    ap.add_argument("--themes", default=str(HERE / "themes.yaml"))
-    ap.add_argument("--out", default=str(HERE / "site"))
-    args = ap.parse_args()
-
-    pdoc, tdoc, papers, themes, layout = load(args.papers, args.themes)
+def build(papers_path, themes_path, out_dir):
+    """Build one map: out_dir/research-map.js and out_dir/index.html."""
+    pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path)
     E = links(papers, tdoc)
     overlap = layout == "overlap"
     # wide screens: fit the box to what is drawn, but leave the timeline room for every year
@@ -702,9 +697,9 @@ def main():
         layouts["beside"] = dict(map=dict(W=W, H=H, map=pos, labels=labels, halos=halos),
                                  time=dict(W=Wt, H=Ht, time=tpos, ghost=ghost, axis=axis))
 
-    out = Path(args.out)
+    out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    images, home = [], Path(args.papers).resolve().parent
+    images, home = [], Path(papers_path).resolve().parent
     for p in papers:
         img = str(p.get("image") or "").strip()
         p["image"] = img
@@ -754,6 +749,78 @@ def main():
           f"{f' ({both} in more than one)' if both else ''}, {len(E)} links ({cross} across themes) -> "
           f"{out / 'index.html'} and {out / 'research-map.js'}")
 
+
+# the template's own demo: one page with a tab for each look, all from the same made-up papers
+DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default."),
+         ("overlap", "Overlapping circles", "examples/overlap-themes.yaml", "overlap",
+          "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes."),
+         ("beside", "Side by side", "examples/beside-themes.yaml", "beside",
+          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen.")]
+
+
+def demo(out):
+    """Build each look (its script in its own folder) and one index.html with a tab for each. The old
+    addresses overlap/ and beside/ forward to their tabs."""
+    for key, name, themes, sub, _ in DEMOS:
+        build(HERE / "papers.yaml", HERE / themes, out / sub)
+        if sub:
+            (out / sub / "index.html").write_text(
+                f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../#{key}">'
+                f'<link rel="canonical" href="../#{key}"><a href="../#{key}">{name}</a>\n', encoding="utf-8")
+    tabs = ('<div class="tabs" role="tablist">' + "".join(
+        f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" data-tab="{k}">{n}</button>'
+        for k, n, _, _, _ in DEMOS) + "</div>\n" + "".join(
+        f'<div class="panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}" hidden><p class="note">{note}</p>'
+        f'<div data-research-map></div></div>\n' for k, _, _, _, note in DEMOS) + "".join(
+        f'<script src="{sub + "/" if sub else ""}research-map.js"></script>\n' for _, _, _, sub, _ in DEMOS) + TABS_JS)
+    page = (out / "index.html").read_text(encoding="utf-8")
+    page = page.replace('<script src="research-map.js"></script>\n', tabs, 1).replace("</style>", TABS_CSS + "</style>", 1)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    print(f"demo page with {len(DEMOS)} tabs -> {out / 'index.html'}")
+
+
+TABS_CSS = """  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #d3dee3; margin: 0 0 4px; }
+  .tabs button { font: inherit; font-size: 14px; color: #636d73; background: none; border: 0;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 6px 12px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: #0b4f6c; border-bottom-color: #0b4f6c; font-weight: 600; }
+  .note { color: #636d73; font-size: 13.5px; margin: 6px 0 10px; }
+  .note code { font-size: 12.5px; color: #3d4950; }
+  @media (max-width: 480px) { .tabs { gap: 0; } .tabs button { font-size: 13px; padding: 6px 8px; } }
+"""
+
+TABS_JS = """<script>
+(function () {  // tabs; the address ends in #overlap or #beside to open that tab
+  var tabs = document.querySelectorAll("[data-tab]");
+  var show = function (k) {
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === k;
+      t.setAttribute("aria-selected", on);
+      document.getElementById("panel-" + t.dataset.tab).hidden = !on;
+    });
+  };
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { show(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
+  });
+  var pick = function () { var k = location.hash.slice(1); show(document.getElementById("panel-" + k) ? k : tabs[0].dataset.tab); };
+  window.addEventListener("hashchange", pick);
+  pick();
+})();
+</script>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--papers", default=str(HERE / "papers.yaml"))
+    ap.add_argument("--themes", default=str(HERE / "themes.yaml"))
+    ap.add_argument("--out", default=str(HERE / "site"))
+    ap.add_argument("--demo", action="store_true", help="the template's own demo page: the example papers in each "
+                    "look, one tab each (ignores --papers and --themes)")
+    args = ap.parse_args()
+    if args.demo:
+        demo(Path(args.out))
+    else:
+        build(args.papers, args.themes, args.out)
 
 if __name__ == "__main__":
     main()

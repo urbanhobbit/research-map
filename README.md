@@ -10,8 +10,8 @@ The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and j
 papers it is linked to. Click it to open a card with the abstract. Click a bubble to show one theme.
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
-See it live: [the example](https://teaching.yiqingxu.org/research-map/). Three options change the
-look; see [Options](#options).
+See it live: [the example](https://teaching.yiqingxu.org/research-map/), with a tab for each look.
+Three options change the look; see [Options](#options).
 
 ## Make your own
 
@@ -67,13 +67,13 @@ and move papers until the groups feel right:
 
 ## Options
 
-Three settings change how the map looks. Each is off unless you turn it on, and each has a live
-example built from the same made-up papers.
+Three settings change how the map looks. Each is off unless you turn it on. The demo page shows the
+same made-up papers in each look, one tab each.
 
 | Option | Where | What it does | Example |
 |---|---|---|---|
-| `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/overlap/) · [file](examples/overlap-themes.yaml) |
-| `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/beside/) · [file](examples/beside-themes.yaml) |
+| `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/overlap-themes.yaml) |
+| `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#beside) · [file](examples/beside-themes.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
 
 ### Overlapping circles: `layout: overlap`

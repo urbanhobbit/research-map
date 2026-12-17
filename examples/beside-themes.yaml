@@ -1,6 +1,6 @@
 # The same made-up papers and themes as themes.yaml, with the map and the timeline side by side
 # (timeline: beside). Build it with
-#   python3 build.py --themes examples/beside-themes.yaml --out site/beside
+#   python3 build.py --themes examples/beside-themes.yaml
 # On a screen too narrow for both, the map switches to the timeline as usual.
 
 layout: bubbles
