@@ -4,7 +4,7 @@ A map of your papers for your website. Each paper is a dot. You sort your papers
 and each theme is a bubble. Papers on related topics are linked, so a reader can see how your work
 hangs together and click through to any paper.
 
-![A research map: a paper's card dragged aside to show its links, then the overlapping circles and the side-by-side views](assets/demo.gif)
+![A research map: a paper's card dragged aside to show its links, a dot and a bubble dragged and gliding back, then the overlapping circles and the side-by-side views](assets/demo.gif)
 
 The example is a **MADE-UP** scholar with 21 **MADE-UP** papers, coauthors and journals. Point at a dot to see its title and the
 papers it is linked to. Click it to open a card with the abstract; drag the card aside to see the dots under it. Click a bubble to show one theme. Drag a dot, or a bubble's empty space, to move it around; it glides back when you let go.
