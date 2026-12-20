@@ -3,7 +3,10 @@
 // Each theme is a bubble and each paper a dot (filled: published; hollow: working paper). Pointing at a
 // dot shows its title and the papers it is linked to; clicking it opens a card. Clicking a bubble or a
 // theme name shows only that theme. Map / Timeline switches the view. With layout: overlap the bubbles
-// are overlapping circles, and a paper in two themes sits where they overlap. With timeline: beside, a
+// are overlapping circles, and a paper in two themes sits where they overlap. With layout: network each
+// theme is a hub, each paper hangs from its hub on a line with a few words under its dot, and a click on a
+// paper or a hub shows dotted lines to the other themes a paper speaks to. With where:, buttons above the
+// map light up the papers set in one place. With timeline: beside, a
 // wide box shows the map and the timeline side by side, and what you point at shows in both. A narrow screen (a phone) gets the
 // same map turned on its side: themes stacked down the page, years running down the timeline.
 (function () {
@@ -72,6 +75,34 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur.esc) cur.esc(); });
     document.addEventListener("click", function (e) { if (cur.outside && !box.contains(e.target)) cur.outside(); });
 
+    // where: buttons above the map; one place at a time, and the papers set elsewhere fade
+    var place1 = "", MANY = "\u0000many";
+    var inPlace = function (f) { var w = f.wh || []; return !place1 || (place1 === MANY ? w.length > 1 : w.indexOf(place1) >= 0); };
+    var whereBar = function (panes) {
+      var bar = document.createElement("p"), chips = [];
+      bar.className = "rmap-where";
+      bar.appendChild(document.createElement("span")).textContent = "Where:";
+      var apply = function () {
+        chips.forEach(function (c) { c.b.setAttribute("aria-pressed", c.v === place1); });
+        panes.forEach(function (q) { q.where(inPlace); });
+      };
+      var add = function (name, v) {
+        var was = place1; place1 = v;
+        var n = D.papers.filter(inPlace).length;
+        place1 = was;
+        if (v === MANY && !n) return;
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = name + " " + n;
+        b.addEventListener("click", function (e) { e.stopPropagation(); place1 = place1 === v ? "" : v; apply(); });
+        bar.appendChild(b); chips.push({ b: b, v: v });
+      };
+      add("All", "");
+      D.where.forEach(function (w) { add(w, w); });
+      add("More than one", MANY);
+      apply();
+      return bar;
+    };
+
     var render = function (mode) {
       var beside = mode === "beside", B = D.layouts[mode], panes = [];
       box.innerHTML = '<div class="' + (beside ? "rmap-row" : "rmap-wrap") + '"></div>' +
@@ -88,6 +119,7 @@
           panes.push(pane(w, host, B[v], v, panes));
         });
       } else panes.push(pane(host, host, B, "both", panes));
+      if (D.where) box.insertBefore(whereBar(panes), host);
       cur.esc = function () { panes.forEach(function (q) { q.esc(); }); };
       cur.outside = function () { panes.forEach(function (q) { q.outside(); }); };
     };
@@ -99,7 +131,7 @@
       var W = L.W, H = L.H, Ht = L.Ht || L.H, M = L.map || L.time, TM = L.time || L.map, api = {};
       var others = function (fn) { panes.forEach(function (q) { if (q !== api) fn(q); }); };
 
-      var venn = D.style === "overlap";
+      var venn = D.style === "overlap", net = D.style === "network" && !!L.halos;
       var count = T.map(function () { return 0; });
       var P = D.papers.map(function (f) {
         var ts = f.ts || [f.th];  // every theme the paper is in; f.th, its home theme, sets its color
@@ -116,6 +148,7 @@
       if (view === "time") svg.classList.add("rmap-time");
       svg.style.maxWidth = Math.round(W * 1.3) + "px";  // a small map is not blown up past 1.3 times its size
       if (venn) svg.classList.add("rmap-venn");
+      if (net) svg.classList.add("rmap-net");
 
       var byLine = function (f) {
         return f.a.map(function (a) { return a === D.owner ? "<b>" + esc(a) + "</b>" : esc(a); }).join(", ");
@@ -148,6 +181,7 @@
         for (var y = A.y0; y <= A.y1; y++) if (y === A.y1 || (y - A.y0) % every === 0 && A.y1 - y >= every) el("text", { x: xOf(y), y: Ht - 18, class: "rmap-year" }, axis).textContent = y;
       }
 
+      var spokeG = el("g", { class: "rmap-spokes" }, svg);
       var haloG = el("g", { class: "rmap-halos" }, svg), bandG = el("g", { class: "rmap-bands" }, svg);
       var linkG = el("g", {}, svg), labelG = el("g", {}, svg), ghostG = el("g", { class: "rmap-ghost" }, svg);
       var nodeG = el("g", {}, svg), hoverG = el("g", {}, svg);
@@ -171,6 +205,7 @@
         svg.classList.toggle("rmap-dim", k !== null);
         P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.ts.indexOf(k) >= 0); });
         labels.forEach(function (e, j) { e.classList.toggle("rmap-on", j === k); });
+        sync();
       };
       var showTheme = function (k) {
         closePop();
@@ -191,7 +226,7 @@
       // one soft band per pair of linked themes, thicker for more links; paper-to-paper lines show only for
       // the paper you point at
       var pair = {};
-      if (!venn && L.halos) D.links.forEach(function (l) {  // overlapping circles need no bands
+      if (!venn && !net && L.halos) D.links.forEach(function (l) {  // overlapping circles and hubs need no bands
         var a = P[l[0]], b = P[l[1]];
         if (a.theme === b.theme) return;
         var k = Math.min(a.theme, b.theme) + "-" + Math.max(a.theme, b.theme);
@@ -215,7 +250,8 @@
         var wd = Math.max.apply(null, lines.map(function (s) { return s.length; })) * size * 0.56;
         var lo = an === "start" ? 6 : an === "end" ? wd + 6 : wd / 2 + 6, hi = an === "start" ? W - wd - 6 : an === "end" ? W - 6 : W - wd / 2 - 6;
         var x = Math.min(Math.max(lb.x, lo), hi);
-        var e = el("text", { class: "rmap-label", x: x, y: lb.y, style: "fill:" + t.color }, labelG);
+        // layout: network: the name sits inside its hub, in white
+        var e = el("text", { class: "rmap-label" + (lb.inside ? " rmap-in" : ""), x: x, y: lb.y, style: "fill:" + (lb.inside ? "#fff" : t.color) }, labelG);
         e.style.fontSize = size + "px";
         e.style.textAnchor = an;
         lines.forEach(function (s, i) { el("tspan", { x: x, dy: i ? size * 1.15 : 0 }, e).textContent = s; });
@@ -223,12 +259,51 @@
         return e;
       });
 
+      // layout: network: a line from each paper to its hub, and a dotted one to every other theme it is
+      // in (shown after a click on the paper or on a hub). The lines follow dots and hubs as they move.
+      var hubOff = T.map(function () { return [0, 0]; });  // a hub moved by a finger or the mouse
+      var spokes = !net ? [] : P.map(function (p) {
+        var g = el("g", { class: "rmap-spoke" }, spokeG);
+        return { g: g, to: [p.theme].concat(p.ts.filter(function (k) { return k !== p.theme; })).map(function (k, m) {
+          return { k: k, e: el("path", { class: m ? "rmap-also" : "rmap-main", style: "stroke:" + T[k].color }, g) };
+        }) };
+      });
+      var drawSpokes = function () {
+        spokes.forEach(function (s, i) {
+          var p = P[i], x = p.x + p.dx, y = p.y + p.dy;
+          s.to.forEach(function (o, m) {
+            var h = H0[o.k], hx = h.x + hubOff[o.k][0], hy = h.y + hubOff[o.k][1];
+            var dx = x - hx, dy = y - hy, d = Math.sqrt(dx * dx + dy * dy) || 1, d1 = "";
+            if (d > h.r) {  // from the hub's edge, with a slight bend
+              var sx = hx + dx / d * h.r, sy = hy + dy / d * h.r, bend = m ? 0.1 : 0.06;
+              d1 = "M" + sx.toFixed(1) + "," + sy.toFixed(1) + " Q" + ((sx + x) / 2 - (y - sy) * bend).toFixed(1) + "," + ((sy + y) / 2 + (x - sx) * bend).toFixed(1) + " " + x.toFixed(1) + "," + y.toFixed(1);
+            }
+            o.e.setAttribute("d", d1);
+          });
+        });
+      };
+      // which lines and hubs stay lit: those of the lit papers; the dotted lines only for a paper whose
+      // card is open, or for the papers of a hub that was clicked
+      var lit = null;
+      var sync = function () {
+        if (!net) return;
+        var on = {};
+        if (themeOn !== null) P.forEach(function (p) { if (p.ts.indexOf(themeOn) >= 0) p.ts.forEach(function (k) { on[k] = 1; }); });
+        else if (lit !== null) (pinned === lit || held === lit ? P[lit].ts : [P[lit].theme]).forEach(function (k) { on[k] = 1; });
+        spokes.forEach(function (s, i) {
+          s.g.classList.toggle("rmap-on", P[i].g.classList.contains("rmap-on"));
+          s.g.classList.toggle("rmap-open", pinned === i || held === i || themeOn !== null && P[i].ts.indexOf(themeOn) >= 0);
+        });
+        haloEl.forEach(function (c, k) { c.classList.toggle("rmap-on", !!on[k]); labels[k].classList.toggle("rmap-on", !!on[k]); });
+      };
+
       var pinned = null, links = [];
       P.forEach(function (p, i) {
         var c = T[p.theme].color;
         var g = el("g", { class: "rmap-node", transform: "translate(" + p.x + "," + p.y + ")", tabindex: 0, role: "button",
                           "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);
         el("circle", { r: R, style: "fill:" + (p.f.w ? "#fff" : c) + ";stroke:" + c }, g);  // inline, so the host page's CSS cannot recolor it
+        if (net && p.f.n) el("text", { class: "rmap-name", y: R + 13 }, g).textContent = p.f.n;  // a few words under the dot
         // hover: the title at once; the card only on a click or tap
         g.addEventListener("mouseenter", function () { if (!fromTouch() && !grip) enter(i); });
         g.addEventListener("mouseleave", function () { if (!fromTouch() && !grip) leave(); });
@@ -265,6 +340,7 @@
         H0[k] = { x: h.x + ox, y: h.y + oy, r: h.r };
         bands.forEach(function (b) { if (b.a === k || b.b === k) b.e.setAttribute("d", bandPath(b.a, b.b)); });
         H0[k] = h;
+        if (net) { hubOff[k] = [ox, oy]; drawSpokes(); }
       };
       var circleHome = function (g) {
         var k = g.theme, ox = g.mx, oy = g.my;
@@ -382,6 +458,7 @@
           l.e.setAttribute("x1", a.x + a.dx); l.e.setAttribute("y1", a.y + a.dy);
           l.e.setAttribute("x2", b.x + b.dx); l.e.setAttribute("y2", b.y + b.dy);
         });
+        if (net) drawSpokes();
       };
 
       // the dots drift a little away from the pointer as it moves through them; a hovered dot grows and its
@@ -439,6 +516,7 @@
 
       var hoverLabel = function (p) {
         hoverG.textContent = "";
+        if (net && p.f.n && !svg.classList.contains("rmap-time")) return;  // its name is already under the dot
         var s = p.f.h || short(p.f.t);  // a long title's short handle (papers.yaml, handle:)
         var t = el("text", { class: "rmap-hover", x: p.x, y: p.y - R * GROW - 5, "text-anchor": "middle" }, hoverG);
         t.textContent = s.length > 60 ? s.slice(0, 58) + "\u2026" : s;
@@ -464,6 +542,7 @@
         links.forEach(function (l) { l.e.classList.toggle("rmap-on", l.a === i || l.b === i); });
         if (quiet) hoverG.textContent = ""; else hoverLabel(p);
         showPosted(i);
+        lit = i; sync();
       };
       // on the timeline, a published paper with posted: also shows the year it first came out (a hollow
       // dot in a slot kept free for it), joined to the published dot by a curve
@@ -486,6 +565,7 @@
         svg.classList.remove("rmap-dim");
         P.forEach(function (p) { p.g.classList.remove("rmap-on"); });
         links.forEach(function (l) { l.e.classList.remove("rmap-on"); });
+        lit = null; sync();
       };
 
       // the card: opens beside the dot, inside the map's box, never over the dot
@@ -618,6 +698,12 @@
       api.peerUnpin = function () { held = null; if (pinned === null && themeOn === null) unfocus(); };
       api.peerTheme = function (k) { unfocus(); setTheme(k); };
       api.closePop = function () { closePop(); };
+      api.where = function (ok) {
+        P.forEach(function (p, i) {
+          p.g.classList.toggle("rmap-out", !ok(p.f));
+          if (spokes[i]) spokes[i].g.classList.toggle("rmap-out", !ok(p.f));
+        });
+      };
       api.esc = function () { if (pinned !== null) closePop(); else if (themeOn !== null) showTheme(themeOn); };
       api.outside = function () { if (pinned !== null) closePop(); };
       place();

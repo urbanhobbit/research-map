@@ -4,6 +4,13 @@ The version number is in `build.py` (`VERSION`) and on the first line of the `re
 A bug fix raises the last number (1.0.1), a new feature or option the middle one (1.1.0), and a change
 that needs edits to your `papers.yaml` or `themes.yaml` the first one (2.0.0).
 
+## 1.1.0 (2026-12-20)
+
+Two options from Tiago Ventura's version of the map. Both are off unless you turn them on; a map without them draws as before.
+
+- `layout: network` in `themes.yaml`: each theme is a hub with its name inside, and each paper hangs from its hub on a line, with a few words under its dot (`label:` in `papers.yaml`). A paper listed under `also:` of a second theme sits between the two hubs; click it, or a hub, to see a dotted line to the other theme.
+- `where:` in `themes.yaml`, with `where:` on papers in `papers.yaml`: buttons above the map light up the papers set in one place.
+
 ## 1.0.0 (2026-12-17)
 
 The first numbered version: everything the template did up to now.

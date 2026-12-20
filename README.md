@@ -12,7 +12,7 @@ On a touch screen, tap a dot for its card, and drag the card aside with a finger
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
 See it live: [the example](https://teaching.yiqingxu.org/research-map/), with a tab for each look.
-Three options change the look; see [Options](#options).
+Five options change the look; see [Options](#options).
 
 ## Make your own
 
@@ -50,7 +50,7 @@ div, a script in the header puts the map at the end of the page.
 `authors`, `year`, `venue`, `url` and `abstract`. Optional: `status: working` for a working paper
 (a hollow dot), a `handle` (a short label for a long title), a one-sentence `summary` to show on the
 card instead of the abstract, and an `image` for the card (a file in this repository, such as
-`images/mypaper.png`, or a web address), and `posted:` (see [Options](#options)). Put your `name` at the top; it is shown in bold in author
+`images/mypaper.png`, or a web address), and `posted:`, `label:` and `where:` (see [Options](#options)). Put your `name` at the top; it is shown in bold in author
 lists. The comments at the top of the file explain each field. Put a title in quotes if it contains a
 colon: `title: "Who Answers? Nonresponse Bias in Surveys"`.
 
@@ -68,13 +68,15 @@ and move papers until the groups feel right:
 
 ## Options
 
-Three settings change how the map looks. Each is off unless you turn it on. The demo page shows the
+Five settings change how the map looks. Each is off unless you turn it on. The demo page shows the
 same made-up papers in each look, one tab each.
 
 | Option | Where | What it does | Example |
 |---|---|---|---|
 | `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/overlap-themes.yaml) |
 | `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#beside) · [file](examples/beside-themes.yaml) |
+| `layout: network` | `themes.yaml` | Each theme is a hub, each paper hangs from its hub on a line, a few words under its dot | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
+| `where: all` | `themes.yaml`, with `where:` on papers in `papers.yaml` | Buttons above the map light up the papers set in one place | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
 
 ### Overlapping circles: `layout: overlap`
@@ -104,6 +106,36 @@ With `timeline: beside`, a wide screen shows the map and the timeline next to ea
 the Map · Timeline switch. Pointing at a paper in either one lights it up in both, and a click on a
 theme filters both. Where both do not fit (a narrow column, a phone), the map switches to the
 timeline as usual. It works with either layout.
+
+### Hubs and spokes: `layout: network`
+
+![Three hubs, each paper on a line from its hub with a few words under its dot, and Where buttons above](assets/option-network.png)
+
+With `layout: network`, each theme is a solid circle (a hub) with its name inside, and each paper
+hangs from its hub on a line. A few words under each dot name the paper, so a reader sees every paper
+without pointing: give each paper a `label:` of two or three words in `papers.yaml` (without one, the
+start of its `handle` or title is used). A paper that speaks to a second theme is listed under
+`also:` of that theme, as with `layout: overlap`, and sits between the two hubs. Click the paper, or
+a hub, to see a dotted line to the other theme. Any number of themes works.
+
+```yaml
+layout: network
+themes:
+  - name: Survey methods
+    papers: [placeholder2025weighting, placeholder2023list]
+    also: [placeholder2022validated]          # its home theme is Elections and turnout
+  - name: Elections and turnout
+    papers: [placeholder2022validated, placeholder2020wait]
+```
+
+### Where buttons: `where:`
+
+Give papers a `where:` in `papers.yaml`: the place or places each one is about, such as
+`where: Brazil` or `where: [Brazil, Mexico]`. Then `where: all` in `themes.yaml` adds a row of
+buttons above the map, one for each place with its number of papers, plus "More than one" for papers
+set in several places. A click on a button lights up those papers and fades the rest, on the map and
+on the timeline. To show only some places, list them: `where: [Brazil, Mexico]`. It works with every
+layout.
 
 ### Working-paper years: `posted:`
 
@@ -148,4 +180,5 @@ names it too. [CHANGELOG.md](CHANGELOG.md) lists what each version changed; each
 
 Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. The overlapping circles
 and the working-paper years on the timeline come from [Shengqiao Lin](https://shengqiaolin.com)'s
-version of the map on his website. MIT license.
+version of the map on his website. The hubs and spokes and the Where buttons come from
+[Tiago Ventura](https://venturatiago.com)'s version on his. MIT license.

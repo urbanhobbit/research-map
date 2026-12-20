@@ -13,9 +13,11 @@ site/index.html is a plain page that shows it.
 Links between papers come from the words their titles and abstracts share (TF-IDF cosine
 similarity: each paper's three closest papers, if close enough). themes.yaml can cut a link or
 add one by hand. The layout is computed here, once, so every visitor sees the same picture.
-themes.yaml picks one of two layouts: bubbles (each theme its own bubble) or overlap (two or three
-overlapping circles, so a paper can sit in two themes at once), and with timeline: beside also lays out
-the map and a compact timeline side by side.
+themes.yaml picks one of three layouts: bubbles (each theme its own bubble), overlap (two or three
+overlapping circles, so a paper can sit in two themes at once) or network (each theme a hub, each
+paper on a line from its hub, its short name beside it). With timeline: beside it also lays out the map
+and a compact timeline side by side, and with where: it adds buttons that light up the papers set in
+one place.
 """
 import argparse
 import json
@@ -28,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 
 # the template's version; a new one also gets an entry in CHANGELOG.md and a git tag (v1.0.0)
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 try:
     import yaml
@@ -121,8 +123,8 @@ def load(papers_path, themes_path):
     if dup:
         fail(f"{papers_path}: keys used twice: {', '.join(dup)}")
     layout = str(tdoc.get("layout") or "bubbles").strip().lower()
-    if layout not in ("bubbles", "overlap"):
-        fail(f"{themes_path}: layout should be bubbles or overlap, not {tdoc.get('layout')!r}")
+    if layout not in ("bubbles", "overlap", "network"):
+        fail(f"{themes_path}: layout should be bubbles, overlap or network, not {tdoc.get('layout')!r}")
     if layout == "overlap" and len(themes) > 3:
         fail(f"{themes_path}: layout: overlap draws two or three overlapping circles, and you have {len(themes)} "
              f"themes. Merge some themes, or use layout: bubbles")
@@ -141,13 +143,14 @@ def load(papers_path, themes_path):
         for k in th["papers"]:
             if k in theme_of:
                 fail(f"{themes_path}: '{k}' is in two themes ({themes[theme_of[k]]['name']}, {th['name']}). "
-                     f"To show a paper in two themes, set layout: overlap and list it under also: in the second theme")
+                     f"To show a paper in two themes, set layout: overlap or layout: network and list it under "
+                     f"also: in the second theme")
             theme_of[k] = t
         also = th.get("also") or []
         if not isinstance(also, list):
             fail(f"{themes_path}: also: of '{th['name']}' should be a list, like [key1, key2]")
-        if also and layout != "overlap":
-            fail(f"{themes_path}: '{th['name']}' has also:, which only works with layout: overlap")
+        if also and layout == "bubbles":
+            fail(f"{themes_path}: '{th['name']}' has also:, which only works with layout: overlap or layout: network")
         th["also"] = [str(k) for k in also]
     missing = [k for k in keys if k not in theme_of]
     unknown = [k for k in theme_of if k not in set(keys)]
@@ -181,7 +184,33 @@ def load(papers_path, themes_path):
             fail(f"{papers_path}: posted: of '{p['key']}' should be a year, like 2022, not {p.get('posted')!r}")
         working = str(p.get("status", "published")).lower().startswith("work")
         p["posted"] = int(ps) if ps and not working and int(ps) < p["ynum"] else None
+        # where: the place or places a paper is about (optional), for the Where buttons
+        w = p.get("where") or []
+        if isinstance(w, dict):
+            fail(f"{papers_path}: where: of '{p['key']}' should be a place or a list of places, like [Brazil, Mexico]")
+        p["where"] = list(dict.fromkeys(plain(x) for x in (w if isinstance(w, list) else [w]) if plain(x)))
     return pdoc, tdoc, papers, themes, layout
+
+
+def places(papers, tdoc, themes_path="themes.yaml"):
+    """The Where buttons. themes.yaml, where: all gives a button for every place named in papers.yaml (the
+    place with most papers first); a list gives those places, in that order. Without where:, no buttons."""
+    want = tdoc.get("where")
+    if want in (None, False, "", [], "off", "none"):
+        return []
+    n = Counter(w for p in papers for w in p["where"])
+    if not n:
+        fail(f"{themes_path}: where: is set, but no paper in papers.yaml has where: (like where: [Brazil, Mexico])")
+    if want is True or str(want).strip().lower() in ("all", "on", "yes"):
+        return sorted(n, key=lambda w: (-n[w], w))
+    if not isinstance(want, list):
+        fail(f"{themes_path}: where: should be all or a list of places, like [Brazil, Mexico], not {want!r}")
+    want = [plain(w) for w in want]
+    unknown = [w for w in want if w not in n]
+    if unknown:
+        fail(f"{themes_path}: where: lists {', '.join(unknown)}, but no paper in papers.yaml has that place. "
+             f"Places in papers.yaml: {', '.join(sorted(n))}")
+    return want
 
 
 # --- links from shared words ----------------------------------------------------------------------
@@ -549,6 +578,133 @@ def venn(papers, themes, g=26, dot=8, tall=False):
     return [[round(x, 1), round(y, 1)] for x, y in P], labels, halos, int(round(bottom - top))
 
 
+def tag(p, most=24):
+    """The few words shown beside a paper's dot with layout: network: label: from papers.yaml, or else
+    the handle or title, cut at a word."""
+    s = plain(p.get("label"))
+    if s:
+        return s
+    s = plain(p.get("handle")) or re.split(r"[:?]", plain(p["title"]))[0].strip()
+    if len(s) <= most:
+        return s
+    cut = s.rfind(" ", 0, most)
+    return s[:cut if cut > 8 else most].rstrip(" ,;-") + "…"
+
+
+def network(papers, themes, dot=8, tall=False):
+    """layout: network. Each theme a hub with its name inside, each paper on a line from its hub with a few
+    words under its dot (tag()). A paper also listed under also: of another theme sits between the two
+    hubs. Up to three hubs sit on a ring in the order of themes.yaml, more in two rows (tall: down the page,
+    left and right in turn);
+    a hub's own papers fan out around it, and dots with their words are then pushed apart until none
+    covers another or a hub. Returns positions, hub names, hubs, the words' extents, and the height."""
+    nt, n = len(themes), len(papers)
+    hs = [[p["theme"]] + [t for t in p["themes"] if t != p["theme"]] for p in papers]
+    # hub names, wrapped; all hubs the same size, big enough for the longest name
+    size = 12.5 if not tall else 11.5
+    lh = size * 1.15
+    names = []
+    for th in themes:
+        lines, line = [], ""
+        for word in th["name"].split():
+            if line and len(line) + 1 + len(word) > 11:
+                lines.append(line)
+                line = word
+            else:
+                line = (line + " " + word).strip()
+        names.append(lines + [line])
+    hub = max(34.0, max(math.hypot(max(len(s) for s in ls) * size * 0.56 / 2, len(ls) * lh / 2) for ls in names) + 6)
+    ts = 11.5                       # size of the words under a dot
+    half = [max(dot, len(tag(p)) * ts * 0.54 / 2) + 5 for p in papers]
+    up, down = dot + 3, dot + 17   # a dot's box: room above it, and below it for the words
+    alone = [[i for i in range(n) if hs[i] == [t]] for t in range(nt)]
+    most = max(len(a) for a in alone) if nt else 0
+    arm = (40 if not tall else 34) + 4 * max(0, most - 5)
+    reach = hub + arm + down + 12   # how far a hub's own papers reach
+    def place(k):  # the whole picture with the hubs k times as far apart
+        W = 1000.0 if not tall else 400.0
+        if tall:
+            C = [[W / 2 + (0 if nt == 1 else (-1 if t % 2 == 0 else 1) * 0.12 * W), t * (1.55 * reach * k)] for t in range(nt)]
+        elif nt == 1:
+            C = [[W / 2, 0.0]]
+        elif nt <= 3:
+            ang = [math.radians(-90 - 180 / nt + 360 * t / nt) for t in range(nt)]
+            ring = k * (2 * reach + 40) / (2 * math.sin(math.pi / nt))
+            C = [[W / 2 + 1.35 * ring * math.cos(a), 0.85 * ring * math.sin(a)] for a in ang]
+        else:  # four or more: two rows, the lower one shifted half a step when it is shorter
+            first, step = -(-nt // 2), k * (2 * reach + 40)
+            W = max(W, first * step + 200)
+            C = [[W / 2 + (t - (first - 1) / 2) * step, 0.0] for t in range(first)] + \
+                [[W / 2 + (t - (nt - first - 1) / 2) * step, 0.9 * step] for t in range(nt - first)]
+        mid = [sum(c[0] for c in C) / nt, sum(c[1] for c in C) / nt]
+        home = [None] * n
+        for t in range(nt):  # a hub's own papers fan out on the side that faces away from the other hubs
+            out = math.atan2(C[t][1] - mid[1], C[t][0] - mid[0]) if math.hypot(C[t][0] - mid[0], C[t][1] - mid[1]) > 1 else -math.pi / 2
+            own = len(alone[t])
+            gap = min(0.95, 2 * math.pi / max(own, 1))
+            for m, i in enumerate(alone[t]):
+                a = out + (m - (own - 1) / 2) * gap
+                home[i] = [C[t][0] + (hub + arm) * math.cos(a), C[t][1] + (hub + arm) * math.sin(a)]
+        for i in range(n):  # a paper in two or more themes sits between their hubs, a little nearer its home theme
+            if len(hs[i]) > 1:
+                rest = 0.48 / (len(hs[i]) - 1)
+                home[i] = [sum(C[t][d] * (rest if m else 0.52) for m, t in enumerate(hs[i])) for d in (0, 1)]
+        # a fixed small shift to start from, so the picture is the same on every build
+        P = [[home[i][0] + (i % 3 - 1) * 6, home[i][1] + (i % 5 - 2) * 6] for i in range(n)]
+        for step in range(2500):  # 700 steps with a pull toward home, then until nothing overlaps
+            pull = 0.04 if step < 700 else 0.0
+            clear = True
+            for i in range(n):
+                P[i][0] += (home[i][0] - P[i][0]) * pull
+                P[i][1] += (home[i][1] - P[i][1]) * pull
+            for i in range(n):  # keep the boxes (dot and words) apart
+                for j in range(i + 1, n):
+                    ox = half[i] + half[j] - abs(P[i][0] - P[j][0])
+                    oy = up + down + 4 - abs(P[i][1] - P[j][1])
+                    if ox <= 0 or oy <= 0:
+                        continue
+                    clear = clear and min(ox, oy) < 0.5
+                    if oy < ox or tall:  # tall: the box has no room sideways, so always up and down
+                        s = (1 if P[i][1] <= P[j][1] else -1) * oy / 2
+                        P[i][1] -= s
+                        P[j][1] += s
+                    else:
+                        s = (1 if P[i][0] < P[j][0] else -1) * ox / 2
+                        P[i][0] -= s
+                        P[j][0] += s
+            for i in range(n):  # and outside every hub
+                for hx, hy in C:
+                    px = min(max(hx, P[i][0] - half[i]), P[i][0] + half[i])
+                    py = min(max(hy, P[i][1] - up), P[i][1] + down)
+                    dx, dy = px - hx, py - hy
+                    d, least = math.hypot(dx, dy), hub + 10
+                    if d >= least:
+                        continue
+                    if d < 0.01:
+                        dx, dy = (P[i][0] - hx) or 1.0, P[i][1] - hy
+                    ln = math.hypot(dx, dy) or 1.0
+                    P[i][0] += dx / ln * (least - d) * 0.6
+                    P[i][1] += dy / ln * (least - d) * 0.6
+                P[i][0] = min(max(P[i][0], half[i] + 4), W - half[i] - 4)
+            if step >= 900 and clear:
+                break
+        return P, C, W, clear
+
+    # hubs further apart until no two names overlap
+    for k in (1.0, 1.15, 1.3, 1.5, 1.75, 2.0, 2.5):
+        P, C, W, clear = place(k)
+        if clear:
+            break
+    top = min(min(c[1] - hub for c in C), min(q[1] - up for q in P)) - 10
+    bottom = max(max(c[1] + hub for c in C), max(q[1] + down for q in P)) + 10
+    labels = [dict(x=round(C[t][0], 1), y=round(C[t][1] - top - (len(names[t]) - 1) * lh / 2 + size * 0.35, 1), size=size,
+                   lines=names[t], w=round(max(len(s) for s in names[t]) * size * 0.56), anchor="middle", inside=1)
+              for t in range(nt)]
+    halos = [dict(x=round(C[t][0], 1), y=round(C[t][1] - top, 1), r=round(hub, 1)) for t in range(nt)]
+    extent = [(P[i][0] - half[i], P[i][0] + half[i]) for i in range(n)]
+    return [[round(x, 1), round(y - top, 1)] for x, y in P], labels, halos, extent, int(round(bottom - top))
+
+
 def entries(papers):
     """The timeline's dots: each paper in its year; and for a published paper with posted:, a slot in the
     year it first came out (shown only while you point at the paper). Slot ids are len(papers) + i.
@@ -643,9 +799,10 @@ def timeline_tall(papers, themes, W, step=19):
     return split(out, papers) + (axis, int(y + 10))
 
 
-def fit_width(pos, labels, halos, lo, hi, need=0):
-    """Center what is drawn in a box just wide enough for it (between lo and hi, and at least need)."""
-    ext = [(l["x"] - l["w"] / 2, l["x"] + l["w"] / 2) if l["anchor"] == "middle" else
+def fit_width(pos, labels, halos, lo, hi, need=0, more=()):
+    """Center what is drawn in a box just wide enough for it (between lo and hi, and at least need).
+    more: other things drawn, as (left, right) pairs."""
+    ext = list(more) + [(l["x"] - l["w"] / 2, l["x"] + l["w"] / 2) if l["anchor"] == "middle" else
            (l["x"], l["x"] + l["w"]) if l["anchor"] == "start" else (l["x"] - l["w"], l["x"]) for l in labels]
     x0 = min(min(h["x"] - h["r"] for h in halos), min(e[0] for e in ext)) - 6
     x1 = max(max(h["x"] + h["r"] for h in halos), max(e[1] for e in ext)) + 6
@@ -667,23 +824,29 @@ def build(papers_path, themes_path, out_dir):
     """Build one map: out_dir/research-map.js and out_dir/index.html."""
     pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path)
     E = links(papers, tdoc)
-    overlap = layout == "overlap"
+    where = places(papers, tdoc, Path(themes_path).name)
+    overlap, net = layout == "overlap", layout == "network"
+
+    def draw(tall=False, beside=False):  # the map: positions, theme names, circles, height, other extents
+        if net:
+            pos, labels, halos, more, H = network(papers, themes, tall=tall)
+            return pos, labels, halos, H, more
+        if overlap:
+            return venn(papers, themes, tall=tall or beside) + ((),)
+        return (bubbles(papers, themes, E, W=440, H=900, tall=True) if tall else bubbles(papers, themes, E, W=1000)) + ((),)
+
     # wide screens: fit the box to what is drawn, but leave the timeline room for every year
-    pos, labels, halos, H = venn(papers, themes) if overlap else bubbles(papers, themes, E, W=1000)
+    pos, labels, halos, H, more = draw()
     ys = [e[1] for e in entries(papers)]
     need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * (max(ys) - min(ys) + 1)
-    W, pos = fit_width(pos, labels, halos, 600, 1600, need)
+    W, pos = fit_width(pos, labels, halos, 600, 1600, need, more)
     H = max(H, 70 * len(themes) + 60)
     tpos, ghost, axis, Ht = timeline(papers, themes, W, H)
     H = max(H, Ht)
     wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
     # narrow screens: the same map turned on its side
-    if overlap:
-        pos, labels, halos, H = venn(papers, themes, tall=True)
-        W, pos = fit_width(pos, labels, halos, 320, 2000)
-    else:
-        pos, labels, halos, H = bubbles(papers, themes, E, W=440, H=900, tall=True)
-        W, pos = fit_width(pos, labels, halos, 320, 720)
+    pos, labels, halos, H, more = draw(tall=True)
+    W, pos = fit_width(pos, labels, halos, 320, 2000 if overlap else 720, more=more)
     tpos, ghost, axis, Ht = timeline_tall(papers, themes, W)
     tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
     layouts = dict(wide=wide, tall=tall)
@@ -693,8 +856,8 @@ def build(papers_path, themes_path, out_dir):
         fail(f"themes.yaml: timeline should be switch or beside, not {tdoc.get('timeline')!r}")
     if view == "beside":
         # overlapping circles: names above and below the circles (as on a phone), which takes less width
-        pos, labels, halos, H = venn(papers, themes, tall=True) if overlap else bubbles(papers, themes, E, W=1000)
-        W, pos = fit_width(pos, labels, halos, 280, 1200)
+        pos, labels, halos, H, more = draw(beside=True)
+        W, pos = fit_width(pos, labels, halos, 280, 1600 if net else 1200, more=more)
         Wt = 46 + 7 * max(len(t["name"]) for t in themes) + 14 + 30 * (max(ys) - min(ys) + 1)
         tpos, ghost, axis, Ht = timeline(papers, themes, Wt, min(H, 70 * len(themes) + 58), right=14)
         layouts["beside"] = dict(map=dict(W=W, H=H, map=pos, labels=labels, halos=halos),
@@ -726,8 +889,9 @@ def build(papers_path, themes_path, out_dir):
             v=plain(p.get("venue")), y=p["ylabel"], w=str(p.get("status", "published")).lower().startswith("work"),
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
-            **({"ps": p["posted"]} if p["posted"] else {})) for i, p in enumerate(papers)],
-        links=E,
+            **({"ps": p["posted"]} if p["posted"] else {}), **({"n": tag(p)} if net else {}),
+            **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
+        links=E, **({"where": where} if where else {}),
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
     js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
@@ -759,7 +923,11 @@ DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default."),
          ("overlap", "Overlapping circles", "examples/overlap-themes.yaml", "overlap",
           "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes."),
          ("beside", "Side by side", "examples/beside-themes.yaml", "beside",
-          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen.")]
+          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen."),
+         ("network", "Hubs and spokes", "examples/network-themes.yaml", "network",
+          "<code>layout: network</code> in themes.yaml: each theme a hub, each paper on a line from its hub, a few "
+          "words beside it. Click a paper or a hub to see dotted lines to the other themes the paper speaks to. "
+          "<code>where: all</code> adds the Where buttons.")]
 
 
 def demo(out):
@@ -793,7 +961,7 @@ TABS_CSS = """  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom:
 """
 
 TABS_JS = """<script>
-(function () {  // tabs; the address ends in #overlap or #beside to open that tab
+(function () {  // tabs; the address ends in #overlap, #beside or #network to open that tab
   var tabs = document.querySelectorAll("[data-tab]");
   var show = function (k) {
     tabs.forEach(function (t) {

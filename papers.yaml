@@ -8,6 +8,9 @@
 #   key       a short unique id, used in themes.yaml (e.g. placeholder2024nonresponse)
 #   title     the full title (in quotes if it contains a colon)
 #   handle    optional: a short label shown when you point at the dot (for long titles)
+#   label     optional, for layout: network: two or three words shown under the dot
+#   where     optional: the place or places the paper is about, e.g. [Brazil, Mexico]; with where: in
+#             themes.yaml, buttons above the map light up the papers set in one place
 #   authors   a list of names
 #   year      a year, or a word such as "forthcoming"
 #   status    published (filled dot) or working (hollow dot); default published
@@ -35,6 +38,8 @@ papers:
     status: working
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026satisficing
+    label: Speeders in panels
+    where: [United States, Germany]
     abstract: >
       Respondents in online panels often answer quickly and pick the same option down a grid. We
       compare six ways to flag such satisficing respondents using response times, grid patterns and
@@ -49,6 +54,8 @@ papers:
     posted: 2022
     venue: Fictional Methods Review
     url: https://example.org/placeholder2025weighting
+    label: Weighting panels
+    where: [United States]
     abstract: >
       Online panels are cheap but their respondents differ from the population. We test whether
       weighting online panels on past vote and turnout, in addition to demographics, brings survey
@@ -62,6 +69,8 @@ papers:
     year: 2024
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024nonresponse
+    label: Who answers?
+    where: [United States]
     abstract: >
       Falling response rates raise the worry that people who answer surveys differ from those who do
       not. Linking a telephone survey and an online survey to a voter file, we measure nonresponse bias
@@ -75,6 +84,8 @@ papers:
     posted: 2020
     venue: Fictional Methods Review
     url: https://example.org/placeholder2023list
+    label: List experiments
+    where: [Brazil]
     abstract: >
       List experiments let respondents report sensitive behavior without revealing their own answer.
       We validate list experiments against official records of a sensitive behavior and find that they
@@ -87,6 +98,8 @@ papers:
     year: 2021
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2021mode
+    label: Mode effects
+    where: [Germany]
     abstract: >
       Many surveys now combine telephone, online and mail modes. Randomly assigning respondents to
       modes, we separate mode effects on answers from differences in who responds in each mode. Mode
@@ -99,6 +112,8 @@ papers:
     year: 2019
     venue: Fictional Methods Review
     url: https://example.org/placeholder2019attention
+    label: Attention checks
+    where: [United States]
     abstract: >
       Attention checks are a common screen for careless respondents in online surveys. In three
       experiments, failing an attention check predicts lower data quality, but excluding those who fail
@@ -111,6 +126,8 @@ papers:
     year: 2017
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2017panel
+    label: Panel conditioning
+    where: [Germany]
     abstract: >
       Answering the same political questions repeatedly may change how panel members think and act.
       Comparing fresh respondents with long-time members of a political panel, we find that panel
@@ -123,6 +140,8 @@ papers:
     year: 2015
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2015social
+    label: Social desirability
+    where: [United States, Brazil]
     abstract: >
       People overstate behavior they see as good citizenship. Using a question wording experiment, we
       show that face-saving response options reduce reported turnout, reported donations and reported
@@ -137,6 +156,8 @@ papers:
     status: working
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026mail
+    label: Mail voting
+    where: [United States]
     abstract: >
       Several states moved to sending every registered voter a mail ballot. Using the staggered
       adoption of all-mail elections across counties and individual records from the voter file, we
@@ -150,6 +171,8 @@ papers:
     year: forthcoming
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2025registration
+    label: Automatic registration
+    where: [United States]
     abstract: >
       Automatic voter registration adds people to the voter rolls when they visit a state agency. We
       follow new registrants in the voter file and find that automatic registration adds many people
@@ -162,6 +185,8 @@ papers:
     year: 2024
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024polling
+    label: Polling place closures
+    where: [United States]
     abstract: >
       Counties closed polling places after rules for oversight changed. Comparing voters whose polling
       place closed with neighbors whose polling place stayed open, we find that a closure lowers
@@ -174,6 +199,8 @@ papers:
     year: 2022
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2022validated
+    label: Overreported turnout
+    where: [United States, Germany, Brazil]
     abstract: >
       Surveys report turnout well above official figures. Matching respondents from three surveys to
       the voter file, we separate overreporting from the higher turnout of people who take surveys.
@@ -186,6 +213,8 @@ papers:
     year: 2020
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2020wait
+    label: Waiting to vote
+    where: [United States]
     abstract: >
       Long lines on election day may keep people from voting. Using smartphone location data from
       polling places, we measure waiting times nationwide. Voters in poorer neighborhoods wait longer;
@@ -197,6 +226,8 @@ papers:
     year: 2018
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2018reminders
+    label: Text reminders
+    where: [Brazil]
     abstract: >
       In a field experiment with half a million registered voters, we sent text message reminders
       before a local election. Reminders raised turnout by less than one point overall, and more for
@@ -209,6 +240,8 @@ papers:
     year: 2016
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2016local
+    label: Local elections
+    where: [Germany]
     abstract: >
       Turnout in local elections is often below a quarter of registered voters. Using election
       results from two thousand cities, we show that holding local elections on the same day as
@@ -223,6 +256,8 @@ papers:
     status: working
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026heat
+    label: Heat waves
+    where: [United States]
     abstract: >
       Do people worry more about climate change after a local heat wave? Linking daily temperature
       records to a large rolling survey, we find that concern about climate change rises after
@@ -235,6 +270,8 @@ papers:
     status: working
     venue: Working paper (fictional)
     url: https://example.org/placeholder2025carbon
+    label: Framing a carbon tax
+    where: [United States, Germany, Brazil, India]
     abstract: >
       Support for a carbon tax depends on how it is described. In a survey experiment in four
       countries, telling respondents that revenue is returned as a dividend raises support for a carbon
@@ -248,6 +285,8 @@ papers:
     posted: 2022
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024weather
+    label: Extreme weather
+    where: [Germany]
     abstract: >
       Floods and wildfires may change how people vote. Comparing election results in counties hit by
       extreme weather with similar counties nearby, we find small gains for green parties after a
@@ -259,6 +298,8 @@ papers:
     year: 2023
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2023trust
+    label: Trust in scientists
+    where: [United States]
     abstract: >
       People who trust scientists support climate policy more. Using panel survey data, we show that
       changes in trust in scientists predict later changes in support for climate policy, but not the
@@ -271,6 +312,8 @@ papers:
     year: 2021
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2021local
+    label: Wind farms
+    where: [Germany]
     abstract: >
       Most people support renewable energy but some oppose projects near their homes. Surveying
       residents before and after wind farms were built, we find that local opposition falls once the
@@ -282,6 +325,8 @@ papers:
     year: 2019
     venue: Fictional Methods Review
     url: https://example.org/placeholder2019measuring
+    label: Measuring attitudes
+    where: [United States, India]
     abstract: >
       Survey questions about climate change differ widely in wording, which makes estimates hard to
       compare. In a large question wording experiment, we show that measured concern about climate

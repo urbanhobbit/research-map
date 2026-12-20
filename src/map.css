@@ -55,6 +55,32 @@
 .rmap-svg.rmap-time .rmap-halos, .rmap-svg.rmap-time .rmap-bands { opacity: 0; pointer-events: none; }
 .rmap-svg.rmap-time .rmap-axis { opacity: 1; }
 .rmap-svg.rmap-time .rmap-label, .rmap-svg.rmap-time.rmap-dim .rmap-label { opacity: 0; pointer-events: none; }
+/* layout: network: each theme a solid hub with its name inside; each paper on a line from its hub, a few
+   words under its dot; a dotted line to another theme shows after a click on the paper or on a hub */
+.rmap-net .rmap-halo { fill-opacity: 1; }
+.rmap-net .rmap-halo:hover { fill-opacity: .86; }
+.rmap-net .rmap-halo.rmap-held { fill-opacity: .8; }
+.rmap-label.rmap-in { stroke: none; pointer-events: none; }
+.rmap-label.rmap-in:hover { text-decoration: none; }
+.rmap-spokes { pointer-events: none; transition: opacity .4s; }
+.rmap-spoke path { fill: none; stroke-linecap: round; transition: opacity .2s; }
+.rmap-spoke .rmap-main { stroke-width: 2.4; stroke-opacity: .55; }
+.rmap-spoke .rmap-also { stroke-width: 1.6; stroke-dasharray: 2 5; opacity: 0; }
+.rmap-spoke.rmap-open .rmap-also { opacity: 1; }
+.rmap-name { font-size: 11.5px; fill: var(--rmap-ink); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; transition: opacity .3s; }
+.rmap-svg.rmap-dim .rmap-spoke { opacity: .15; }
+.rmap-svg.rmap-dim .rmap-spoke.rmap-on { opacity: 1; }
+.rmap-svg.rmap-dim .rmap-spoke.rmap-on .rmap-main { stroke-opacity: .9; }
+.rmap-svg.rmap-net.rmap-dim .rmap-halo { opacity: .4; }
+.rmap-svg.rmap-net.rmap-dim .rmap-halo.rmap-on { opacity: 1; }
+.rmap-svg.rmap-net.rmap-dim .rmap-label.rmap-in { opacity: 1; }
+.rmap-svg.rmap-time .rmap-spokes, .rmap-svg.rmap-time .rmap-name { opacity: 0; pointer-events: none; }
+/* where: buttons above the map; the papers set elsewhere fade, unless you point at one */
+.rmap-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--rmap-muted); }
+.rmap-where button { font: inherit; color: var(--rmap-title); background: #fff; border: 1px solid var(--rmap-title); border-radius: 4px; padding: 1px 8px; cursor: pointer; }
+.rmap-where button[aria-pressed="true"] { background: var(--rmap-title); color: #fff; }
+.rmap-svg .rmap-node.rmap-out:not(.rmap-hot), .rmap-svg.rmap-dim .rmap-node.rmap-out.rmap-on:not(.rmap-hot) { opacity: .13; }
+.rmap-svg .rmap-spoke.rmap-out, .rmap-svg.rmap-dim .rmap-spoke.rmap-out.rmap-on { opacity: .1; }
 /* the card */
 .rmap-pop { position: absolute; z-index: 5; width: 540px; max-width: 100%; background: rgba(255,255,255,.78);
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border: 1px solid #d3dee3; border-radius: 8px;
