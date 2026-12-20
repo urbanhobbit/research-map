@@ -924,7 +924,7 @@ YX = '<a href="https://yiqingxu.org">Yiqing Xu</a>'
 SL = '<a href="https://shengqiaolin.com">Shengqiao Lin</a>'
 TV = '<a href="https://venturatiago.com/research-map/">Tiago Ventura</a>'
 DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
-          f"Source: the map on {YX}'s homepage. The working-paper years on the timeline come from {SL}'s version."),
+          f"Source: the map on {YX}'s homepage."),
          ("overlap", "Overlapping circles", "examples/overlap-themes.yaml", "overlap",
           "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes.",
           f"Source: {SL}'s version of the map."),
