@@ -178,7 +178,7 @@ names it too. [CHANGELOG.md](CHANGELOG.md) lists what each version changed; each
 
 ## Credits
 
-Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. The overlapping circles
-and the working-paper years on the timeline come from [Shengqiao Lin](https://shengqiaolin.com)'s
+Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. The overlapping circles,
+the side-by-side view and the working-paper years on the timeline come from [Shengqiao Lin](https://shengqiaolin.com)'s
 version of the map on his website. The hubs and spokes and the Where buttons come from
 [Tiago Ventura](https://venturatiago.com)'s version on his. MIT license.

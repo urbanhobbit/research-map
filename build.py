@@ -918,22 +918,30 @@ def build(papers_path, themes_path, out_dir):
           f"{out / 'index.html'} and {out / 'research-map.js'}")
 
 
-# the template's own demo: one page with a tab for each look, all from the same made-up papers
-DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default."),
+# the template's own demo: one page with a tab for each look, all from the same made-up papers; the
+# last field says whose map the look comes from, shown under the tab
+YX = '<a href="https://yiqingxu.org">Yiqing Xu</a>'
+SL = '<a href="https://shengqiaolin.com">Shengqiao Lin</a>'
+TV = '<a href="https://venturatiago.com/research-map/">Tiago Ventura</a>'
+DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
+          f"Source: the map on {YX}'s homepage. The working-paper years on the timeline come from {SL}'s version."),
          ("overlap", "Overlapping circles", "examples/overlap-themes.yaml", "overlap",
-          "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes."),
+          "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes.",
+          f"Source: {SL}'s version of the map."),
          ("beside", "Side by side", "examples/beside-themes.yaml", "beside",
-          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen."),
+          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen.",
+          f"Source: {SL}'s version of the map."),
          ("network", "Hubs and spokes", "examples/network-themes.yaml", "network",
           "<code>layout: network</code> in themes.yaml: each theme a hub, each paper on a line from its hub, a few "
           "words beside it. Click a paper or a hub to see dotted lines to the other themes the paper speaks to. "
-          "<code>where: all</code> adds the Where buttons.")]
+          "<code>where: all</code> adds the Where buttons.",
+          f"Source: {TV}'s version of the map.")]
 
 
 def demo(out):
     """Build each look (its script in its own folder) and one index.html with a tab for each. The old
     addresses overlap/ and beside/ forward to their tabs."""
-    for key, name, themes, sub, _ in DEMOS:
+    for key, name, themes, sub, _, _ in DEMOS:
         build(HERE / "papers.yaml", HERE / themes, out / sub)
         if sub:
             (out / sub / "index.html").write_text(
@@ -941,10 +949,10 @@ def demo(out):
                 f'<link rel="canonical" href="../#{key}"><a href="../#{key}">{name}</a>\n', encoding="utf-8")
     tabs = ('<div class="tabs" role="tablist">' + "".join(
         f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" data-tab="{k}">{n}</button>'
-        for k, n, _, _, _ in DEMOS) + "</div>\n" + "".join(
+        for k, n, _, _, _, _ in DEMOS) + "</div>\n" + "".join(
         f'<div class="panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}" hidden><p class="note">{note}</p>'
-        f'<div data-research-map></div></div>\n' for k, _, _, _, note in DEMOS) + "".join(
-        f'<script src="{sub + "/" if sub else ""}research-map.js"></script>\n' for _, _, _, sub, _ in DEMOS) + TABS_JS)
+        f'<div data-research-map></div><p class="source">{src}</p></div>\n' for k, _, _, _, note, src in DEMOS) + "".join(
+        f'<script src="{sub + "/" if sub else ""}research-map.js"></script>\n' for _, _, _, sub, _, _ in DEMOS) + TABS_JS)
     page = (out / "index.html").read_text(encoding="utf-8")
     page = page.replace('<script src="research-map.js"></script>\n', tabs, 1).replace("</style>", TABS_CSS + "</style>", 1)
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -957,6 +965,8 @@ TABS_CSS = """  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom:
   .tabs button[aria-selected="true"] { color: #0b4f6c; border-bottom-color: #0b4f6c; font-weight: 600; }
   .note { color: #636d73; font-size: 13.5px; margin: 6px 0 10px; }
   .note code { font-size: 12.5px; color: #3d4950; }
+  .source { color: #636d73; font-size: 13px; margin: 10px 0 0; }
+  .source a { color: #137595; }
   @media (max-width: 480px) { .tabs { gap: 0; } .tabs button { font-size: 13px; padding: 6px 8px; } }
 """
 
