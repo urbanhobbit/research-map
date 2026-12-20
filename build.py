@@ -100,8 +100,10 @@ def read_yaml(path):
              f"in it: put the title in quotes, like title: \"Who Answers? Bias in Surveys\". Details: {e}")
 
 
-def load(papers_path, themes_path):
+def load(papers_path, themes_path, extra=None):
     pdoc, tdoc = read_yaml(papers_path), read_yaml(themes_path)
+    if extra and isinstance(tdoc, dict):
+        tdoc.update(extra)  # settings the demo page adds to an example file
     papers_path, themes_path = Path(papers_path).name, Path(themes_path).name  # for messages
     if not isinstance(pdoc, dict) or not isinstance(pdoc.get("papers"), list) or not pdoc["papers"]:
         fail(f"{papers_path}: expected a list of papers under 'papers:'")
@@ -820,9 +822,9 @@ def trim(s, words=70):
     return " ".join(w) if len(w) <= words else " ".join(w[:words]).rstrip(",;:.") + " …"
 
 
-def build(papers_path, themes_path, out_dir):
+def build(papers_path, themes_path, out_dir, extra=None):
     """Build one map: out_dir/research-map.js and out_dir/index.html."""
-    pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path)
+    pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path, extra)
     E = links(papers, tdoc)
     where = places(papers, tdoc, Path(themes_path).name)
     overlap, net = layout == "overlap", layout == "network"
@@ -918,41 +920,42 @@ def build(papers_path, themes_path, out_dir):
           f"{out / 'index.html'} and {out / 'research-map.js'}")
 
 
-# the template's own demo: one page with a tab for each look, all from the same made-up papers; the
-# last field says whose map the look comes from, shown under the tab
+# the template's own demo: one page with a tab for each look, all from the same made-up papers. Fields:
+# tab key, tab name, themes file, folder, note, whose map the look comes from (shown under the map), and
+# settings added to the themes file
 YX = '<a href="https://yiqingxu.org">Yiqing Xu</a>'
 SL = '<a href="https://shengqiaolin.com">Shengqiao Lin</a>'
 TV = '<a href="https://venturatiago.com/research-map/">Tiago Ventura</a>'
 DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
-          f"Source: the map on {YX}'s homepage."),
-         ("overlap", "Overlapping circles", "examples/overlap-themes.yaml", "overlap",
-          "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes.",
-          f"Source: {SL}'s version of the map."),
-         ("beside", "Side by side", "examples/beside-themes.yaml", "beside",
-          "<code>timeline: beside</code> in themes.yaml: the map and the timeline next to each other on a wide screen.",
-          f"Source: {SL}'s version of the map."),
+          f"Source: the map on {YX}'s homepage.", None),
+         ("overlap", "Overlapping circles, side by side", "examples/overlap-themes.yaml", "overlap",
+          "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes. <code>timeline: beside</code>: "
+          "the map and the timeline next to each other on a wide screen.",
+          f"Source: {SL}'s version of the map.", {"timeline": "beside"}),
          ("network", "Hubs and spokes", "examples/network-themes.yaml", "network",
           "<code>layout: network</code> in themes.yaml: each theme a hub, each paper on a line from its hub, a few "
           "words beside it. Click a paper or a hub to see dotted lines to the other themes the paper speaks to. "
           "<code>where: all</code> adds the Where buttons.",
-          f"Source: {TV}'s version of the map.")]
+          f"Source: {TV}'s version of the map.", None)]
 
 
 def demo(out):
     """Build each look (its script in its own folder) and one index.html with a tab for each. The old
-    addresses overlap/ and beside/ forward to their tabs."""
-    for key, name, themes, sub, _, _ in DEMOS:
-        build(HERE / "papers.yaml", HERE / themes, out / sub)
-        if sub:
-            (out / sub / "index.html").write_text(
+    addresses overlap/, beside/ and network/ forward to their tabs (beside/ to the overlap tab, which now
+    shows both)."""
+    for key, name, themes, sub, _, _, extra in DEMOS:
+        build(HERE / "papers.yaml", HERE / themes, out / sub, extra)
+        for old in ([sub, "beside"] if key == "overlap" else [sub] if sub else []):
+            (out / old).mkdir(parents=True, exist_ok=True)
+            (out / old / "index.html").write_text(
                 f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../#{key}">'
                 f'<link rel="canonical" href="../#{key}"><a href="../#{key}">{name}</a>\n', encoding="utf-8")
     tabs = ('<div class="tabs" role="tablist">' + "".join(
         f'<button type="button" role="tab" id="tab-{k}" aria-controls="panel-{k}" data-tab="{k}">{n}</button>'
-        for k, n, _, _, _, _ in DEMOS) + "</div>\n" + "".join(
+        for k, n, _, _, _, _, _ in DEMOS) + "</div>\n" + "".join(
         f'<div class="panel" role="tabpanel" id="panel-{k}" aria-labelledby="tab-{k}" hidden><p class="note">{note}</p>'
-        f'<div data-research-map></div><p class="source">{src}</p></div>\n' for k, _, _, _, note, src in DEMOS) + "".join(
-        f'<script src="{sub + "/" if sub else ""}research-map.js"></script>\n' for _, _, _, sub, _, _ in DEMOS) + TABS_JS)
+        f'<div data-research-map></div><p class="source">{src}</p></div>\n' for k, _, _, _, note, src, _ in DEMOS) + "".join(
+        f'<script src="{sub + "/" if sub else ""}research-map.js"></script>\n' for _, _, _, sub, _, _, _ in DEMOS) + TABS_JS)
     page = (out / "index.html").read_text(encoding="utf-8")
     page = page.replace('<script src="research-map.js"></script>\n', tabs, 1).replace("</style>", TABS_CSS + "</style>", 1)
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -971,7 +974,7 @@ TABS_CSS = """  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom:
 """
 
 TABS_JS = """<script>
-(function () {  // tabs; the address ends in #overlap, #beside or #network to open that tab
+(function () {  // tabs; the address ends in #overlap or #network to open that tab (#beside: the overlap tab)
   var tabs = document.querySelectorAll("[data-tab]");
   var show = function (k) {
     tabs.forEach(function (t) {
@@ -983,7 +986,7 @@ TABS_JS = """<script>
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { show(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
   });
-  var pick = function () { var k = location.hash.slice(1); show(document.getElementById("panel-" + k) ? k : tabs[0].dataset.tab); };
+  var pick = function () { var k = location.hash.slice(1); if (k === "beside") k = "overlap"; show(document.getElementById("panel-" + k) ? k : tabs[0].dataset.tab); };
   window.addEventListener("hashchange", pick);
   pick();
 })();

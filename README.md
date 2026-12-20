@@ -69,12 +69,12 @@ and move papers until the groups feel right:
 ## Options
 
 Five settings change how the map looks. Each is off unless you turn it on. The demo page shows the
-same made-up papers in each look, one tab each.
+same made-up papers with these settings, in three tabs.
 
 | Option | Where | What it does | Example |
 |---|---|---|---|
 | `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/overlap-themes.yaml) |
-| `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#beside) · [file](examples/beside-themes.yaml) |
+| `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/beside-themes.yaml) |
 | `layout: network` | `themes.yaml` | Each theme is a hub, each paper hangs from its hub on a line, a few words under its dot | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `where: all` | `themes.yaml`, with `where:` on papers in `papers.yaml` | Buttons above the map light up the papers set in one place | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
