@@ -4,11 +4,12 @@ The version number is in `build.py` (`VERSION`) and on the first line of the `re
 A bug fix raises the last number (1.0.1), a new feature or option the middle one (1.1.0), and a change
 that needs edits to your `papers.yaml` or `themes.yaml` the first one (2.0.0).
 
-## 1.2.0 (not released)
+## 1.2.0 (2026-12-25)
 
-One option from Jonathan Libgober's map of his papers, used with his permission. It is off unless you turn it on; a map without it draws as before.
+Two options built on Jonathan Libgober's map of his papers, used with his permission. Both are off unless you turn them on; a map without it draws as before.
 
 - `layout: partition` in `themes.yaml`: the papers fill one oval, a cell each, with the paper's name in its cell. Optional settings: `strand:` on themes, and `short_venue:`, `start:` and `status: revise` on papers.
+- `open: themes` in `themes.yaml`, with `layout: partition`: the map starts from the themes, and a click opens one theme's papers. It suits a long list of papers. `sketch:` in `papers.yaml` puts a small drawing of the paper's idea above its name there.
 
 ## 1.1.0 (2026-12-20)
 

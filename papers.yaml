@@ -19,6 +19,8 @@
 #             where the paper starts on the map; see the README
 #   posted    optional, for a published paper: the year it first came out as a working paper. The
 #             timeline then shows that year too when you point at the paper
+#   sketch    optional, for layout: partition with open: themes: a small drawing of the paper's idea, an SVG
+#             file in one color, e.g. sketches/placeholder2024nonresponse.svg; see the README
 #   venue     the journal or "Working paper"
 #   url       where the paper lives (a PDF, a journal page, SSRN, arXiv ...)
 #   summary   optional: one sentence shown on the card instead of the abstract
@@ -42,6 +44,7 @@ papers:
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026satisficing
     label: Speeders in panels
+    sketch: sketches/placeholder2026satisficing.svg
     where: [United States, Germany]
     abstract: >
       Respondents in online panels often answer quickly and pick the same option down a grid. We
@@ -58,6 +61,7 @@ papers:
     venue: Fictional Methods Review
     url: https://example.org/placeholder2025weighting
     label: Weighting panels
+    sketch: sketches/placeholder2025weighting.svg
     where: [United States]
     abstract: >
       Online panels are cheap but their respondents differ from the population. We test whether
@@ -73,6 +77,7 @@ papers:
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024nonresponse
     label: Who answers?
+    sketch: sketches/placeholder2024nonresponse.svg
     where: [United States]
     abstract: >
       Falling response rates raise the worry that people who answer surveys differ from those who do
@@ -88,6 +93,7 @@ papers:
     venue: Fictional Methods Review
     url: https://example.org/placeholder2023list
     label: List experiments
+    sketch: sketches/placeholder2023list.svg
     where: [Brazil]
     abstract: >
       List experiments let respondents report sensitive behavior without revealing their own answer.
@@ -102,6 +108,7 @@ papers:
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2021mode
     label: Mode effects
+    sketch: sketches/placeholder2021mode.svg
     where: [Germany]
     abstract: >
       Many surveys now combine telephone, online and mail modes. Randomly assigning respondents to
@@ -116,6 +123,7 @@ papers:
     venue: Fictional Methods Review
     url: https://example.org/placeholder2019attention
     label: Attention checks
+    sketch: sketches/placeholder2019attention.svg
     where: [United States]
     abstract: >
       Attention checks are a common screen for careless respondents in online surveys. In three
@@ -130,6 +138,7 @@ papers:
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2017panel
     label: Panel conditioning
+    sketch: sketches/placeholder2017panel.svg
     where: [Germany]
     abstract: >
       Answering the same political questions repeatedly may change how panel members think and act.
@@ -144,6 +153,7 @@ papers:
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2015social
     label: Social desirability
+    sketch: sketches/placeholder2015social.svg
     where: [United States, Brazil]
     abstract: >
       People overstate behavior they see as good citizenship. Using a question wording experiment, we
@@ -160,6 +170,7 @@ papers:
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026mail
     label: Mail voting
+    sketch: sketches/placeholder2026mail.svg
     where: [United States]
     abstract: >
       Several states moved to sending every registered voter a mail ballot. Using the staggered
@@ -175,6 +186,7 @@ papers:
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2025registration
     label: Automatic registration
+    sketch: sketches/placeholder2025registration.svg
     where: [United States]
     abstract: >
       Automatic voter registration adds people to the voter rolls when they visit a state agency. We
@@ -189,6 +201,7 @@ papers:
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024polling
     label: Polling place closures
+    sketch: sketches/placeholder2024polling.svg
     where: [United States]
     abstract: >
       Counties closed polling places after rules for oversight changed. Comparing voters whose polling
@@ -203,6 +216,7 @@ papers:
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2022validated
     label: Overreported turnout
+    sketch: sketches/placeholder2022validated.svg
     where: [United States, Germany, Brazil]
     abstract: >
       Surveys report turnout well above official figures. Matching respondents from three surveys to
@@ -217,6 +231,7 @@ papers:
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2020wait
     label: Waiting to vote
+    sketch: sketches/placeholder2020wait.svg
     where: [United States]
     abstract: >
       Long lines on election day may keep people from voting. Using smartphone location data from
@@ -230,6 +245,7 @@ papers:
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2018reminders
     label: Text reminders
+    sketch: sketches/placeholder2018reminders.svg
     where: [Brazil]
     abstract: >
       In a field experiment with half a million registered voters, we sent text message reminders
@@ -244,6 +260,7 @@ papers:
     venue: Review of Fictional Elections
     url: https://example.org/placeholder2016local
     label: Local elections
+    sketch: sketches/placeholder2016local.svg
     where: [Germany]
     abstract: >
       Turnout in local elections is often below a quarter of registered voters. Using election
@@ -260,6 +277,7 @@ papers:
     venue: Working paper (fictional)
     url: https://example.org/placeholder2026heat
     label: Heat waves
+    sketch: sketches/placeholder2026heat.svg
     where: [United States]
     abstract: >
       Do people worry more about climate change after a local heat wave? Linking daily temperature
@@ -274,6 +292,7 @@ papers:
     venue: Working paper (fictional)
     url: https://example.org/placeholder2025carbon
     label: Framing a carbon tax
+    sketch: sketches/placeholder2025carbon.svg
     where: [United States, Germany, Brazil, India]
     abstract: >
       Support for a carbon tax depends on how it is described. In a survey experiment in four
@@ -289,6 +308,7 @@ papers:
     venue: Journal of Fictional Politics
     url: https://example.org/placeholder2024weather
     label: Extreme weather
+    sketch: sketches/placeholder2024weather.svg
     where: [Germany]
     abstract: >
       Floods and wildfires may change how people vote. Comparing election results in counties hit by
@@ -302,6 +322,7 @@ papers:
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2023trust
     label: Trust in scientists
+    sketch: sketches/placeholder2023trust.svg
     where: [United States]
     abstract: >
       People who trust scientists support climate policy more. Using panel survey data, we show that
@@ -316,6 +337,7 @@ papers:
     venue: Fictional Opinion Quarterly
     url: https://example.org/placeholder2021local
     label: Wind farms
+    sketch: sketches/placeholder2021local.svg
     where: [Germany]
     abstract: >
       Most people support renewable energy but some oppose projects near their homes. Surveying
@@ -329,6 +351,7 @@ papers:
     venue: Fictional Methods Review
     url: https://example.org/placeholder2019measuring
     label: Measuring attitudes
+    sketch: sketches/placeholder2019measuring.svg
     where: [United States, India]
     abstract: >
       Survey questions about climate change differ widely in wording, which makes estimates hard to

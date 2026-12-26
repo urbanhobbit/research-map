@@ -132,7 +132,7 @@
           a.addEventListener("click", function (e) {
             e.preventDefault();
             var time = a.dataset.mv === "time";
-            panes.forEach(function (q) { q.esc(); });
+            panes.forEach(function (q) { q.outside(); });
             two[0].hidden = time; two[1].hidden = !time;
             box.querySelector(".rmap-k").hidden = !time;
             box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });

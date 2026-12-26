@@ -4,13 +4,21 @@
     // each paper sits at the average of its own cell. region, clip, cell, centroid, respond, solve and typeset
     // are his; do not adjust cells by hand, or the borders stop being an equilibrium.
     // Pointing at a cell leaves only that paper and the ones it is linked to; its details show under the map.
-    var partition = function (host) {
+    // With open: themes the reader starts from the themes, each the area its papers cover, and a click opens
+    // one theme: the same drawing with that theme's papers alone, a sketch above each name (sketch: in
+    // papers.yaml). partition() draws one map: all papers; or, given openTheme, all papers merged into their
+    // themes (only is null), or the papers of theme number only.
+    // This file uses D, el, safeUrl and here from map.js, and nothing else of it.
+    var partition = function (host, only, openTheme) {
+      if (D.open === "themes" && !openTheme) return themesFirst(host);
+      if (only === undefined) only = null;
+      var coarse = !!openTheme && only === null, single = only !== null;
       var T = D.themes, NS = "http://www.w3.org/2000/svg", uid = "rmap" + Math.random().toString(36).slice(2, 8);
       var GAP = { strand: 20, theme: 12, paper: 4 }, INK = "#1f2a30", LIGHT = "#ffffff", BG = "#ffffff";
       var mk = function (tag, cls, txt, up) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (up) up.appendChild(e); return e; };
       var root = mk("div", "rmap-part", null, host);
       var top = mk("div", "rmap-edge", null, root);
-      var svg = el("svg", { class: "rmap-cells", role: "group", "aria-label": "Map of " + D.papers.length + " papers, one cell each, grouped by theme" }, root);
+      var svg = el("svg", { class: "rmap-cells", role: "group", "aria-label": single ? T[only].name + ": one cell for each paper" : "Map of " + D.papers.length + " papers, " + (coarse ? "one area for each theme" : "one cell each, grouped by theme") }, root);
       var bottom = mk("div", "rmap-edge", null, root);
       var below = mk("div", "rmap-below", null, root); below.setAttribute("aria-live", "polite");
 
@@ -25,12 +33,20 @@
       var pale = function (k) { return mix(color[k], "#ffffff", 0.8); };
 
       // D.columns: the themes in columns of one or two (one above the other); D.strands: names over columns
-      var spot = {};
-      D.columns.forEach(function (c, i) { c.forEach(function (k, j) { spot[k] = { col: i, row: j, of: c.length }; }); });
-      var strandOf = function (k) { var s = -1; (D.strands || []).forEach(function (d, i) { if (d.cols.indexOf(spot[k].col) >= 0) s = i; }); return s; };
-      var P = D.papers.map(function (f, i) { return { i: i, f: f, k: f.th, s: strandOf(f.th), status: f.rr ? "rr" : f.w ? "wp" : "pub" }; }), N = P.length;
+      var COLS = single ? [[only]] : D.columns, spot = {};
+      COLS.forEach(function (c, i) { c.forEach(function (k, j) { spot[k] = { col: i, row: j, of: c.length }; }); });
+      var strandOf = function (k) { var s = -1; if (!single) (D.strands || []).forEach(function (d, i) { if (d.cols.indexOf(spot[k].col) >= 0) s = i; }); return s; };
+      // P: the papers drawn here (i: number here, g: number in D.papers); at: from the second to the first
+      var P = [], at = {};
+      D.papers.forEach(function (f, g) {
+        if (single && f.th !== only) return;
+        at[g] = P.length;
+        P.push({ i: P.length, g: g, f: f, k: f.th, s: strandOf(f.th), status: f.rr ? "rr" : f.w ? "wp" : "pub" });
+      });
+      var N = P.length, LINKS = D.links.filter(function (l) { return at[l[0]] !== undefined && at[l[1]] !== undefined; })
+        .map(function (l) { return [at[l[0]], at[l[1]], l[2], l[3]]; });
       var kin = P.map(function () { return {}; });
-      D.links.forEach(function (l) { kin[l[0]][l[1]] = kin[l[1]][l[0]] = { s: l[2], why: l[3] }; });
+      LINKS.forEach(function (l) { kin[l[0]][l[1]] = kin[l[1]][l[0]] = { s: l[2], why: l[3] }; });
       T.forEach(function (t, k) {  // each published paper gets its own shade of its theme's color
         var own = P.filter(function (p) { return p.k === k && p.status === "pub"; });
         var deep = mix(color[k], "#000000", 0.09), soft = mix(color[k], "#ffffff", 0.14);
@@ -92,9 +108,9 @@
       };
       var size = T.map(function (t, k) { return P.filter(function (p) { return p.k === k; }).length; });
       var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
-      var share = D.columns.map(function (c) { return sum(c.map(function (k) { return size[k]; })) / N; });
+      var share = COLS.map(function (c) { return sum(c.map(function (k) { return size[k]; })) / N; });
       var solve = function () {  // of several equilibria, keep the one with linked papers closest
-        if (P.every(function (p) { return p.f.st; })) {  // start: in papers.yaml: settle into the nearest equilibrium
+        if (!single && P.every(function (p) { return p.f.st; })) {  // start: in papers.yaml: settle into the nearest equilibrium
           omega = region(0, 120);
           pts = respond(P.map(function (p) { return tall ? [W * p.f.st[1], H * p.f.st[0]] : [W * p.f.st[0], H * p.f.st[1]]; }), 600, 0.002);
           return;
@@ -104,13 +120,13 @@
         var best = null, bestScore = Infinity, goes = N > 30 ? 16 : 40;
         for (var go = 0; go < goes; go++) {
           var ys = respond(P.map(function (p) {
-            var at = spot[p.k], u0 = sum(share.slice(0, at.col)), col = D.columns[at.col], n = share[at.col] * N;
-            var v0 = at.row ? size[col[0]] / n : 0, u = u0 + share[at.col] * (0.12 + 0.76 * rnd()), v = v0 + size[p.k] / n * (0.12 + 0.76 * rnd());
+            var q = spot[p.k], u0 = sum(share.slice(0, q.col)), col = COLS[q.col], n = share[q.col] * N;
+            var v0 = q.row ? size[col[0]] / n : 0, u = u0 + share[q.col] * (0.12 + 0.76 * rnd()), v = v0 + size[p.k] / n * (0.12 + 0.76 * rnd());
             return tall ? [W * v, H * u] : [W * u, H * v];
           }), 30, 0.5);
           var areas = ys.map(function (_, i) { return centroid(cell(i, ys))[2]; });
-          var score = D.links.reduce(function (s, l) { return s + Math.hypot(ys[l[0]][0] - ys[l[1]][0], ys[l[0]][1] - ys[l[1]][1]); }, 0) / Math.hypot(W, H);
-          T.forEach(function (t, k) {  // every theme must stay in one piece
+          var score = LINKS.reduce(function (s, l) { return s + Math.hypot(ys[l[0]][0] - ys[l[1]][0], ys[l[0]][1] - ys[l[1]][1]); }, 0) / Math.hypot(W, H);
+          if (!single) T.forEach(function (t, k) {  // every theme must stay in one piece
             var ids = P.filter(function (p) { return p.k === k; }).map(function (p) { return p.i; }), seen = {}, todo = [ids[0]], n = 1;
             seen[ids[0]] = 1;
             while (todo.length) { var i = todo.pop(); ids.forEach(function (j) { if (!seen[j] && touches(i, j, ys)) { seen[j] = 1; n++; todo.push(j); } }); }
@@ -140,12 +156,16 @@
       // a line may also break after a hyphen; a piece that follows one is joined without a space
       var words = function (s) { return s ? s.replace(/([^ -]-)(?=[^ -])/g, "$1\u200b").split(/ |(?=\u200b)/) : []; };
       var join = function (line, w) { return w.charAt(0) === "\u200b" ? line + w.slice(1) : (line ? line + " " : "") + w; };
-      var typeset = function (poly, title, sub) {
+      // art: the height of a sketch to leave room for above the name (lines.top is where it goes)
+      var typeset = function (poly, title, sub, art) {
+        art = art || 0;
         var c = centroid(poly), x = c[0], y = c[1], tw = words(title), sw = words(sub), air = tall ? 0 : 3;
         for (var f = 17; f >= 9; f -= 0.5) {
           var g = Math.max(10, Math.min(13.5, f * 0.82));
           for (var nt = 1; nt <= 5; nt++) for (var ns = sw.length ? 1 : 0; ns <= (sw.length ? 3 : 0); ns++) for (var e = 0; e < 5; e++) {
-            var even = [0.62, 0.72, 0.82, 0.91, 1][e], total = nt * f * 1.14 + ns * g * 1.16 + 2, lines = [], t = y - total / 2, ok = true;
+            var even = [0.62, 0.72, 0.82, 0.91, 1][e], total = art + nt * f * 1.14 + ns * g * 1.16 + 2, lines = [], t = y - total / 2 + art;
+            var ok = !art || room(poly, x, t - art, t - art * 0.3) >= art * 0.62;
+            lines.top = t - art;
             [[tw, nt, f, 0, 1.14], [sw, ns, g, 1, 1.16]].forEach(function (b) {
               var ws = b[0], k = 0;
               for (var l = 0; l < b[1]; l++) {
@@ -165,7 +185,7 @@
 
       // --- drawing
       var path = function (poly) { return poly.length ? "M" + poly.map(function (p) { return p[0].toFixed(2) + " " + p[1].toFixed(2); }).join("L") + "Z" : ""; };
-      var gap = function (i, j) { return P[i].s !== P[j].s ? GAP.strand : P[i].k !== P[j].k ? GAP.theme : GAP.paper; };
+      var gap = function (i, j) { return coarse && P[i].k === P[j].k ? -0.6 : P[i].s !== P[j].s ? GAP.strand : P[i].k !== P[j].k ? GAP.theme : GAP.paper; };
       var seams = function (up) {  // a line down the middle of each gap between themes
         for (var i = 0; i < N; i++) {
           var poly = cell(i, pts);
@@ -199,40 +219,109 @@
         seams(el("g", { class: "rmap-seams" }, svg));
         var inner = region(4.5, 120);
         cells = P.map(function (p, i) {
-          var poly = cell(i, pts, gap), g = el("g", { class: "rmap-cell", role: "button", tabindex: 0, "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, svg), o = { g: g, poly: poly };
+          var poly = cell(i, pts, gap), g = el("g", coarse ? { "aria-hidden": "true" } : { role: "button", tabindex: 0, "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, svg), o = { g: g, poly: poly };
           o.base = el("path", { d: path(poly) }, g);
-          if (p.status === "wp") o.over = el("path", { d: path(cell(i, pts, function (a, b) { return gap(a, b) + 9; }, inner)), style: "fill:url(#" + uid + "d" + p.k + ")" }, g);
-          if (p.status === "rr") o.over = el("path", { d: path(poly), style: "fill:url(#" + uid + "h" + p.k + ")" }, g);
+          if (!coarse && p.status === "wp") o.over = el("path", { d: path(cell(i, pts, function (a, b) { return gap(a, b) + 9; }, inner)), style: "fill:url(#" + uid + "d" + p.k + ")" }, g);
+          if (!coarse && p.status === "rr") o.over = el("path", { d: path(poly), style: "fill:url(#" + uid + "h" + p.k + ")" }, g);
           el("path", { class: "rmap-ring", d: path(poly) }, g);
           o.text = el("g", {}, g);
-          var lines = typeset(poly, p.f.n, p.f.sv || "") || typeset(poly, p.f.n, "") || typeset(poly, "\u2026", "") || [];
-          lines.forEach(function (l) { el("text", { x: l.x, y: l.y, style: "font-size:" + l.size + "px" }, o.text).textContent = l.line; });
-          g.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") enter({ paper: i }); });
+          if (!coarse) label(p, poly, o);
+          g.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") enter(coarse ? { theme: p.k } : { paper: i }); });
           g.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") leave(300); });
-          g.addEventListener("click", function (e) { e.stopPropagation(); var same = pin && pin.paper === i; over = null; pin = same ? null : { paper: i }; paint(); });
+          g.addEventListener("click", function (e) { e.stopPropagation(); if (coarse) return openTheme(p.k); var same = pin && pin.paper === i; over = null; pin = same ? null : { paper: i }; paint(); toDetails(); });
           g.addEventListener("focus", function () { if (g.matches(":focus-visible")) enter({ paper: i }); });
           g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); over = null; pin = { paper: i }; paint(); } });
           return o;
         });
+        if (coarse) names();
         paint();
+      };
+      // the words in a paper's cell, with its sketch above them when one theme is open and there is room
+      var label = function (p, poly, o) {
+        var lines = null, sk = single && p.f.sk;
+        for (var h = tall ? 62 : 104; sk && !lines && h >= 34; h -= 6) {
+          lines = typeset(poly, p.f.n, p.f.sv, h);
+          if (lines && lines[0].size < 12.5 && h > 46) lines = null;  // rather a smaller sketch than small words
+          if (!lines) continue;
+          var a = el("g", { class: "rmap-sketch" }, o.text);
+          a.innerHTML = p.f.sk;
+          var v = a.firstElementChild, box = v.getAttribute("viewBox").split(/[ ,]+/).map(Number), w = Math.min(h * box[2] / box[3], h * 1.5);
+          [["x", lines[0].x - w / 2], ["y", lines.top - 2], ["width", w], ["height", h]].forEach(function (q) { v.setAttribute(q[0], q[1].toFixed(1)); });
+        }
+        lines = lines || typeset(poly, p.f.n, p.f.sv || "") || typeset(poly, p.f.n, "") || typeset(poly, "\u2026", "") || [];
+        lines.forEach(function (l) { el("text", { x: l.x, y: l.y, style: "font-size:" + l.size + "px" }, o.text).textContent = l.line; });
+      };
+      // open: themes, the first view: each theme's name, its number of papers and what is under way, set as
+      // large as its area allows, near the middle of the area
+      var names = function () {
+        var g = el("g", { class: "rmap-names" }, svg), step = tall ? 3 : 6, nx = Math.floor(W / step), ny = Math.floor(H / step), grid = [];
+        var m = tall ? 6 : 4.2, inside = function (x, y) { return Math.pow(Math.abs(2 * x / W - 1), m) + Math.pow(Math.abs(2 * y / H - 1), m) < 0.97; };
+        var themeAt = function (x, y) {
+          var b = 0, d = Infinity;
+          pts.forEach(function (q, i) { var e = (q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y); if (e < d) { d = e; b = i; } });
+          return P[b].k;
+        };
+        for (var r = 0; r <= ny; r++) { grid.push([]); for (var c = 0; c <= nx; c++) grid[r].push(inside(c * step, r * step) ? themeAt(c * step, r * step) : -1); }
+        var wide = function (s, size, weight) { cx.font = weight + " " + size + "px " + family; return cx.measureText(s).width; };
+        top.textContent = "";
+        T.forEach(function (t, k) {
+          var own = P.filter(function (p) { return p.k === k; }), now = own.filter(function (p) { return p.status !== "pub"; }).map(function (p) { return p.f.n; });
+          var count = own.length + (own.length === 1 ? " paper" : " papers"), done = null;
+          var mx = sum(own.map(function (p) { return pts[p.i][0]; })) / own.length, my = sum(own.map(function (p) { return pts[p.i][1]; })) / own.length;
+          // [size of the name, papers under way to list], best first
+          [[20, 3], [20, 2], [18, 2], [18, 1], [16, 1], [18, 0], [16, 0], [14, 0], [12, 0], [11, 0]].forEach(function (tr) {
+            var f = tall ? Math.max(10.5, tr[0] - 3) : tr[0], news = now.slice(0, tr[1]);
+            if (done || news.length < Math.min(tr[1], now.length)) return;
+            for (var nl = 1; nl <= 4 && !done; nl++) {
+              var ws = t.name.split(" "), ls = [], line = "";
+              var lim = Math.max(wide(t.name, f, 600) / nl * 1.12, Math.max.apply(null, ws.map(function (w) { return wide(w, f, 600); })));
+              ws.forEach(function (w) { if (line && wide(line + " " + w, f, 600) > lim) { ls.push(line); line = w; } else line = (line ? line + " " : "") + w; });
+              ls.push(line);
+              var rows = ls.map(function (l) { return [l, f, 600]; }).concat([[count, f * 0.72, 400]]);
+              if (news.length) rows = rows.concat([["Now:", f * 0.72, 400]], news.map(function (n) { return [n, f * 0.72, 500]; }));
+              var w = Math.max.apply(null, rows.map(function (q) { return wide(q[0], q[1], q[2]); })), h = sum(rows.map(function (q) { return q[1] * 1.28; }));
+              var hw = Math.ceil((w / 2 + (tall ? 3 : 12)) / step), hh = Math.ceil((h / 2 + (tall ? 3 : 8)) / step), best = null, near = Infinity;
+              for (var r = hh; r <= ny - hh; r++) for (var c = hw; c <= nx - hw; c++) {
+                var d = Math.hypot(c * step - mx, r * step - my), ok = grid[r][c] === k && d < near;
+                for (var a = -hh; a <= hh && ok; a += 2) for (var b = -hw; b <= hw && ok; b += 2) if (grid[r + a][c + b] !== k) ok = false;
+                if (ok) { near = d; best = [c * step, r * step]; }
+              }
+              if (best) done = { at: best, rows: rows, h: h };
+            }
+          });
+          var go = function (e) { e.stopPropagation(); openTheme(k, undefined, true); };
+          if (!done) {  // no room inside: a button above the map
+            top.className = "rmap-edge rmap-list";
+            var b = mk("button", "", null, top); b.type = "button"; b.dataset.themeK = k;
+            mk("i", "", null, b).style.background = color[k]; b.appendChild(document.createTextNode(t.name)); b.addEventListener("click", go);
+            return;
+          }
+          var y = done.at[1] - done.h / 2, tg = el("g", { role: "button", tabindex: 0, "aria-label": t.name + ", " + count, style: "fill:" + ink(color[k]) }, g);
+          tg.dataset.themeK = k;
+          tg.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(e); } });
+          done.rows.forEach(function (q) { y += q[1] * 1.28; el("text", { x: done.at[0], y: y - q[1] * 0.3, style: "font-size:" + q[1].toFixed(1) + "px;font-weight:" + q[2] + (q[2] === 400 ? ";opacity:.85" : "") }, tg).textContent = q[0]; });
+        });
       };
       var paint = function () {
         var now = over || pin, one = now && now.paper != null ? now.paper : null;
         var inGroup = now && one === null ? function (p) { return now.theme != null ? p.k === now.theme : p.s === now.strand; } : null;
         svg.classList.toggle("rmap-focus", one !== null);
+        // where: buttons. In the first view a theme stays lit if any of its papers is set there
+        var here1 = function (p) { return coarse ? P.some(function (q) { return q.k === p.k && okHere(q.f); }) : okHere(p.f); };
         P.forEach(function (p, i) {
           var o = cells[i], main = i === one, near = one !== null && !main && kin[one][i];
-          var full = p.status === "pub" ? p.shade : color[p.k], c = near ? mix(full, BG, 0.72) : full, textured = !near && o.over;
-          o.g.setAttribute("class", "rmap-cell" + (main ? " rmap-main" : near ? " rmap-near" : one !== null ? " rmap-gone" : inGroup && !inGroup(p) || !okHere(p.f) ? " rmap-back" : ""));
+          var full = p.status === "pub" && !coarse ? p.shade : color[p.k], c = near ? mix(full, BG, 0.72) : full, textured = !near && o.over;
+          o.g.setAttribute("class", "rmap-cell" + (main ? " rmap-main" : near ? " rmap-near" : one !== null ? " rmap-gone" : inGroup && !inGroup(p) || !here1(p) ? " rmap-back" : ""));
           o.g.setAttribute("aria-pressed", !!pin && pin.paper === i);
           o.base.style.fill = c;
           if (o.over) o.over.style.opacity = textured ? 1 : 0;
           var ground = textured && p.status === "wp" ? pale(p.k) : c;
-          o.text.style.fill = ink(ground);
+          o.text.style.fill = o.text.style.color = ink(ground);
+          o.text.style.setProperty("--hole", ground);  // what a sketch leaves open
           // a wide halo clears the texture behind the words
           o.text.style.stroke = textured ? ground : "none"; o.text.style.strokeWidth = textured ? (p.status === "wp" ? 7 : 4) : 0;
         });
-        var lit = function (p) { return one !== null ? p.i === one || kin[one][p.i] : inGroup ? inGroup(p) : true; };
+        var lit = function (p) { return !here1(p) && coarse ? false : one !== null ? p.i === one || kin[one][p.i] : inGroup ? inGroup(p) : true; };
         root.querySelectorAll("[data-theme-k]").forEach(function (b) { b.classList.toggle("rmap-away", !P.some(function (p) { return p.k === +b.dataset.themeK && lit(p); })); });
         root.querySelectorAll("[data-strand-k]").forEach(function (b) { b.classList.toggle("rmap-away", !P.some(function (p) { return p.s === +b.dataset.strandK && lit(p); })); });
         report(one);
@@ -240,14 +329,19 @@
 
       // --- the paper under the map
       var told;
-      var related = function (i) { return Object.keys(kin[i]).map(Number).sort(function (a, b) { return kin[i][b].s - kin[i][a].s; }); };
+      // every linked paper, closest first, as numbers in D.papers; with one theme open, some are in other themes
+      var related = function (i) {
+        var g = P[i].g;
+        return D.links.filter(function (l) { return l[0] === g || l[1] === g; }).sort(function (a, b) { return b[2] - a[2]; }).map(function (l) { return l[0] === g ? l[1] : l[0]; });
+      };
       var showPaper = function (i) {
         var f = P[i].f, u = safeUrl(f.u), img = safeUrl(f.f), card = mk("div", "rmap-panel", null, below);
         if (img) { var im = mk("img", "", null, card); im.alt = ""; im.src = /^(https?:|\/)/i.test(img) ? img : here + img; }
+        else if (f.sk && single) { var ar = mk("div", "rmap-art", null, card); ar.innerHTML = f.sk; ar.style.color = color[f.th]; }
         var d = mk("div", "", null, card), tag = mk("span", "rmap-tag", T[f.th].name, d);
         tag.style.color = mix(color[f.th], "#000000", lum(color[f.th]) > 0.3 ? 0.45 : 0);
         var t = mk(u ? "a" : "span", "rmap-t", f.t, d);
-        if (u) { t.href = u; t.target = "_blank"; t.rel = "noopener"; }
+        if (u) { t.href = u; if (t.host !== location.host) { t.target = "_blank"; t.rel = "noopener"; } }
         var au = mk("div", "rmap-au", null, d);
         f.a.forEach(function (a, n) { if (n) au.appendChild(document.createTextNode(", ")); mk(a === D.owner ? "b" : "span", "", a, au); });
         var ve = mk("div", "rmap-ve", null, d);
@@ -259,8 +353,13 @@
           var p = mk("p", "rmap-rel", "Related: ", d);
           rel.forEach(function (j, n) {
             if (n) p.appendChild(document.createTextNode(" \u00b7 "));
-            var b = mk("button", "", P[j].f.n, p); b.type = "button"; b.title = P[j].f.t;
-            b.addEventListener("click", function (e) { e.stopPropagation(); over = null; pin = { paper: j }; paint(); });
+            var q = D.papers[j], b = mk("button", "", q.n, p); b.type = "button"; b.title = q.t;
+            if (single) b.style.color = mix(color[q.th], "#000000", lum(color[q.th]) > 0.3 ? 0.45 : 0.1);
+            b.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (at[j] === undefined) return openTheme(q.th, j);  // a paper in another theme: open that theme on it
+              over = null; pin = { paper: at[j] }; paint(); toDetails();
+            });
           });
         }
       };
@@ -281,10 +380,17 @@
       var report = function (one) {
         if (told === one) return;
         told = one; below.textContent = "";
-        if (one !== null) showPaper(one); else key();
+        if (one !== null) showPaper(one); else if (coarse) mk("div", "rmap-pkey", "Click a theme to see its papers.", below); else key();
+      };
+      // after a click: if the details are off the screen (a tall map on a phone), bring them in
+      var toDetails = function () {
+        if (!pin || pin.paper == null) return;
+        var b = below.getBoundingClientRect(), calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (b.top > window.innerHeight - 90 || b.bottom < 60) below.scrollIntoView({ block: b.height < window.innerHeight ? "end" : "start", behavior: calm ? "auto" : "smooth" });
       };
       var reserve = function () {  // hold room for the longest entry, so the page never jumps
-        below.style.minHeight = ""; told = undefined; below.textContent = ""; key();
+        below.style.minHeight = ""; told = undefined;
+        if (coarse) return; below.textContent = ""; key();
         var most = below.offsetHeight;
         if (window.matchMedia && matchMedia("(hover: hover)").matches) P.forEach(function (p, i) { below.textContent = ""; showPaper(i); most = Math.max(most, Math.ceil(below.getBoundingClientRect().height) + 1); });
         below.textContent = ""; below.style.minHeight = most + "px";
@@ -300,12 +406,21 @@
       below.addEventListener("pointerenter", function () { clearTimeout(later); clearTimeout(soon); });
       root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") leave(120); });
       svg.addEventListener("focusout", function () { leave(50); });
-      var clear = function () { clearTimeout(soon); clearTimeout(later); if (pin || over) { pin = over = null; paint(); } };
+      var clear = function () { var had = !!pin; clearTimeout(soon); clearTimeout(later); if (pin || over) { pin = over = null; paint(); } return had; };
       svg.addEventListener("click", clear);
 
       // --- theme names, above and below the map; on a phone with more than two columns, all above it
       var edges = function () {
         top.textContent = ""; bottom.textContent = "";
+        if (coarse) return;  // the names are inside the areas
+        if (single) {
+          top.className = "rmap-edge rmap-list";
+          var back = mk("button", "rmap-back1", "\u2039 All themes", top), h = mk("span", "rmap-open", null, top);
+          back.type = "button"; back.addEventListener("click", function (e) { e.stopPropagation(); openTheme(null, undefined, !e.detail); });
+          mk("i", "", null, h).style.background = color[only];
+          h.appendChild(document.createTextNode(T[only].name + ", " + N + (N === 1 ? " paper" : " papers")));
+          return;
+        }
         var nc = D.columns.length, S = D.strands || [];
         var name = function (up, txt, kind, id, at, css) {
           var b = mk("button", kind === "strand" ? "rmap-strand" : "", null, up); b.type = "button";
@@ -342,7 +457,10 @@
         var w = Math.round(root.clientWidth);
         if (!w || w === W) return;
         W = w; tall = W < 560;
-        H = Math.round(tall ? W * 1.85 * Math.max(1, N / 16) : Math.max(440, Math.min(560, W * 0.62)) * Math.max(1, N / 20));
+        // one screen for the themes; an open theme is as tall as its papers need
+        if (coarse) H = Math.round(tall ? W * 1.7 : Math.max(380, Math.min(560, W * 0.52)));
+        else if (single) H = Math.round(tall ? Math.max(W * 0.95, W * 0.31 * N) : Math.max(400, Math.min(540, W * 0.5)) * Math.max(1, N / 12));
+        else H = Math.round(tall ? W * 1.85 * Math.max(1, N / 16) : Math.max(440, Math.min(560, W * 0.62)) * Math.max(1, N / 20));
         family = getComputedStyle(root).fontFamily || family;
         solve(); omega = region(0, 120); edges(); reserve(); build();
       };
@@ -351,5 +469,27 @@
       if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(wait); wait = setTimeout(layout, 120); }).observe(root);
       else window.addEventListener("resize", layout);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (W) { reserve(); build(); } });
-      return { esc: clear, outside: function () { if (pin) clear(); }, where: function (ok) { okHere = ok; if (cells.length) paint(); } };
+      return { show: function (g) { over = null; pin = { paper: at[g] }; paint(); toDetails(); }, focus: function () { var b = root.querySelector(coarse ? "[data-theme-k][tabindex], [data-theme-k]" : "button"); if (b) b.focus(); },
+        esc: clear, outside: function () { if (pin) clear(); }, where: function (ok) { okHere = ok; if (cells.length) paint(); } };
+    };
+    // open: themes: the map of the themes, and one map for each theme once it is opened
+    var themesFirst = function (host) {
+      var maps = {}, open = null, ok = function () { return true; };
+      var go = function (k, g, keys) {  // theme k (null: all themes), on paper g if given; keys: by keyboard
+        if (maps[open]) { maps[open].esc(); maps[open].box.hidden = true; }
+        open = k;
+        if (maps[k]) maps[k].box.hidden = false;
+        else {
+          var d = document.createElement("div"); d.className = "rmap-level"; host.appendChild(d);
+          maps[k] = partition(d, k, go); maps[k].box = d;
+        }
+        maps[k].where(ok);
+        if (g !== undefined) maps[k].show(g); else if (keys) maps[k].focus();
+      };
+      go(null);
+      return {
+        esc: function () { if (!maps[open].esc() && open !== null) go(null); },  // first the paper, then the theme
+        outside: function () { maps[open].outside(); },
+        where: function (f) { ok = f; maps[open].where(f); }
+      };
     };

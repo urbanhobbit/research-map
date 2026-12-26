@@ -1,0 +1,28 @@
+# The same made-up papers as papers.yaml, drawn with layout: partition and open: themes: the map starts
+# from the themes, and a click on a theme shows its papers, a cell each, with a sketch above each name
+# (sketch: in papers.yaml). Good for a long list of papers. Build it with
+#   python3 build.py --themes examples/themes-first-themes.yaml
+
+layout: partition
+open: themes
+
+themes:
+  - name: Survey methods
+    color: '#0b4f6c'
+    papers: [placeholder2026satisficing, placeholder2025weighting, placeholder2024nonresponse, placeholder2023list,
+             placeholder2021mode, placeholder2019attention, placeholder2017panel, placeholder2015social]
+  - name: Elections and turnout
+    color: '#5f8a3a'
+    papers: [placeholder2026mail, placeholder2025registration, placeholder2024polling, placeholder2022validated,
+             placeholder2020wait, placeholder2018reminders, placeholder2016local]
+  - name: Climate opinion
+    color: '#c2563f'
+    papers: [placeholder2026heat, placeholder2025carbon, placeholder2024weather, placeholder2023trust, placeholder2021local,
+             placeholder2019measuring]
+
+# Links come from the words papers share. Fix them by hand where the words mislead (all optional).
+cut:
+  - [placeholder2018reminders, placeholder2021local]      # both say "local", nothing more
+add:
+  - [placeholder2017panel, placeholder2022validated, measuring turnout in surveys]
+ignore_words: [survey, surveys, respondents, effects, people]

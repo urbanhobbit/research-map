@@ -16,6 +16,9 @@
 #         between the two hubs. See examples/network-themes.yaml.
 #         partition fills one oval with the papers, a cell each, with the paper's name in it. See
 #         examples/partition-themes.yaml.
+# open: papers (the default): with layout: partition, the map shows every paper at once.
+#       themes: it starts from the themes, and a click on one shows its papers, with their sketches
+#       (sketch: in papers.yaml). See examples/themes-first-themes.yaml.
 # timeline: switch (the default): Map and Timeline links swap the two views.
 #           beside: on a wide screen, the map and the timeline sit side by side.
 # where: (not set, the default): no buttons.

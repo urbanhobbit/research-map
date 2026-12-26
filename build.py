@@ -16,7 +16,8 @@ add one by hand. The layout is computed here, once, so every visitor sees the sa
 themes.yaml picks one of four layouts: bubbles (each theme its own bubble), overlap (two or three
 overlapping circles, so a paper can sit in two themes at once), network (each theme a hub, each
 paper on a line from its hub, its short name beside it) or partition (the papers fill one oval, a cell
-each, with the paper's name in it; this one is laid out in the browser, by src/partition.js). With timeline: beside it also lays out the map
+each, with the paper's name in it; this one is laid out in the browser, by src/partition.js; open: themes
+shows the themes first and a theme's papers, with sketches, on a click). With timeline: beside it also lays out the map
 and a compact timeline side by side, and with where: it adds buttons that light up the papers set in
 one place.
 """
@@ -27,6 +28,7 @@ import random
 import re
 import shutil
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -40,6 +42,7 @@ except ImportError:
 
 HERE = Path(__file__).resolve().parent
 TOPK, FLOOR = 3, 0.10   # links: each paper's 3 closest papers, if their similarity is at least FLOOR
+SHAPES = {"svg", "g", "path", "line", "polyline", "polygon", "rect", "circle", "ellipse", "text"}  # in a sketch
 ADDED = 0.2             # strength given to a link added by hand
 COLORS = ["#0b4f6c", "#5f8a3a", "#c2563f", "#5a5ea8", "#a8003b", "#7b5e8f", "#b07d1a", "#2f7f7a"]
 
@@ -131,6 +134,11 @@ def load(papers_path, themes_path, extra=None):
     if layout == "overlap" and len(themes) > 3:
         fail(f"{themes_path}: layout: overlap draws two or three overlapping circles, and you have {len(themes)} "
              f"themes. Merge some themes, or use layout: bubbles")
+    first = str(tdoc.get("open") or "papers").strip().lower()
+    if first not in ("papers", "themes"):
+        fail(f"{themes_path}: open should be papers or themes, not {tdoc.get('open')!r}")
+    if first == "themes" and layout != "partition":
+        fail(f"{themes_path}: open: themes only works with layout: partition")
     theme_of = {}
     for t, th in enumerate(themes):
         if not isinstance(th, dict) or th.get("name") in (None, ""):
@@ -620,6 +628,36 @@ def columns(themes, themes_path="themes.yaml"):
     return cols, strands
 
 
+def sketch(p, home):
+    """The drawing named by sketch: in papers.yaml, as SVG markup to put in the page. It takes the color of
+    the words around it, so it should be drawn in currentColor."""
+    name = str(p.get("sketch") or "").strip()
+    if not name:
+        return ""
+    src = (home / name).resolve()
+    if home not in src.parents:
+        fail(f"papers.yaml: the sketch for '{p['key']}' must be inside this folder, like sketches/{p['key']}.svg: {name}")
+    if not src.is_file():
+        fail(f"papers.yaml: sketch for '{p['key']}' not found: {name}")
+    try:
+        root = ET.fromstring(src.read_text(encoding="utf-8"))
+    except (ET.ParseError, UnicodeDecodeError) as e:
+        fail(f"{name}: not a valid SVG file ({e})")
+    bare = lambda s: s.split("}")[-1]
+    if bare(root.tag) != "svg" or not re.fullmatch(r"\s*-?[\d.]+([\s,]+-?[\d.]+){3}\s*", root.get("viewBox") or ""):
+        fail(f"{name}: a sketch should be an SVG file with a viewBox, like viewBox=\"0 0 100 72\"")
+    def write(e):  # shapes only: anything that could run, load or restyle the page is refused
+        tag = bare(e.tag)
+        if tag not in SHAPES:
+            fail(f"{name}: a sketch can use only {', '.join(sorted(SHAPES))}, not <{tag}>")
+        at = "".join(f' {bare(k)}="{esc(v)}"' for k, v in e.attrib.items() if not (e is root and bare(k) in ("width", "height")))
+        if re.search(r'\son|href|url\(|javascript:', at, re.I):
+            fail(f"{name}: a sketch cannot use links, url() or on... attributes")
+        return f"<{tag}{at}>" + (esc(e.text) if tag == "text" and e.text else "") + "".join(write(c) for c in e if isinstance(c.tag, str)) + f"</{tag}>"
+    esc = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    return write(root).replace("<svg", '<svg aria-hidden="true"', 1)
+
+
 def cell_name(p):
     """The words in a paper's cell: label:, or else the handle, or the title up to a colon or question mark."""
     return plain(p.get("label")) or plain(p.get("handle")) or re.split(r"[:?]", plain(p["title"]))[0].strip()
@@ -927,6 +965,9 @@ def build(papers_path, themes_path, out_dir, extra=None):
         rel = src.relative_to(home).as_posix()
         p["image"] = rel
         images.append((src, rel))
+    zoom = part and str(tdoc.get("open") or "").strip().lower() == "themes"
+    for p in papers:  # sketches show where one theme is open, so they go in only then
+        p["art"] = sketch(p, home) if zoom else ""
     data = dict(
         owner=pdoc.get("name") or "", style=layout, layouts=layouts,
         themes=[dict(id=slug(t["name"]), name=t["name"], color=t.get("color") or COLORS[k % len(COLORS)])
@@ -938,9 +979,10 @@ def build(papers_path, themes_path, out_dir, extra=None):
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
             **({"ps": p["posted"]} if p["posted"] else {}), **({"n": tag(p)} if net else {}),
             **({"n": cell_name(p), "sv": cell_venue(p)} if part else {}), **({"rr": True} if part and p["revise"] else {}),
+            **({"sk": p["art"]} if p["art"] else {}),
             **({"st": p["start"]} if part and p.get("start") else {}),
             **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
-        links=E, **({"where": where} if where else {}), **(data_part if part else {}),
+        links=E, **({"where": where} if where else {}), **(data_part if part else {}), **({"open": "themes"} if zoom else {}),
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
     js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
@@ -990,7 +1032,12 @@ DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
          ("partition", "Partition", "examples/partition-themes.yaml", "partition",
           "<code>layout: partition</code> in themes.yaml: every paper is a cell with its name in it. Point at a cell "
           "to see only that paper and the ones it is linked to.",
-          f"Source: {JL}'s map of his papers.", None)]
+          f"Source: {JL}'s map of his papers.", None),
+         ("themes", "Partition, theme by theme", "examples/themes-first-themes.yaml", "themes",
+          "<code>layout: partition</code> with <code>open: themes</code> in themes.yaml: the map starts from the "
+          "themes, and a click opens one. <code>sketch:</code> in papers.yaml puts a small drawing of the idea "
+          "above a paper's name.",
+          f"Source: {JL}'s map, with a first view for many papers and the sketches added by {YX}.", None)]
 
 
 def demo(out):
