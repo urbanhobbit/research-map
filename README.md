@@ -12,7 +12,7 @@ On a touch screen, tap a dot for its card, and drag the card aside with a finger
 **Timeline** lays the same papers out by year. On a phone or in a narrow column, the map turns on its side: the themes stack down the page, and the timeline runs down the page by year.
 
 See it live: [the example](https://teaching.yiqingxu.org/research-map/), with a tab for each look.
-Five options change the look; see [Options](#options).
+Six options change the look; see [Options](#options).
 
 ## Make your own
 
@@ -68,14 +68,15 @@ and move papers until the groups feel right:
 
 ## Options
 
-Five settings change how the map looks. Each is off unless you turn it on. The demo page shows the
-same made-up papers with these settings, in three tabs.
+Six settings change how the map looks. Each is off unless you turn it on. The demo page shows the
+same made-up papers with these settings, in four tabs.
 
 | Option | Where | What it does | Example |
 |---|---|---|---|
 | `layout: overlap` | `themes.yaml` | Themes become overlapping circles, so a paper can sit in two themes | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/overlap-themes.yaml) |
 | `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/beside-themes.yaml) |
 | `layout: network` | `themes.yaml` | Each theme is a hub, each paper hangs from its hub on a line, a few words under its dot | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
+| `layout: partition` | `themes.yaml` | The papers fill one oval, a cell each, with the paper's name in its cell | [live](https://teaching.yiqingxu.org/research-map/#partition) · [file](examples/partition-themes.yaml) |
 | `where: all` | `themes.yaml`, with `where:` on papers in `papers.yaml` | Buttons above the map light up the papers set in one place | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
 
@@ -127,6 +128,23 @@ themes:
   - name: Elections and turnout
     papers: [placeholder2022validated, placeholder2020wait]
 ```
+
+### A cell for every paper: `layout: partition`
+
+![Three themes sharing one oval; every paper is a cell with its name in it](assets/option-partition.png)
+
+With `layout: partition`, the papers fill one oval, a cell each, so a reader sees what every paper is
+about without pointing. Point at a cell, and only that paper and the ones it is linked to stay; its
+details show under the map. It reads best with up to about 25 papers; the map grows taller with more.
+
+- `label:` in `papers.yaml` is the name in the cell (without one, the `handle` or the start of the title).
+- `short_venue: APSR 2025` is the line under it (without one, the year or "working paper").
+- `status: revise` marks a paper under revise and resubmit; its cell is striped.
+- `strand:` on themes puts a larger name over a group of themes. Give one to every theme, or to none.
+- `start: [0.4, 0.38]` on a paper is where it starts, across and down, from 0 to 1. If every paper has
+  one, the map settles into the arrangement nearest to those points; otherwise it picks its own.
+
+A theme cannot have `also:` in this layout, and `timeline: beside` does not work with it.
 
 ### Where buttons: `where:`
 
@@ -181,4 +199,6 @@ names it too. [CHANGELOG.md](CHANGELOG.md) lists what each version changed; each
 Made by [Yiqing Xu](https://yiqingxu.org), from the map on his homepage. The overlapping circles,
 the side-by-side view and the working-paper years on the timeline come from [Shengqiao Lin](https://shengqiaolin.com)'s
 version of the map on his website. The hubs and spokes and the Where buttons come from
-[Tiago Ventura](https://venturatiago.com)'s version on his. MIT license.
+[Tiago Ventura](https://venturatiago.com)'s version on his. The partition layout is
+[Jonathan Libgober](https://jonlib.com)'s design and method, from the map on his website, used with his permission.
+MIT license.

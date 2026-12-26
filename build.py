@@ -13,9 +13,10 @@ site/index.html is a plain page that shows it.
 Links between papers come from the words their titles and abstracts share (TF-IDF cosine
 similarity: each paper's three closest papers, if close enough). themes.yaml can cut a link or
 add one by hand. The layout is computed here, once, so every visitor sees the same picture.
-themes.yaml picks one of three layouts: bubbles (each theme its own bubble), overlap (two or three
-overlapping circles, so a paper can sit in two themes at once) or network (each theme a hub, each
-paper on a line from its hub, its short name beside it). With timeline: beside it also lays out the map
+themes.yaml picks one of four layouts: bubbles (each theme its own bubble), overlap (two or three
+overlapping circles, so a paper can sit in two themes at once), network (each theme a hub, each
+paper on a line from its hub, its short name beside it) or partition (the papers fill one oval, a cell
+each, with the paper's name in it; this one is laid out in the browser, by src/partition.js). With timeline: beside it also lays out the map
 and a compact timeline side by side, and with where: it adds buttons that light up the papers set in
 one place.
 """
@@ -30,7 +31,7 @@ from collections import Counter
 from pathlib import Path
 
 # the template's version; a new one also gets an entry in CHANGELOG.md and a git tag (v1.0.0)
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 try:
     import yaml
@@ -125,8 +126,8 @@ def load(papers_path, themes_path, extra=None):
     if dup:
         fail(f"{papers_path}: keys used twice: {', '.join(dup)}")
     layout = str(tdoc.get("layout") or "bubbles").strip().lower()
-    if layout not in ("bubbles", "overlap", "network"):
-        fail(f"{themes_path}: layout should be bubbles, overlap or network, not {tdoc.get('layout')!r}")
+    if layout not in ("bubbles", "overlap", "network", "partition"):
+        fail(f"{themes_path}: layout should be bubbles, overlap, network or partition, not {tdoc.get('layout')!r}")
     if layout == "overlap" and len(themes) > 3:
         fail(f"{themes_path}: layout: overlap draws two or three overlapping circles, and you have {len(themes)} "
              f"themes. Merge some themes, or use layout: bubbles")
@@ -151,7 +152,7 @@ def load(papers_path, themes_path, extra=None):
         also = th.get("also") or []
         if not isinstance(also, list):
             fail(f"{themes_path}: also: of '{th['name']}' should be a list, like [key1, key2]")
-        if also and layout == "bubbles":
+        if also and layout in ("bubbles", "partition"):
             fail(f"{themes_path}: '{th['name']}' has also:, which only works with layout: overlap or layout: network")
         th["also"] = [str(k) for k in also]
     missing = [k for k in keys if k not in theme_of]
@@ -184,13 +185,21 @@ def load(papers_path, themes_path, extra=None):
         ps = str(p.get("posted", "")).strip()
         if ps and not ps.isdigit():
             fail(f"{papers_path}: posted: of '{p['key']}' should be a year, like 2022, not {p.get('posted')!r}")
-        working = str(p.get("status", "published")).lower().startswith("work")
+        # status: published, working, or revise (revise and resubmit: striped with layout: partition, a
+        # working paper everywhere else)
+        status = str(p.get("status", "published")).strip().lower()
+        p["revise"] = status.startswith(("revise", "r&r"))
+        working = p["working"] = status.startswith("work") or p["revise"]
         p["posted"] = int(ps) if ps and not working and int(ps) < p["ynum"] else None
         # where: the place or places a paper is about (optional), for the Where buttons
         w = p.get("where") or []
         if isinstance(w, dict):
             fail(f"{papers_path}: where: of '{p['key']}' should be a place or a list of places, like [Brazil, Mexico]")
         p["where"] = list(dict.fromkeys(plain(x) for x in (w if isinstance(w, list) else [w]) if plain(x)))
+        # start: where a paper starts on the partition map, [across, down] from 0 to 1 (optional)
+        st = p.get("start")
+        if st is not None and not (isinstance(st, list) and len(st) == 2 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in st)):
+            fail(f"{papers_path}: start: of '{p['key']}' should be two numbers between 0 and 1, like [0.4, 0.38]")
     return pdoc, tdoc, papers, themes, layout
 
 
@@ -593,6 +602,34 @@ def tag(p, most=24):
     return s[:cut if cut > 8 else most].rstrip(" ,;-") + "…"
 
 
+def columns(themes, themes_path="themes.yaml"):
+    """layout: partition. The themes in columns of two, one above the other, in the order of themes.yaml.
+    Themes that share a strand: (optional, a name over a group of themes) take columns of their own."""
+    named = [plain(t.get("strand")) for t in themes]
+    if not any(named):
+        return [list(range(i, min(i + 2, len(themes)))) for i in range(0, len(themes), 2)], []
+    if not all(named):
+        fail(f"{themes_path}: give every theme a strand:, or none. Without one: "
+             f"{', '.join(t['name'] for t, s in zip(themes, named) if not s)}")
+    cols, strands = [], []
+    for s in dict.fromkeys(named):
+        ks = [k for k, x in enumerate(named) if x == s]
+        first = len(cols)
+        cols += [ks[i:i + 2] for i in range(0, len(ks), 2)]
+        strands.append(dict(name=s, cols=list(range(first, len(cols)))))
+    return cols, strands
+
+
+def cell_name(p):
+    """The words in a paper's cell: label:, or else the handle, or the title up to a colon or question mark."""
+    return plain(p.get("label")) or plain(p.get("handle")) or re.split(r"[:?]", plain(p["title"]))[0].strip()
+
+
+def cell_venue(p):
+    """The line under them: short_venue:, or else the year, or the paper's status."""
+    return plain(p.get("short_venue")) or ("R&R" if p["revise"] else "working paper" if p["working"] else p["ylabel"])
+
+
 def network(papers, themes, dot=8, tall=False):
     """layout: network. Each theme a hub with its name inside, each paper on a line from its hub with a few
     words under its dot (tag()). A paper also listed under also: of another theme sits between the two
@@ -827,7 +864,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
     pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path, extra)
     E = links(papers, tdoc)
     where = places(papers, tdoc, Path(themes_path).name)
-    overlap, net = layout == "overlap", layout == "network"
+    overlap, net, part = layout == "overlap", layout == "network", layout == "partition"
 
     def draw(tall=False, beside=False):  # the map: positions, theme names, circles, height, other extents
         if net:
@@ -853,9 +890,17 @@ def build(papers_path, themes_path, out_dir, extra=None):
     tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
     layouts = dict(wide=wide, tall=tall)
     # timeline: beside puts the map and a compact timeline side by side on a wide screen
+    if part:  # the browser lays out the cells; from here it needs only the timeline
+        layouts = {m: {k: v for k, v in L.items() if k not in ("map", "labels", "halos")} for m, L in layouts.items()}
+        tpos, ghost, axis, Ht = timeline(papers, themes, wide["W"], 70 * len(themes) + 60)
+        layouts["wide"].update(H=Ht, Ht=Ht, time=tpos, ghost=ghost, axis=axis)
+        layouts["tall"]["H"] = layouts["tall"]["Ht"]
+        data_part = dict(zip(("columns", "strands"), columns(themes, Path(themes_path).name)))
     view = str(tdoc.get("timeline") or "switch").strip().lower()
     if view not in ("switch", "beside"):
         fail(f"themes.yaml: timeline should be switch or beside, not {tdoc.get('timeline')!r}")
+    if view == "beside" and part:
+        fail("themes.yaml: timeline: beside does not work with layout: partition yet; use timeline: switch")
     if view == "beside":
         # overlapping circles: names above and below the circles (as on a phone), which takes less width
         pos, labels, halos, H, more = draw(beside=True)
@@ -888,15 +933,19 @@ def build(papers_path, themes_path, out_dir, extra=None):
                 for k, t in enumerate(themes)],
         papers=[dict(
             t=plain(p["title"]), h=plain(p.get("handle")), a=[str(x) for x in p.get("authors") or []],
-            v=plain(p.get("venue")), y=p["ylabel"], w=str(p.get("status", "published")).lower().startswith("work"),
+            v=plain(p.get("venue")), y=p["ylabel"], w=p["working"],
             u=str(p.get("url") or "").strip(), s=plain(p.get("summary")), ab=trim(p.get("abstract")), f=p.get("image") or "",
             th=p["theme"], **({"ts": p["themes"]} if len(p["themes"]) > 1 else {}),
             **({"ps": p["posted"]} if p["posted"] else {}), **({"n": tag(p)} if net else {}),
+            **({"n": cell_name(p), "sv": cell_venue(p)} if part else {}), **({"rr": True} if part and p["revise"] else {}),
+            **({"st": p["start"]} if part and p.get("start") else {}),
             **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
-        links=E, **({"where": where} if where else {}),
+        links=E, **({"where": where} if where else {}), **(data_part if part else {}),
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
     js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
+    # the code of layout: partition goes in only when it is used
+    js = js.replace("    /*PARTITION*/\n", (HERE / "src" / "partition.js").read_text(encoding="utf-8") + "\n" if part else "", 1)
     js = js.replace("/*DATA*/null", json.dumps(data, ensure_ascii=True, separators=(",", ":")), 1)
     js = js.replace('/*CSS*/""', json.dumps(css, ensure_ascii=True), 1)
     js = "// research-map " + VERSION + ", https://github.com/xuyiqing/research-map\n" + js
@@ -924,6 +973,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
 # tab key, tab name, themes file, folder, note, whose map the look comes from (shown under the map), and
 # settings added to the themes file
 YX = '<a href="https://yiqingxu.org">Yiqing Xu</a>'
+JL = '<a href="https://jonlib.com">Jonathan Libgober</a>'
 SL = '<a href="https://shengqiaolin.com">Shengqiao Lin</a>'
 TV = '<a href="https://venturatiago.com/research-map/">Tiago Ventura</a>'
 DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
@@ -936,7 +986,11 @@ DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
           "<code>layout: network</code> in themes.yaml: each theme a hub, each paper on a line from its hub, a few "
           "words beside it. Click a paper or a hub to see dotted lines to the other themes the paper speaks to. "
           "<code>where: all</code> adds the Where buttons.",
-          f"Source: {TV}'s version of the map.", None)]
+          f"Source: {TV}'s version of the map.", None),
+         ("partition", "Partition", "examples/partition-themes.yaml", "partition",
+          "<code>layout: partition</code> in themes.yaml: every paper is a cell with its name in it. Point at a cell "
+          "to see only that paper and the ones it is linked to.",
+          f"Source: {JL}'s map of his papers.", None)]
 
 
 def demo(out):

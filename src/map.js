@@ -1,5 +1,5 @@
 // research-map: draws the map that build.py lays out. build.py puts the data and the styles into this
-// file (the two placeholders below) and writes the result to site/research-map.js.
+// file (the placeholders below) and writes the result to site/research-map.js.
 // Each theme is a bubble and each paper a dot (filled: published; hollow: working paper). Pointing at a
 // dot shows its title and the papers it is linked to; clicking it opens a card. Clicking a bubble or a
 // theme name shows only that theme. Map / Timeline switches the view. With layout: overlap the bubbles
@@ -103,6 +103,7 @@
       return bar;
     };
 
+    /*PARTITION*/
     var render = function (mode) {
       var beside = mode === "beside", B = D.layouts[mode], panes = [];
       box.innerHTML = '<div class="' + (beside ? "rmap-row" : "rmap-wrap") + '"></div>' +
@@ -117,6 +118,25 @@
           w.style.flex = B[v].W + " 1 0";
           host.appendChild(w);
           panes.push(pane(w, host, B[v], v, panes));
+        });
+      } else if (D.style === "partition") {
+        // the cells and the timeline, one shown at a time
+        box.querySelector(".rmap-k").hidden = true;  // the cells have their own key
+        box.insertBefore(box.querySelector(".rmap-key"), host);  // above the map: the text under it changes height
+        box.querySelector(".rmap-key").classList.add("rmap-key-top");
+        var two = [document.createElement("div"), document.createElement("div")];
+        two.forEach(function (w, i) { w.className = "rmap-wrap"; w.hidden = i > 0; host.appendChild(w); });
+        var cellsPane = partition(two[0]), timePane = pane(two[1], two[1], B, "time", []);
+        panes.push(cellsPane, timePane);
+        box.querySelectorAll("[data-mv]").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var time = a.dataset.mv === "time";
+            panes.forEach(function (q) { q.esc(); });
+            two[0].hidden = time; two[1].hidden = !time;
+            box.querySelector(".rmap-k").hidden = !time;
+            box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });
+          });
         });
       } else panes.push(pane(host, host, B, "both", panes));
       if (D.where) box.insertBefore(whereBar(panes), host);
@@ -678,7 +698,7 @@
       };
       // the map and the timeline may differ in height: grow the box before the dots move, shrink it after
       var setH = function (h) { svg.setAttribute("viewBox", "0 0 " + W + " " + h); };
-      box.querySelectorAll("[data-mv]").forEach(function (a) {
+      if (view === "both") box.querySelectorAll("[data-mv]").forEach(function (a) {
         a.addEventListener("click", function (e) {
           e.preventDefault();
           box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });

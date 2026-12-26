@@ -8,12 +8,15 @@
 #   key       a short unique id, used in themes.yaml (e.g. placeholder2024nonresponse)
 #   title     the full title (in quotes if it contains a colon)
 #   handle    optional: a short label shown when you point at the dot (for long titles)
-#   label     optional, for layout: network: two or three words shown under the dot
+#   label     optional, for layout: network and partition: two or three words that name the paper
 #   where     optional: the place or places the paper is about, e.g. [Brazil, Mexico]; with where: in
 #             themes.yaml, buttons above the map light up the papers set in one place
 #   authors   a list of names
 #   year      a year, or a word such as "forthcoming"
-#   status    published (filled dot) or working (hollow dot); default published
+#   status    published (filled dot) or working (hollow dot); default published. revise (revise and
+#             resubmit) is striped with layout: partition and a working paper everywhere else
+#   short_venue, start   optional, for layout: partition: the line under the name in a paper's cell, and
+#             where the paper starts on the map; see the README
 #   posted    optional, for a published paper: the year it first came out as a working paper. The
 #             timeline then shows that year too when you point at the paper
 #   venue     the journal or "Working paper"

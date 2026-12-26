@@ -14,6 +14,8 @@
 #         network draws each theme as a hub and each paper on a line from its hub, with a few words
 #         under its dot (label: in papers.yaml). A paper listed under also: of a second theme sits
 #         between the two hubs. See examples/network-themes.yaml.
+#         partition fills one oval with the papers, a cell each, with the paper's name in it. See
+#         examples/partition-themes.yaml.
 # timeline: switch (the default): Map and Timeline links swap the two views.
 #           beside: on a wide screen, the map and the timeline sit side by side.
 # where: (not set, the default): no buttons.

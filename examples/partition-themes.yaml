@@ -1,0 +1,29 @@
+# The same made-up papers as papers.yaml, drawn with layout: partition: the papers fill one oval, a cell
+# each, with the paper's name in its cell (label: in papers.yaml). Build it with
+#   python3 build.py --themes examples/partition-themes.yaml
+#
+# Themes stand in columns of two, one above the other, in this order. strand: (optional) puts a larger
+# name over a group of themes; give one to every theme or to none.
+
+layout: partition
+
+themes:
+  - name: Survey methods
+    color: '#0b4f6c'
+    papers: [placeholder2026satisficing, placeholder2025weighting, placeholder2024nonresponse, placeholder2023list,
+             placeholder2021mode, placeholder2019attention, placeholder2017panel, placeholder2015social]
+  - name: Elections and turnout
+    color: '#5f8a3a'
+    papers: [placeholder2026mail, placeholder2025registration, placeholder2024polling, placeholder2022validated,
+             placeholder2020wait, placeholder2018reminders, placeholder2016local]
+  - name: Climate opinion
+    color: '#c2563f'
+    papers: [placeholder2026heat, placeholder2025carbon, placeholder2024weather, placeholder2023trust, placeholder2021local,
+             placeholder2019measuring]
+
+# Links come from the words papers share. Fix them by hand where the words mislead (all optional).
+cut:
+  - [placeholder2018reminders, placeholder2021local]      # both say "local", nothing more
+add:
+  - [placeholder2017panel, placeholder2022validated, measuring turnout in surveys]
+ignore_words: [survey, surveys, respondents, effects, people]
