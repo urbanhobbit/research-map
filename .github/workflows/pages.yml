@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python build.py
+      - run: python build_tabs.py
       # the template's own demo page (the made-up papers in each look, one tab each); runs only in
       # xuyiqing/research-map, so a copy builds just its own map
       - if: github.repository == 'xuyiqing/research-map'

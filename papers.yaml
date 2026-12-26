@@ -1,360 +1,1216 @@
-# Your papers. Replace this example (a made-up scholar, made-up papers) with your own.
-#
-# name:   your name as it appears in author lists; it is shown in bold on the cards
-# title:  the page heading (optional)
-# intro:  one line under the heading (optional; **word** makes a word bold)
-#
-# Each paper:
-#   key       a short unique id, used in themes.yaml (e.g. placeholder2024nonresponse)
-#   title     the full title (in quotes if it contains a colon)
-#   handle    optional: a short label shown when you point at the dot (for long titles)
-#   label     optional, for layout: network and partition: two or three words that name the paper
-#   where     optional: the place or places the paper is about, e.g. [Brazil, Mexico]; with where: in
-#             themes.yaml, buttons above the map light up the papers set in one place
-#   authors   a list of names
-#   year      a year, or a word such as "forthcoming"
-#   status    published (filled dot) or working (hollow dot); default published. revise (revise and
-#             resubmit) is striped with layout: partition and a working paper everywhere else
-#   short_venue, start   optional, for layout: partition: the line under the name in a paper's cell, and
-#             where the paper starts on the map; see the README
-#   posted    optional, for a published paper: the year it first came out as a working paper. The
-#             timeline then shows that year too when you point at the paper
-#   sketch    optional, for layout: partition with open: themes: a small drawing of the paper's idea, an SVG
-#             file in one color, e.g. sketches/placeholder2024nonresponse.svg; see the README
-#   venue     the journal or "Working paper"
-#   url       where the paper lives (a PDF, a journal page, SSRN, arXiv ...)
-#   summary   optional: one sentence shown on the card instead of the abstract
-#   abstract  the abstract; its words decide which papers are linked
-#   image     optional: a picture for the card, e.g. images/placeholder2024nonresponse.png
+# Emre Erdoğan (İstanbul Bilgi University) — Research Map
+# Compiled from OpenAlex (ORCID: 0000-0001-8352-4990) and Google Scholar (user=NDUh_mUAAAAJ).
 
-name: Alex Placeholder
-title: "Fictional example: Alex Placeholder's research map"
-intro: "A **MADE-UP** scholar with **MADE-UP** papers, coauthors and journals, to show what the map looks like."
+name: "Emre Erdoğan"
+title: "Emre Erdoğan — Research Map"
+intro: "Interactive research map of **Emre Erdoğan** (İstanbul Bilgi University), compiled from **OpenAlex** and **Google Scholar**. Explore by **Mosaic** (themes or all papers) or **Bubbles** & **Timeline**."
 
 papers:
 
-  # --- Survey methods ---------------------------------------------------------------------------
+  # --- Polarization & Populism (30) -----------------------------------------------
 
-  - key: placeholder2026satisficing
-    title: "Speeders and Straightliners: Detecting Satisficing in Online Panels"
-    handle: Detecting Satisficing in Online Panels
-    authors: [Alex Placeholder, A. Coauthor]
+  - key: erdogan2026algorithms
+    title: "Algorithms and Targeted Content"
+    label: "Algorithms and Targeted"
+    short_venue: "Palgrave 2026"
+    authors: ["Emre Erdoğan"]
     year: 2026
-    status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026satisficing
-    label: Speeders in panels
-    sketch: sketches/placeholder2026satisficing.svg
-    where: [United States, Germany]
-    abstract: >
-      Respondents in online panels often answer quickly and pick the same option down a grid. We
-      compare six ways to flag such satisficing respondents using response times, grid patterns and
-      attention checks across four online panels. Simple response-time cutoffs flag many careful
-      respondents, while a combined score recovers known low-effort answers best. Dropping flagged
-      respondents changes few substantive estimates but shrinks their variance.
+    venue: "The Palgrave Encyclopedia of Cyberpsychology, 1-5"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:3vbIHxFL9FgC"
+    abstract: ""
 
-  - key: placeholder2025weighting
-    title: Weighting Online Panels to Election Benchmarks
-    authors: [Alex Placeholder, B. Coauthor]
+  - key: erdogan2026polarization
+    title: "Polarization in Online Communication"
+    label: "Polarization in Online"
+    short_venue: "Springer 2026"
+    authors: ["Emre Erdoğan"]
+    year: 2026
+    venue: "Springer"
+    url: "https://doi.org/10.1007/978-3-031-52643-5_193-1"
+    abstract: ""
+
+  - key: erdogan2026impact
+    title: "The Impact of Hybrid Media on Voting Behavior: Turkey in the Polarized Pluralist System"
+    label: "The Impact of Hybrid"
+    short_venue: "The Key To Competenc… 2026"
+    authors: ["Emre Erdoğan", "Tuğçe Erçetin"]
+    year: 2026
+    venue: "The Key To Competency of Communication in the New World: How Persuasion and …"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:Tfl4UtY-dJUC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2026affective
+    title: "The affective power of audio-visual politics: analyzing political video campaigns by multimodal approach and emotional arcs in the presidential elections in Türkiye"
+    label: "The affective power of"
+    short_venue: "Frontiers Pol. Sci. 2026"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci", "Tuğçe Erçetin"]
+    year: 2026
+    venue: "Frontiers in Political Science 8, 1829040"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:inmFHauC9wsC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2026evolving
+    title: "The evolving study of political polarization"
+    label: "The evolving study of"
+    short_venue: "Open Res. Europe 2026"
+    authors: ["Emre Erdoğan", "Bernadette Nadya Jaworsky", "Cláudia Álvares", "Bojana Bodroža", "Eglė Butkevičienė", "et al."]
+    year: 2026
+    venue: "Open Research Europe"
+    url: "https://doi.org/10.12688/openreseurope.23252.1"
+    abstract: "The study of political polarization has undergone significant conceptual and methodological evolution, progressing from early emphases on ideological divides toward a more complex understanding that incorporates affective, identity-based, digital, and cross-national dimensions. This shift reflects the growing recognition that polarization is not merely a divergence of policy preferences, but a multifaceted phenomenon shaped by emotional, social, technological, and epistemic processes. In this review, we provide an elaboration of the various ways to approach the study of political polarization. This task may be daunting, but a well-organized, comprehensive and interdisciplinary overview is surely necessary. We begin by elaborating different types of political polarization, moving from an early focus on ideological divides to multidimensional constructs. Then, we shift to an overview of key disciplinary concepts and theoretical approaches for examining political polarization. At the heart of this review, we elaborate the various methodologies and methods for studying polarization, including quantitative, computational/digital, experimental, and qualitative approaches. We also highlight the strengths and limitations of these methodologies. To conclude the review, we first offer some suggestions for interventions that could mitigate the effects of polarization, and second, point to directions for future research. We suggest expanding the national focus that has dominated the study of polarization, highlighting the benefits of cross-national comparisons with a global reach."
+
+  - key: erdogan2025abd
+    title: "ABD 2024 Başkanlık Seçimlerinde Yanlış Bilginin Hayaleti: Bir Kamu Politikası Anlatısı Söylem Analizi Denemesi"
+    label: "ABD 2024 Başkanlık"
+    short_venue: "PAUSBED 2025"
+    authors: ["Emre Erdoğan"]
     year: 2025
-    posted: 2022
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2025weighting
-    label: Weighting panels
-    sketch: sketches/placeholder2025weighting.svg
-    where: [United States]
-    abstract: >
-      Online panels are cheap but their respondents differ from the population. We test whether
-      weighting online panels on past vote and turnout, in addition to demographics, brings survey
-      estimates closer to official election results. Weighting on past vote removes about half of the
-      remaining error in vote-share estimates, but it does little for questions unrelated to politics.
+    venue: "Pamukkale University Journal of Social Sciences Institute"
+    url: "https://doi.org/10.30794/pausbed.1612600"
+    where: ["United States"]
+    abstract: "Bu çalışma, 2024 ABD Başkanlık seçimleri sürecinde yanlış bilginin nasıl bir kamu politikası anlatısı olarak inşa edildiğini incelemektedir. Yanlış bilgi, yalnızca bilgi eksikliği ya da yanlış anlamadan ibaret değildir; demokratik süreçleri, toplumsal değerleri ve yurttaşlık kavrayışlarını etkileyen söylemsel bir mücadele alanıdır. Çalışmada, Kamu Politikası Anlatısı Söylem Analizi (PASA) yöntemi kullanılarak, Kriz, Hezeyan ve İki Tarafı Keskin Kılıç anlatıları çözümlenmiştir. Her bir anlatı, farklı normatif önceliklerle belirlenen değer setleri ve eylem çağrıları üretmektedir. Kriz Anlatısı, teknokratik müdahaleleri ve uzman bilgisini vurgularken; Hezeyan Anlatısı, ifade özgürlüğü ve bireysel hakları öncelemektedir. İki Tarafı Keskin Kılıç Anlatısı ise, teknolojik risk ve fırsatlar arasında denge kurma arayışındadır. Çalışma, yanlış bilginin söylemsel inşasının yalnızca bilgi politikalarıyla sınırlı kalmadığını; aynı zamanda demokratik normların ve toplumsal düzen tahayyüllerinin yeniden şekillendiği bir alan olduğunu göstermektedir. Çalışmanın temel bulguları arasında; demokrasiyi tehdit eden acil bir kriz olarak yanlış bilgi retoriğinin baskın olması, bununun karşısında etkisinin abartıldığı ve sistemik sorunlardan dikkati saptırabileceği görüşünü savunan şüphecilerin varlığı bulundurmaktadır. Çalışma, zararlı çerçeveleri yıkmak ve kapsayıcı bir kamusal söylem geliştirmek için PASA’nın dengeli anlatılar üretme potansiyeline dikkat çekmektedir. Sonuç olarak, yanlış bilgilendirmenin karmaşık sosyo-politik etkilerini ele almak için disiplinler arası stratejilere ihtiyaç olduğu vurgulanmaktadır."
 
-  - key: placeholder2024nonresponse
-    title: "Who Answers? Nonresponse Bias in Telephone and Online Surveys"
-    handle: Nonresponse Bias in Phone and Online Surveys
-    authors: [Alex Placeholder, C. Coauthor, D. Coauthor]
-    year: 2024
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024nonresponse
-    label: Who answers?
-    sketch: sketches/placeholder2024nonresponse.svg
-    where: [United States]
-    abstract: >
-      Falling response rates raise the worry that people who answer surveys differ from those who do
-      not. Linking a telephone survey and an online survey to a voter file, we measure nonresponse bias
-      directly. Respondents in both modes are more likely to have voted and to be interested in
-      politics; weighting on demographics removes little of this nonresponse bias.
+  - key: erdogan2025komplo
+    title: "Komplo teorileri: Psikolojik mekanizmalar ve demokratik siyaset için sonuçları"
+    label: "Komplo teorileri"
+    short_venue: "Sosyoloji Divanı 2025"
+    authors: ["Emre Erdoğan"]
+    year: 2025
+    venue: "Sosyoloji Divanı"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:17ZO-CJnx_8C"
+    abstract: ""
 
-  - key: placeholder2023list
-    title: "Asking About Sensitive Topics: A Validation Study of List Experiments"
-    authors: [Alex Placeholder, E. Coauthor]
+  - key: erdogan2025othering
+    title: "Othering in politics: how affective polarization undermines democratic philia?"
+    label: "Othering in politics"
+    short_venue: "Frontiers Pol. Sci. 2025"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2025
+    venue: "Frontiers in Political Science"
+    url: "https://doi.org/10.3389/fpos.2025.1553889"
+    where: ["Turkey"]
+    abstract: "Affective polarization, characterized by animosity and distrust between partisan groups, threatens democratic resilience and social cohesion by fostering social distance, moral superiority, and political intolerance. This study conceptualizes affective polarization as a form of othering that undermines Aristotle’s concept of philia—political friendship—essential for mutual respect and dialogue. Using survey data from 4,006 respondents in Türkiye, we measure dimensions of polarization, including aversion to social interactions with out-groups, stereotyping, and the denial of basic rights to perceived opponents. Results reveal entrenched divisions, with in-groups attributing positive traits to themselves while assigning negative characteristics to out-groups, reinforcing a “them versus us” mentality. To complement these findings, a field experiment examines participants’ emotional responses to politically charged scenarios involving global warming, bilingualism, and headscarves. Strong negative emotions, including anger and disgust, are directed toward out-groups, highlighting the visceral intensity of polarization and its role in deepening societal divides. By framing affective polarization within the theoretical lens of philia and othering, this study underscores its implications for democratic governance, emphasizing the need for strategies to rebuild trust, reduce hostility, and foster inclusive dialogue rooted in civic values."
+
+  - key: erdogan2025spiking
+    title: "Spiking up anger, nostalgia and disgust: The polarized dynamics of Turkish women’s volleyball"
+    label: "Spiking up anger, nostalgia"
+    short_venue: "Med. Politics 2025"
+    authors: ["Mustafa Gökcan Kösen", "Emre Erdoğan"]
+    year: 2025
+    venue: "Mediterranean Politics"
+    url: "https://doi.org/10.1080/13629395.2024.2420473"
+    where: ["Turkey"]
+    abstract: "This research examines the cultural conflict between polarized groups in Turkey, focusing on the narratives surrounding Turkish women’s volleyball teams, a state-funded sport. It argues that emotions such as counter-nostalgia, disgust, and anger play a key role in framing the debate, reflecting Turkey’s broader cultural struggle. The study examines how these emotions are invoked in discussions of social norms through content analysis. In doing so, it contributes to a wider understanding of the role of sport in polarization, kulturkampf, and the instrumentalization of emotions, with a specific focus on women’s volleyball in Turkey. The research employs three different datasets to show how the public sector significantly influences Turkish women’s volleyball and how their success has become a contested cultural space within media discourse. The findings reveal that anger is the most frequently recurring emotion in this cultural conflict, with disgust and nostalgia also playing significant roles."
+
+  - key: erdogan2023foreign
+    title: "A foreign policy litmus test: How the war in Ukraine has fuelled populist rhetoric in Erdoğan’s Turkey"
+    label: "A foreign policy litmus"
+    short_venue: "Research Report 2023"
+    authors: ["Emre Erdoğan"]
     year: 2023
-    posted: 2020
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2023list
-    label: List experiments
-    sketch: sketches/placeholder2023list.svg
-    where: [Brazil]
-    abstract: >
-      List experiments let respondents report sensitive behavior without revealing their own answer.
-      We validate list experiments against official records of a sensitive behavior and find that they
-      reduce underreporting but add noise. We give guidance on design: the number of control items,
-      their correlation, and the sample size needed for useful estimates.
+    venue: "Research Report"
+    url: "https://doi.org/10.55271/rp0033"
+    where: ["Turkey", "Europe"]
+    abstract: "The war in Ukraine is a defining historical moment that demonstrates the limitations of contemporary politics. Even the most pessimistic scholars did not conceive of a direct military conflict in the heart of the Eurasian landmass. Moreover, this conflict has exposed the limitations of populism in foreign policy. Despite rare instances of rhetorical cooperation with Russia, the populist politicians of Europe remained committed to Atlanticist foreign policies. Turkey, a textbook example of populist governance, offers a superb illustration of how the international zeitgeist constrains populist politicians’ goals. The “balanced” approach of Turkey’s foreign policy, which is dictated by its asymmetrical interdependence with Russia, aims to strengthen Turkey’s role as a regional force through mediation. In the meantime, the pressure of upcoming presidential elections and the country’s economic position are additional obstacles. An examination of Erdoğan’s speeches over the past year reveals that he has replicated this balanced approach in his discourse as the leader of Turkey. Keywords: Turkey; Ukraine–Russia war; foreign policy; populism."
 
-  - key: placeholder2021mode
-    title: Mode Effects in Mixed-Mode Surveys
-    authors: [C. Coauthor, Alex Placeholder]
-    year: 2021
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2021mode
-    label: Mode effects
-    sketch: sketches/placeholder2021mode.svg
-    where: [Germany]
-    abstract: >
-      Many surveys now combine telephone, online and mail modes. Randomly assigning respondents to
-      modes, we separate mode effects on answers from differences in who responds in each mode. Mode
-      effects are large for sensitive questions and small for factual ones; online respondents give
-      fewer socially desirable answers.
+  - key: erdogan2023reproduction
+    title: "The reproduction of fear in populist discourse: an analysis of campaign speeches by the Justice and Development Party elites"
+    label: "The reproduction of fear"
+    short_venue: "SEEBSS 2023"
+    authors: ["Tuğçe Erçetin", "Emre Erdoğan"]
+    year: 2023
+    venue: "Journal of Southeast European and Black Sea Studies"
+    url: "https://doi.org/10.1080/14683857.2023.2262241"
+    where: ["Turkey"]
+    abstract: "This paper scrutinizes the reproduction of fear in the populist discourse of the Justice and Development Party and provides a content analysis of campaign speeches between 2015 and 2018. We posit that the linkage between populism and fear derives from two frames, victimization and blaming, appealing to perceived threat and insecurity that deepens the construction of ‘us-vs-them’ group differentiation. We argue that the AKP’s campaign in the 2015 elections frames security, value, and competing narratives by emphasizing terrorism, clashes with the ‘others’, and the opposition’s lack of capacity to rule. Their campaign in the 2017 referendum articulates a crisis and issue-based narrative over the coup attempt and constitutional amendments, and the 2018 campaign featured an issue, value, and security-based narrative. The findings show various continuities and changes in the AKP narratives based on exploiting citizens’ threat perceptions, with broad fear-based narratives remaining constant while the specifics of the threat adapt to the political atmosphere of the time."
 
-  - key: placeholder2019attention
-    title: Attention Checks and Data Quality in Online Surveys
-    authors: [Alex Placeholder]
-    year: 2019
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2019attention
-    label: Attention checks
-    sketch: sketches/placeholder2019attention.svg
-    where: [United States]
-    abstract: >
-      Attention checks are a common screen for careless respondents in online surveys. In three
-      experiments, failing an attention check predicts lower data quality, but excluding those who fail
-      changes the sample in ways that bias estimates. We recommend reporting results with and without
-      the exclusion rather than dropping respondents by default.
-
-  - key: placeholder2017panel
-    title: Panel Conditioning in Long-Running Political Surveys
-    authors: [Alex Placeholder, F. Coauthor]
-    year: 2017
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2017panel
-    label: Panel conditioning
-    sketch: sketches/placeholder2017panel.svg
-    where: [Germany]
-    abstract: >
-      Answering the same political questions repeatedly may change how panel members think and act.
-      Comparing fresh respondents with long-time members of a political panel, we find that panel
-      conditioning raises reported interest in politics and reported turnout, but not opinions on
-      policy questions.
-
-  - key: placeholder2015social
-    title: Social Desirability and Self-Reported Political Behavior
-    authors: [Alex Placeholder]
-    year: 2015
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2015social
-    label: Social desirability
-    sketch: sketches/placeholder2015social.svg
-    where: [United States, Brazil]
-    abstract: >
-      People overstate behavior they see as good citizenship. Using a question wording experiment, we
-      show that face-saving response options reduce reported turnout, reported donations and reported
-      attendance at political meetings, consistent with social desirability bias in self-reports.
-
-  # --- Elections and turnout ---------------------------------------------------------------------
-
-  - key: placeholder2026mail
-    title: Mail Voting and the Turnout of Young Voters
-    authors: [Alex Placeholder, G. Coauthor]
-    year: 2026
-    status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026mail
-    label: Mail voting
-    sketch: sketches/placeholder2026mail.svg
-    where: [United States]
-    abstract: >
-      Several states moved to sending every registered voter a mail ballot. Using the staggered
-      adoption of all-mail elections across counties and individual records from the voter file, we
-      estimate effects on turnout by age. Mail voting raises the turnout of young voters most, by about
-      four points, and the effect grows in later elections.
-
-  - key: placeholder2025registration
-    title: "Automatic Voter Registration: Who Joins the Rolls and Who Votes"
-    handle: Automatic Voter Registration
-    authors: [G. Coauthor, Alex Placeholder, H. Coauthor]
-    year: forthcoming
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2025registration
-    label: Automatic registration
-    sketch: sketches/placeholder2025registration.svg
-    where: [United States]
-    abstract: >
-      Automatic voter registration adds people to the voter rolls when they visit a state agency. We
-      follow new registrants in the voter file and find that automatic registration adds many people
-      who would not have registered, but few of them vote in the next election. Turnout gains are
-      concentrated among young and recently moved residents.
-
-  - key: placeholder2024polling
-    title: Polling Place Closures and Turnout
-    authors: [Alex Placeholder, H. Coauthor]
-    year: 2024
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024polling
-    label: Polling place closures
-    sketch: sketches/placeholder2024polling.svg
-    where: [United States]
-    abstract: >
-      Counties closed polling places after rules for oversight changed. Comparing voters whose polling
-      place closed with neighbors whose polling place stayed open, we find that a closure lowers
-      election day turnout by two points; mail voting makes up only part of the drop. Effects are
-      largest where the new polling place is far away.
-
-  - key: placeholder2022validated
-    title: "Overreporting Turnout: Evidence from Validated Vote in Surveys"
-    authors: [Alex Placeholder, D. Coauthor]
+  - key: erdogan2022impact
+    title: "Impact of the coronavirus pandemic on polarization in Turkey"
+    label: "Impact of the coronavirus"
+    short_venue: "GMF 2022"
+    authors: ["Emre Erdoğan"]
     year: 2022
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2022validated
-    label: Overreported turnout
-    sketch: sketches/placeholder2022validated.svg
-    where: [United States, Germany, Brazil]
-    abstract: >
-      Surveys report turnout well above official figures. Matching respondents from three surveys to
-      the voter file, we separate overreporting from the higher turnout of people who take surveys.
-      Overreporting is most common among educated and politically interested respondents, so
-      self-reported turnout overstates the gap in turnout between groups.
+    venue: "German Marshall Fund of the United States."
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:-yGd096yOn8C"
+    where: ["Turkey", "United States"]
+    abstract: ""
 
-  - key: placeholder2020wait
-    title: Waiting Times at the Polls
-    authors: [H. Coauthor, Alex Placeholder]
+  - key: erdogan2022kutuplasmayi
+    title: "Kutuplaşmayı Nasıl Aşarız?"
+    label: "Kutuplaşmayı Nasıl Aşarız"
+    short_venue: "Bilgi Üniv. 2022"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2022
+    venue: "TurkuazLab / İstanbul Bilgi University"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:lg2tdxc6qMwC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2022infodemi
+    title: "İnfodemi ve bilgi düzensizlikleri: Kavramlar, nedenler ve çözümler"
+    label: "İnfodemi ve bilgi"
+    short_venue: "Bilgi Üniv. Yay. 2022"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci", "Birnur Eyolcu-Kafalı", "Şaban Çaytaş"]
+    year: 2022
+    venue: "İstanbul Bilgi Üniversitesi Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:WwIwg2wKZ0QC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2022whole
+    title: "‘Now we are whole:’ humiliation, shame and pride in Aliyev’s discourse on the 2020 Nagorno-Karabakh War"
+    label: "Now we are whole"
+    short_venue: "SEEBSS 2022"
+    authors: ["Mustafa Gökcan Kösen", "Emre Erdoğan"]
+    year: 2022
+    venue: "Journal of Southeast European and Black Sea Studies"
+    url: "https://doi.org/10.1080/14683857.2022.2132901"
+    where: ["Azerbaijan"]
+    abstract: "The article focuses on the role, interchangeability and liquidity of emotions in the speeches of Azerbaijani President Ilham Aliyev during the Nagorno-Karabakh War in 2020. It enquires about the functionality of emotions before, during, and after the war and finds that Aliyev prepared, mobilized and motivated society for the war through multiple ‘Address to the Nation’ speeches that aimed to evoke specific emotions such as shame, pride, and humiliation via portraying the occupation of Susha and the surrounding region as a source of shame and humiliation and the military victories in 2020 as a source of pride for the whole nation, which, combined, constitutes a crucial example of the interchangeability and liquidity of emotions. The emotional appeals in his speeches also justify and garner support for the initiation of the conflict, which, after the victory, transforms into Azerbaijani pride and humiliation of Armenians."
+
+  - key: erdogan2021kuresel
+    title: "Küresel Siyasette Yeni Dezenformasyon Ekosistemini Anlamak"
+    label: "Küresel Siyasette Yeni"
+    short_venue: "Rep 2021"
+    authors: ["Emel Parlar Dal", "Emre Erdoğan"]
+    year: 2021
+    venue: "Rep"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:RMgMIBzvq-4C"
+    abstract: ""
+
+  - key: erdogan2021mirror
+    title: "‘Mirror, mirror on the wall, please tell me … ’: the populist rhetoric of the ‘new’ media of ‘new Turkey’ during the April 16, 2017 referendum"
+    label: "Mirror, mirror on the"
+    short_venue: "Turkish Studies 2021"
+    authors: ["Tuğçe Erçetin", "Emre Erdoğan"]
+    year: 2021
+    venue: "Turkish Studies"
+    url: "https://doi.org/10.1080/14683849.2021.1874824"
+    where: ["Turkey"]
+    abstract: "This article aims to explain how the media reproduced populist themes during the campaign for the constitutional referendum in 2017 by examining columns in pro-government newspapers and conducting a content analysis. The findings demonstrate that ‘the people’ were seen as the most significant opposition to the establishment. The ‘us–them’ distinction was mostly used, which was promoted by othering, emphasizing the moral superiority and victimization of the in-group and humiliating out-groups. The study argues that populist discourse is successful in making group differentiations and that pro-AKP elements in the media helped the government gain consent for its campaign for a ‘new Turkey.’"
+
+  - key: erdogan2020winds
+    title: "Against All Winds: The Populism-Nationalism Nexus in the Rhetoric of the Nationalist Action Party"
+    label: "Against All Winds"
+    short_venue: "Reflektif 2020"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
     year: 2020
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2020wait
-    label: Waiting to vote
-    sketch: sketches/placeholder2020wait.svg
-    where: [United States]
-    abstract: >
-      Long lines on election day may keep people from voting. Using smartphone location data from
-      polling places, we measure waiting times nationwide. Voters in poorer neighborhoods wait longer;
-      a long wait in one election lowers the chance a voter turns out in the next election.
+    venue: "Reflektif Journal of Social Sciences"
+    url: "https://doi.org/10.47613/reflektif.2020.4"
+    where: ["Turkey", "Europe"]
+    abstract: "The rise of radical right populist parties in Europe has made it essential for students of political science to understand this amalgam of populism and nationalism. Textbook examples of new actors on the political scene are characterized by a strong populist discourse and a significant nationalist/nativist ideology. The Nationalist Action Party of Turkey ranks high in the list of populist actors (Inglehart & Norris, 2016), and we demonstrate the divergent and convergent points in the populism–nationalism nexus, with an emphasis on the rhetoric of Devlet Bahçeli, the leader of the Nationalist Action Party."
 
-  - key: placeholder2018reminders
-    title: Do Text Message Reminders Raise Turnout?
-    authors: [Alex Placeholder, J. Coauthor]
+  - key: erdogan2020hakikat
+    title: "Hakikat sonrası tartışmalarının gerçek olmayan varsayımlarını ele almak: Akıl, bilim ve demokrasi karşıtlığı"
+    label: "Hakikat sonrası"
+    short_venue: "Pasajlar 2020"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2020
+    venue: "Pasajlar Sosyal Bilimler Dergisi 2 (4), 83-108"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:rOcdG6UcVlcC"
+    abstract: ""
+
+  - key: erdogan2020populist
+    title: "Popülist liderlerin başarısını medya sistemleri perspektifi ile karşılaştırma: Birleşik Krallık, Amerika Birleşik Devletleri, Hollanda ve Türkiye"
+    label: "Popülist liderlerin"
+    short_venue: "Işık University Press 2020"
+    authors: ["Tuğçe Erçetin", "Emre Erdoğan"]
+    year: 2020
+    venue: "Işık University Press"
+    url: "https://hdl.handle.net/11729/3089"
+    where: ["Turkey", "Europe", "United States"]
+    abstract: "Son yıllarda yeniden yükselişe geçen popülist söylemin yaygınlaşmasında ve popülist lider ya da partilerin daha görünürlük kazanarak başarılı olmasında medyanın önemli bir rolü vardır. Medyanın etkin kullanımı ise bağlam ve liderler arasında farklılık göstermektedir. Bununla beraber, çeşitli söylem ve performanslarıyla medya tarafından ilgi çekici olabilen liderler her zaman kaynaklar tarafından olumlu bir şekilde yansıtılamayabilirler. Makalemizin amacı popülist aktörlerin medyada neden/nasıl görünürlük elde ettikleri ya da edemediklerini göstermekle beraber medyayı nasıl kullandıklarını açıklamaktır. Bu doğrultuda, medya sistemlerinin popülist aktörler için nasıl fırsat ya da dezavantaj yarattıklarını karşılaştırmalı bir şekilde Hallin ve Mancini’nin (2004) tipolojileriyle ele alıyoruz. Liberal, demokratik korporatist ve kutuplaşmış çoğulcu olmak üzere üç farklı model, dört değişken ile farklılaşır: gazete endüstrisi, siyasal paralellik, profesyonellik ve devletin rolü. Bu makale de Birleşik Krallık, Amerika Birleşik Devletleri, Hollanda ve Türkiye incelenmektedir. Bu vakalar medya sistemlerine dayanan farklılıklarıyla beraber ele alınmaktadır, fakat aynı zamanda vakaların günümüzde sosyal medyanın etkisiyle ortaklaştığının önemi de vurgulanmaktadır."
+
+  - key: erdogan2020turkiye2
+    title: "Türkiye'de Kutuplaşmanın Boyutları 2020 Araştırması"
+    label: "Türkiye'de Kutuplaşmanın"
+    short_venue: "İstanbul: Turkuazlab 2020"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2020
+    venue: "İstanbul: Turkuazlab"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:bXQfdp6S9ecC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2019populist
+    title: "Popülist Liderlerinin Başarısına Medya Sistemleri Perspektifinden Bir Bakış: Birleşik Krallık, Hollanda ve Türkiye Karşılaştırması"
+    label: "Popülist Liderlerinin"
+    short_venue: "Moment Journal 2019"
+    authors: ["Emre Erdoğan", "Tuğçe Erçetin"]
+    year: 2019
+    venue: "Moment Journal"
+    url: "https://doi.org/10.17572//mj2019.1.3874"
+    where: ["Turkey", "Europe"]
+    abstract: "The role of media is not ignorable in relation to the expansion of populist discourse and achievement of populist movements. In different contexts, the active usage of media indicates differences for populist actors. Furthermore, the leaders can influence the media through their populist rhetoric and behaviours; on the one hand, they may not be visible as well. At this point, our article seeks to explain how and why populist actors become visible (or not) and use media efficiently. Hallin and Mancini (2004) has a comparative perspective on the media systems, clarifying differences among countries over three different models. Liberal, democratic corporatist and polarized pluralist models are distinguished with four dimensions, such as: media industry, political paralellism, professionalization, and the role of the state. This article argues that the media usage of populist leaders and their visibility are associated with the media systems, regarding to those mentioned four dimensions. Thus, three models are explained through the United Kingdom, the Netherlands, and Turkey."
+
+  - key: erdogan2019siyasetteki
+    title: "Siyasetteki gölge: korku"
+    label: "Siyasetteki gölge"
+    short_venue: "İthaki Yayınları 2019"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci", "U Özmakas", "E Altun", "K Dede", "H Çevik", "ÖO Erden"]
+    year: 2019
+    venue: "İthaki Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:q0uBw5dMOAkC"
+    abstract: ""
+
+  - key: erdogan2018dimensions
+    title: "Dimensions of polarization in Turkey: Social distance, perceived moral superiority, and political intolerance"
+    label: "Dimensions of polarization"
+    short_venue: "GMF 2018"
+    authors: ["Emre Erdoğan"]
     year: 2018
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2018reminders
-    label: Text reminders
-    sketch: sketches/placeholder2018reminders.svg
-    where: [Brazil]
-    abstract: >
-      In a field experiment with half a million registered voters, we sent text message reminders
-      before a local election. Reminders raised turnout by less than one point overall, and more for
-      voters who had voted in the last local election. Reminders that named the polling place worked
-      best.
+    venue: "The German Marshall Fund of the United States 3"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:LGlY6t8CeOMC"
+    where: ["Turkey", "United States"]
+    abstract: ""
 
-  - key: placeholder2016local
-    title: Turnout in Local Elections
-    authors: [Alex Placeholder]
+  - key: erdogan2018fanusta
+    title: "Fanusta diyaloglar: Türkiye’de kutuplaşmanın boyutları"
+    label: "Fanusta diyaloglar"
+    short_venue: "Bilgi Üniv. Yay. 2018"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2018
+    venue: "İstanbul Bilgi Üniversitesi Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:4aZ_i-5WJEQC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018growing
+    title: "Growing perceived threat and prejudice as sources of intolerance: evidence from the 2015 Turkish general elections"
+    label: "Growing perceived threat and"
+    short_venue: "Turkish Studies 2018"
+    authors: ["Cengiz Erişen", "Emre Erdoğan"]
+    year: 2018
+    venue: "Turkish Studies"
+    url: "https://doi.org/10.1080/14683849.2018.1488592"
+    where: ["Turkey"]
+    abstract: "Tolerance is a central concept for a society’s democratic foundations. Many forms of populism threaten tolerance and are a growing concern for consolidated liberal democracies as well developing ones. Right-wing ideology, heightened nationalism, and xenophobic rhetoric toward minorities are threatening social cohesion, public unity, and liberal values. Turkey, subject to various destabilizing recent events, faces specific challenges amid political, social, and economic uncertainties. Using two waves of a nationally representative survey, conducted after each of two general elections in 2015, we studied changes in the behavioral indicators of intolerance in the Turkish electorate. We found that perceived threat and prejudice explain changes in public intolerance during this period. We discuss the implications of our results for the standing of democracy in Turkey."
+
+  - key: erdogan2018turkey
+    title: "How Turkey’s repetitive elections affected the populist tone in the discourses of the Justice and Development Party Leaders"
+    label: "How Turkey’s repetitive"
+    short_venue: "Phil. & Soc. Crit. 2018"
+    authors: ["Tuğçe Erçetin", "Emre Erdoğan"]
+    year: 2018
+    venue: "Philosophy & Social Criticism"
+    url: "https://doi.org/10.1177/0191453718755207"
+    where: ["Turkey"]
+    abstract: "Perceived uncertainty and anger lead people to investigate with respect to the establishment, and politicians who are seen as reckless within society. In this sense, populist discourse paved a way to respond by glorifying one group of people and scapegoating others that emerge as group differentiation. Critical moments especially illustrate mutual constructive identification through the discourse of political actors. This article explores a contextual change in the populist discourse of the Justice and Development Party (JDP) leaders by observing the successive elections that occurred in 2015. It argues that the leaders mainly expressed an “us–them distinction,” “in-group superiority,” and “the people” populist themes; as well as these themes, the electoral speeches made for the second election presented scapegoating and exclusionary statements even more."
+
+  - key: erdogan2018teror
+    title: "Terör ve Korkunun El Ele Ördüğü Duvarlar Arasında Günümüz Sisifosunun Çaresizliği"
+    label: "Terör ve Korkunun El"
+    short_venue: "Siyasetteki Gölge: K… 2018"
+    authors: ["Emre Erdoğan"]
+    year: 2018
+    venue: "Siyasetteki Gölge: Korku, 75-110"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:_tF6a-HnqWAC"
+    abstract: ""
+
+  - key: erdogan2018turkiye
+    title: "Türkiye'de kutuplaşmanın boyutları sunumu"
+    label: "Türkiye'de kutuplaşmanın"
+    short_venue: "Bilgi Üniv. 2018"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2018
+    venue: "İstanbul Bilgi University"
+    url: "http://hdl.handle.net/11411/1895"
+    where: ["Turkey", "Europe"]
+    abstract: "İstanbul Bilgi Üniversitesi Göç Çalışmaları Uygulama ve Araştırma Merkezi’nin, Marshall Fonu’nun (GMF-German Marshall Fund) bir projesi olan Karadeniz İşbirliği Fonu’nun (BST-Black Sea Cooperation Trust) desteğiyle yürüttüğü, Kasım-Aralık 2017 tarihlerinde 2004 kişinin katılımıyla gerçekleştirilen “Türkiye’de Kutuplaşmanın Boyutları” araştırması sonuçları Emre Erdoğan ve Pınar Uyan Semerci tarafından 5 Şubat 2018 tarihinde İstanbul Bilgi Üniversitesi’nde sunulacak. Araştırma sonuçları oldukça yoğun olan siyasi gündemde Türkiye’deki siyasal kutuplaşmayı farklı boyutlarıyla ele alıyor. \\n \\nİlk defa 2015 Kasım seçimleri sonrasında gerçekleştirilen araştırma çalışması Türkiye’de farklı siyasi parti tabanları arasındaki sosyal mesafenin yüksek olduğunu, parti taraftarlarının diğer parti taraftarlarından kendilerini daha üstün gördüklerini ve siyasi parti taraftarlığıyla siyasal kimliklerin iç içe geçtiğini ortaya koymuştu. Siyasal kutuplaşmanın gazete ve televizyon tercihlerinde de görüldüğü, her parti tabanının kendisine yakın mecralardan haber almayı tercih ettiği öğrenilmişti. Araştırma, bireyler arasında karşılıklı etkileşimi sağlayacak ortak alanların yeniden inşa edilmesi gerektiği sonucunu çıkarmıştı. \\n \\nTürkiye toplumunun son iki yılda yaşadığı siyasi ve sosyal gelişmelerin siyasal kutuplaşmayı nasıl etkilediğini anlamak amacıyla yürütülen 2017 araştırması da benzer sonuçlara ulaştı. Araştırma sonuçlarında; parti tabanları arasında sosyal mesafenin korunduğu, parti taraftarlarının diğer parti taraftarlarına kıyasla kendisini ahlaki olarak üstün gördüğü, diğer parti taraftarlarının siyasal özgürlüklerinin kısıtlanmasına dair bir istek bulunduğu, ayrıca bireylerin siyasal konularda bilgi alma kanallarını siyasi parti tercihleri doğrultusunda belirledikleri görülüyor. Çalışma, bütün bu konulardaki ayrılıkların yanı sıra Avrupa Birliği’yle ilişkiler hakkındaki algıların ve Suriyeli mültecilere karşı olumsuz tutumların önemli bir ortak payda olduğunu da ortaya çıkardı."
+
+  - key: erdogan2016turkey3
+    title: "Turkey: Divided we stand"
+    label: "Turkey"
+    short_venue: "On Turkey 118, 1-4 2016"
+    authors: ["Emre Erdoğan"]
     year: 2016
-    venue: Review of Fictional Elections
-    url: https://example.org/placeholder2016local
-    label: Local elections
-    sketch: sketches/placeholder2016local.svg
-    where: [Germany]
-    abstract: >
-      Turnout in local elections is often below a quarter of registered voters. Using election
-      results from two thousand cities, we show that holding local elections on the same day as
-      national elections doubles turnout and makes local voters look more like the city's residents.
+    venue: "On Turkey 118, 1-4"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:UmS_249rOGwC"
+    where: ["Turkey"]
+    abstract: ""
 
-  # --- Climate opinion -----------------------------------------------------------------------------
 
-  - key: placeholder2026heat
-    title: Heat Waves and Climate Change Concern
-    authors: [Alex Placeholder, I. Coauthor]
+  # --- Democracy, Elections & Public Opinion (22) ---------------------------------
+
+  - key: erdogan2026conceptualization
+    title: "Conceptualization of democracy: a political ethnography in Kırklareli, Turkey"
+    label: "Conceptualization of democracy"
+    short_venue: "SEEBSS 2026"
+    authors: ["Cana Tulus Turk", "Emre Erdoğan"]
     year: 2026
-    status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2026heat
-    label: Heat waves
-    sketch: sketches/placeholder2026heat.svg
-    where: [United States]
-    abstract: >
-      Do people worry more about climate change after a local heat wave? Linking daily temperature
-      records to a large rolling survey, we find that concern about climate change rises after
-      unusually hot weeks and fades within a month. The rise is similar across party lines.
+    venue: "Journal of Southeast European and Black Sea Studies"
+    url: "https://doi.org/10.1080/14683857.2026.2771803"
+    where: ["Turkey"]
+    abstract: "Democracy is facing a global crisis, yet support remains stable. This study explores the ‘paradox of democracy’ by examining how politically active citizens in Kırklareli, Turkey, conceptualize democracy amid democratic backsliding. Based on 35 in-depth interviews and grounded in political ethnography, it asks how they describe democracy, and how they reconcile their stated support with either contradictory reasoning or authoritarian attitudes. The study identifies two recurring patterns: (1) contradictory reasoning, which reflects inconsistencies between democratic discourse and practice, or (2) Authoritarian Notions of Democracy (ANDs), where democratic support is made conditional, influenced by concerns about security, conformity, and loyalty. It shows that democracy is actively reinterpreted through everyday political reasoning in ways that may contribute to its erosion. The study challenges survey-based assumptions in Popular Understanding of Democracy (PUD) research and demonstrates the value of ethnographic approaches in understanding how democratic values are experienced and contested at the local level."
 
-  - key: placeholder2025carbon
-    title: Framing a Carbon Tax
-    authors: [I. Coauthor, Alex Placeholder]
+  - key: erdogan2025reconstructing
+    title: "Reconstructing the Social Contract: A Multi-Domain Framework for Contemporary Democratic Societies"
+    label: "Reconstructing the Social"
+    short_venue: "Working paper 2025"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci", "Tuğçe Erçetin"]
     year: 2025
     status: working
-    venue: Working paper (fictional)
-    url: https://example.org/placeholder2025carbon
-    label: Framing a carbon tax
-    sketch: sketches/placeholder2025carbon.svg
-    where: [United States, Germany, Brazil, India]
-    abstract: >
-      Support for a carbon tax depends on how it is described. In a survey experiment in four
-      countries, telling respondents that revenue is returned as a dividend raises support for a carbon
-      tax by ten points; mentioning climate change in the framing has little effect once the dividend
-      is described.
+    venue: "Working paper (Zenodo)"
+    url: "https://doi.org/10.5281/zenodo.20443724"
+    where: ["Europe"]
+    abstract: "Amidst rising concerns over democratic erosion, institutional distrust, and affective polarization, the concept of the social contract has regained traction in both normative theory and empirical research. While classical formulations offered a foundational framework for legitimate governance, contemporary societies demand a more flexible, inclusive, and empirically grounded understanding. This paper introduces a multi-domain framework of the social contract, developed through a synthesis of classical, critical, and contemporary theoretical traditions, and informed by comparative fieldwork across European and neighbouring contexts. It identifies six interrelated domains: Citizenship Rights and Obligations; Citizen-State Relations; Legitimacy; Social Cohesion and Mutual Regard; Justice and Fairness; and Challenges, Resilience, and Adaptation. Each domain elucidates a key axis along which social contracts are imagined, constructed, contested, and potentially renewed. Drawing on traditions from Hobbes, Locke, and Rousseau to Rawls, Pateman, Mills, Mouffe, and Laclau, the paper proposes a diagnostic and heuristic model fit for analyzing the layered and dynamic nature of contemporary political life. This approach is particularly relevant to multi-level polities like the European Union, where questions of democratic identity, transnational solidarity, and pluralist legitimacy converge. The framework provides a basis for comparative diagnosis and for imagining resilient democratic futures beyond methodological nationalism and static legalism."
 
-  - key: placeholder2024weather
-    title: Extreme Weather and Vote Choice
-    authors: [Alex Placeholder, I. Coauthor, F. Coauthor]
+  - key: erdogan2024overview
+    title: "An Overview of the Secondary Literature on Emotions, Grievances and Democratic Governance"
+    label: "An Overview of the"
+    short_venue: "PLEDGE Project (Hori… 2024"
+    authors: ["A Kaya", "Emre Erdoğan", "Pınar Uyan-Semerci", "Ö Cihan"]
     year: 2024
-    posted: 2022
-    venue: Journal of Fictional Politics
-    url: https://example.org/placeholder2024weather
-    label: Extreme weather
-    sketch: sketches/placeholder2024weather.svg
-    where: [Germany]
-    abstract: >
-      Floods and wildfires may change how people vote. Comparing election results in counties hit by
-      extreme weather with similar counties nearby, we find small gains for green parties after a
-      disaster and a drop in turnout where damage was severe. Effects fade by the following election.
+    venue: "PLEDGE Project (Horizon Europe)"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:sbeIDTyQOFgC"
+    where: ["Europe"]
+    abstract: ""
 
-  - key: placeholder2023trust
-    title: Trust in Scientists and Climate Policy Support
-    authors: [E. Coauthor, Alex Placeholder]
+  - key: erdogan2023faultline
+    title: "Over the faultline: Political consequences of the “Disaster of the Century” in Turkey"
+    label: "Over the faultline"
+    short_venue: "TRENDS Research & Ad… 2023"
+    authors: ["Emre Erdoğan"]
     year: 2023
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2023trust
-    label: Trust in scientists
-    sketch: sketches/placeholder2023trust.svg
-    where: [United States]
-    abstract: >
-      People who trust scientists support climate policy more. Using panel survey data, we show that
-      changes in trust in scientists predict later changes in support for climate policy, but not the
-      reverse. A survey experiment confirms that endorsements by scientists raise support among those
-      who trust scientists.
+    venue: "TRENDS Research & Advisory"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:Vno172sVVMwC"
+    where: ["Turkey"]
+    abstract: ""
 
-  - key: placeholder2021local
-    title: Local Opposition to Wind Farms
-    authors: [Alex Placeholder, J. Coauthor]
+  - key: erdogan2023rising
+    title: "Rising Expectations: How Digital Democracy Don’t Mean More Participation for Vulnerable Groups"
+    label: "Rising Expectations"
+    short_venue: "Contributions to Pub… 2023"
+    authors: ["Emre Erdoğan"]
+    year: 2023
+    venue: "Contributions to Public Administration and Public Policy"
+    url: "https://doi.org/10.1007/978-3-031-35364-2_11"
+    abstract: ""
+
+  - key: erdogan2022turkey
+    title: "Turkey's Local Elections: What We Know and What We Do Not Know"
+    label: "Turkey's Local Elections"
+    short_venue: "GMF 2022"
+    authors: ["Emre Erdoğan"]
+    year: 2022
+    venue: "German Marshall Fund of the United States."
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:unp9ATQDT5gC"
+    where: ["Turkey", "United States"]
+    abstract: ""
+
+  - key: erdogan2021istanbul
+    title: "İstanbul Sözleşmesi Hakkındaki Algılar: Kadına Yönelik Şiddetin Yaygınlığında Uzlaşma, Sorumlulukta Ayrışma"
+    label: "İstanbul Sözleşmesi"
+    short_venue: "Reflektif 2021"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
     year: 2021
-    venue: Fictional Opinion Quarterly
-    url: https://example.org/placeholder2021local
-    label: Wind farms
-    sketch: sketches/placeholder2021local.svg
-    where: [Germany]
-    abstract: >
-      Most people support renewable energy but some oppose projects near their homes. Surveying
-      residents before and after wind farms were built, we find that local opposition falls once the
-      wind farms operate, especially where residents share in the revenue.
+    venue: "Reflektif Journal of Social Sciences"
+    url: "https://doi.org/10.47613/reflektif.2021.20"
+    where: ["Turkey", "United States"]
+    abstract: "Kutuplaşmayı Azaltmaya Yönelik Stratejiler ve Araçlar Projesi (TurkuazLab) kapsamında yapılan araştırma, Marshall Fonu (GMF -The German Marshall Fund of the United States) ve İstanbul Bilgi Üniversitesi Göç Çalışmaları Uygulama ve Araştırma Merkezi (BİLGİ-Göç) tarafından İsveç Uluslararası Kalkınma İşbirliği Ajansı'nın"
 
-  - key: placeholder2019measuring
-    title: Measuring Climate Change Attitudes in Surveys
-    authors: [Alex Placeholder, C. Coauthor]
+  - key: erdogan2019haziran
+    title: "23 Haziran 2019 İstanbul Tekrar Seçimleri: Seçmen Davranışı Açısından Bir Değerlendirme"
+    label: "23 Haziran 2019 İstanbul"
+    short_venue: "İstanbul Politikalar… 2019"
+    authors: ["Emre Erdoğan", "Özge Kemahlıoğlu", "Mert Moral", "Ersin Kalaycıoğlu", "Emre Toros"]
     year: 2019
-    venue: Fictional Methods Review
-    url: https://example.org/placeholder2019measuring
-    label: Measuring attitudes
-    sketch: sketches/placeholder2019measuring.svg
-    where: [United States, India]
-    abstract: >
-      Survey questions about climate change differ widely in wording, which makes estimates hard to
-      compare. In a large question wording experiment, we show that measured concern about climate
-      change moves by up to twenty points with wording, and we propose a short battery of questions
-      that gives stable estimates across survey modes.
+    venue: "İstanbul Politikalar Merkezi (IPC)"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:1r-w4gtu6w8C"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018obscurities
+    title: "Obscurities of a Referendum Foretold: The 2017 Constitutional Amendments in Turkey"
+    label: "Obscurities of a Referendum"
+    short_venue: "RoMES 2018"
+    authors: ["Hasret Dikici Bilgin", "Emre Erdoğan"]
+    year: 2018
+    venue: "Review of Middle East Studies"
+    url: "https://doi.org/10.1017/rms.2018.9"
+    where: ["Turkey"]
+    abstract: "The 2017 referendum marked a transition from an already incongruous parliamentary system to rampant presidentialism and created more conflicts rather than defusing them. Given the extraordinary conditions under which the referendum was held, and the limited time allowed for discussion of its possible ramifications, any effort to analyze the eve and aftermath of the referendum provoked more questions than answers. Why was the referendum held in 2017, although the governing party had advocated for a new constitution and transition to a presidential system since it came to power in 2002? What was the attitude of the voters towards the presidential system? How did popular support change or did it in fact change during the referendum campaign? The analysis of these questions presented here relies on extant research to inventory what we really know and do not know about the most recent Turkish referendum and why these unanswered questions might have critical consequences."
+
+  - key: erdogan2016turkey2
+    title: "Turkey's \"Culturalization\" in EU Public Opinion: Observations on the Findings of an Opinion Survey"
+    label: "Turkey's \"Culturalization\""
+    short_venue: "Nomos 2016"
+    authors: ["Emre Erdoğan", "Hakan Yılmaz"]
+    year: 2016
+    venue: "Nomos"
+    url: "https://doi.org/10.5771/9783845274188-145"
+    where: ["Turkey", "Europe"]
+    abstract: ""
+
+  - key: erdogan2015buyuksehir
+    title: "Büyükşehir belediye meclisi üyelerinin profilleri üzerine bir çalışma"
+    label: "Büyükşehir belediye meclisi"
+    short_venue: "Uyan Semerci, Pınar… 2015"
+    authors: ["Emre Erdoğan"]
+    year: 2015
+    venue: "Uyan Semerci, Pınar (Der.), Yerel Demokrasi Sorunsalı Büyükşehir Belediye …"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:pQTOvowfQioC"
+    abstract: ""
+
+  - key: erdogan2015siyasal
+    title: "Siyasal Psikoloji Siyasal Katılım Hakkında Ne Öğretebilir? Gezi Protestoları'na Katılanlar Üzerinden Bir Değerlendirme"
+    label: "Siyasal Psikoloji Siyasal"
+    short_venue: "Marmara SBD 2015"
+    authors: ["Emre Erdoğan"]
+    year: 2015
+    venue: "Marmara Üniversitesi Siyasal Bilimler Dergisi 3 (1), 31-58"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:M3ejUd6NZC8C"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2015turkey
+    title: "Turkey’s 2015 general election: a final look at the parties and the campaign"
+    label: "Turkey’s 2015 general election"
+    short_venue: "LSE EUROPP Blog 2015"
+    authors: ["Sezin Öney", "Emre Erdoğan"]
+    year: 2015
+    venue: "LSE EUROPP Blog"
+    url: "http://eprints.lse.ac.uk/71197/1/blogs.lse.ac.uk-Turkeys%202015%20general%20election%20a%20final%20look%20at%20the%20parties%20and%20the%20campaign.pdf"
+    where: ["Turkey"]
+    abstract: "Turkey will hold a general election on 7 June. Sezin Öney and Emre Erdoğan take a final look at the campaign before the country heads to the polls. They write that politics in Turkey has taken a notable populist turn in recent years, with the 2015 election campaign becoming dominated by a personalised style of politics, particularly in relation to the current Turkish President, Recep Tayyip Erdoğan, and the leader of the pro-Kurdish HDP, Selahattin Demirtaş."
+
+  - key: erdogan2014effects
+    title: "Effects of Social Media on Civil and Political Participation and a Field of Survey over on Facebook"
+    label: "Effects of Social Media"
+    short_venue: "OJCMT 2014"
+    authors: ["Fatma Kamiloğlu", "Emre Erdoğan"]
+    year: 2014
+    venue: "Online Journal of Communication and Media Technologies"
+    url: "https://doi.org/10.29333/ojcmt/2475"
+    where: ["Turkey"]
+    abstract: "Turkish youth is characterized with low level of political participation. Several surveys showed that less than 10 percent of Turkish youth are active in political parties and civil society organizations. There are cultural and behavioral reasons of this inertia. Meanwhile, Facebook, the most important social network site is widely used in Turkey and Turkish users form the 6th biggest population in Facebook but level of political participation in Facebook is unknown. By using data collected from 563 university students, this paper showed that there different dimensions of political participation in Facebook and level of activity in these dimensions is dependent on several factors. Demographic factors are important in “active participation”, meanwhile participation through “direct” or “indirect” expression are affected by Facebook usage patterns of respondent as well as “real life” political activities and perceptions."
+
+  - key: erdogan2013dis
+    title: "Dış Politikada Siyasallaşma: Türk Kamuoyunun “Davos Krizi” ve Etkileri Hakkındaki Değerlendirmeleri"
+    label: "Dış Politikada Siyasallaşma"
+    short_venue: "Uluslararası İlişkiler 2013"
+    authors: ["Emre Erdoğan"]
+    year: 2013
+    venue: "Uluslararası İlişkiler Dergisi"
+    url: "https://dergipark.org.tr/en/pub/uidergisi/article/585787"
+    where: ["Turkey"]
+    abstract: "Foreign policy issues are too complicated for ordinary citizens for interpreting and transferring to policy preferences. Meanwhile, public opinion surveys show that individuals state their attitudes about these complicated issues; opening avenues for interpreting these findings as the existence of a public opinion about foreign policy. However, there is evidence that shows that these attitudes are formed almost randomly. Our research, based on the results of a survey research conducted in the aftermath of the “One Minute” incident at Davos, aims to explain foreign policy attitudes of individuals with party affiliations. If such a partisan bias exist; then it is possible to argue that international politics has been domesticated in the Turkish context."
+
+  - key: erdogan2013revising
+    title: "Revising the Equation: Partisan Bias and Economic Voting Hypothesis in the Turkish Context"
+    label: "Revising the Equation"
+    short_venue: "İktisat İşletme ve F… 2013"
+    authors: ["Emre Erdoğan"]
+    year: 2013
+    venue: "İktisat İşletme ve Finans"
+    url: "https://doi.org/10.3848/iif.2013.325.3620"
+    where: ["Turkey"]
+    abstract: "Ekonomik oy verme yaklaşımı seçmenlerin siyasi parti tercihlerini açıklamaya çalışan alternatif yaklaşımlar arasından en güçlülerinden biridir ve neredeyse demokratik pratiğin bir parçası haline gelmiştir. Dünyada olduğu kadar Türkiye’de de bu yaklaşıma dayanan çalışmalar seçmen davranışını açıklamakta başarılı olmaktadır ve bu çerçevedeki yayın sayısı da artmaktadır. Ancak seçmenlerin ekonomik algılarını nasıl belirledikleri konusu hala tartışılmaktadır ve ekonomik konulardaki olumlu ya da olumsuz algıların bireylerin iktidardaki partiyi destekleyip desteklemelerinden etkilendiği söylenmektedir. 2011 genel seçimleri öncesinde İstanbul’da yürütülen bir saha çalışması seçmenlerin ekonomik algılarını ne kadar taraflı olduğunu keşfetmeyi amaçlamıştır. Araştırma sonuçları bireylerin ekonomik algılarının kayda değer oranda parti tercihlerinden etkilendiğini göstermiştir."
+
+  - key: erdogan2012bizi
+    title: "\"Bizi yanlış tanıyorlar...\" : Avrupaların Türkiye ve Türkler hakkındaki algıları"
+    label: "Bizi yanlış tanıyorlar...\""
+    short_venue: "Bilgi Üniv. Yay. 2012"
+    authors: ["Hakan Yılmaz", "Emre Erdoğan"]
+    year: 2012
+    venue: "İstanbul Bilgi University Press"
+    url: "https://ci.nii.ac.jp/ncid/BB16124728"
+    where: ["Turkey", "Europe"]
+    abstract: ""
+
+  - key: erdogan2011european
+    title: "European Perceptions of Turkey as a Future Member State: Results of an Opinion Poll in France, Germany, Poland, Spain and United Kingdom"
+    label: "European Perceptions of"
+    short_venue: "Project supported by… 2011"
+    authors: ["Hakan Yılmaz", "Emre Erdoğan", "FJP Esteban"]
+    year: 2011
+    venue: "Project supported by flagrant from the European Commission as part of the …"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:7Frjd3zlGBUC"
+    where: ["Turkey", "Europe"]
+    abstract: ""
+
+  - key: erdogan2007determinants
+    title: "Determinants of Turkish Citizens Attitudes Towards International Institutions"
+    label: "Determinants of Turkish"
+    short_venue: "Turkish Perspectives… 2007"
+    authors: ["Emre Erdoğan"]
+    year: 2007
+    venue: "Turkish Perspectives Quarterly 6 (4), 131-160"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:UeHWp8X0CEIC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2005missing
+    title: "The Missing Element: Turkish Public Opinion toward the US"
+    label: "The Missing Element"
+    short_venue: "Turkish Policy Quart… 2005"
+    authors: ["Emre Erdoğan"]
+    year: 2005
+    venue: "Turkish Policy Quarterly 4 (1)"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:2osOgNQ5qMEC"
+    where: ["Turkey", "United States"]
+    abstract: ""
+
+  - key: erdogan1999secim
+    title: "Seçim Sistemleri ve Siyasal Sonuçları: İstikrar ve Temsiliyet"
+    label: "Seçim Sistemleri ve Siyasal"
+    short_venue: "Working paper 1999"
+    authors: ["Emre Erdoğan"]
+    year: 1999
+    venue: "Working paper"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:qjMakFHDy7sC"
+    abstract: ""
+
+  - key: erdogan1998fairness
+    title: "Fairness in the Apportionment of Seats in the Turkish Legislature: Is There Room For Improvement?"
+    label: "Fairness in the"
+    short_venue: "New Persp. Turkey 1998"
+    authors: ["Ali Çarkoğlu", "Emre Erdoğan"]
+    year: 1998
+    venue: "New Perspectives on Turkey"
+    url: "https://doi.org/10.1017/s0896634600003046"
+    where: ["Turkey"]
+    abstract: "As new elections approach, Turkish political agenda is once again dominated by discussions of election systems and impending changes in the existing one. These discussions are not without consequence. Since the first competitive and fair elections of 1950, twelve general elections have been held and a total of 37 legislative arrangements concerning elections have been implemented. Three of those were passed by the parliament just before the December 1995 elections (Tuncer, 1997, 5). The new early election, expected to be held in April 1999, seems to be no exception to this general pattern. Besides incessant attention in the media paid to the characteristics of the existing election system in Turkey and their political consequences, a number of publications appeared over the past few years following the 1995 election that reflect an intense debate about how the election system should be changed."
+
+
+  # --- Migration & Attitudes toward Syrians (9) ----------------------------------
+
+  - key: erdogan2024well
+    title: "The well-being of Syrian children in Turkey: vulnerabilities in temporality"
+    label: "The well-being of Syrian"
+    short_venue: "Transmigration und P… 2024"
+    authors: ["Pınar Uyan-Semerci", "B Akkan", "Emre Erdoğan"]
+    year: 2024
+    venue: "Transmigration und Place-making junger Geflüchteter 8, 73"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:KI9T_ytC6pkC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2021inclusive
+    title: "Inclusive Settlement of Young Asylum Seekers in a Rural Region: The Role of Informal Support and Mentoring"
+    label: "Inclusive Settlement of"
+    short_venue: "Sustainability 2021"
+    authors: ["Xavier Alarcón", "Xavier Casademont Falguera", "Vladislava Lendzhova", "Emre Erdoğan"]
+    year: 2021
+    venue: "Sustainability"
+    url: "https://doi.org/10.3390/su13095132"
+    where: ["Europe"]
+    abstract: "In the last ten years, the settlement and integration of refugee families and asylum seekers have represented some of the main challenges faced by European territories. People in need of international protection can face challenges in being settled and integrated into rural areas where it is often difficult to find co-ethnic support networks. This case study provides relevant data on how the settlement of young asylum seekers is carried out in the main town of a rural area in Catalunya. It explores the impact of a mentoring programme which consists of providing informal support to newcomers in language acquisition (Catalan), as well as inclusion in the job market and social capital. We interviewed almost all participants of that programme in this rural area, gathering in-depth interviews with mentees (with eight young asylum seekers) and two discussion groups with their mentors (living in the main town of the region). Our findings showed that whereas the main objectives of the programme are providing linguistic support, social capital and inclusion to the job market, mentoring is more focused on providing emotional support and cultivating a sense of belonging. Various outcomes will be discussed which consider the types of support that were present in mentoring relationships and how bonding and bridging social capital were fostered, namely the elements that can promote a more inclusive and welcoming rural community."
+
+  - key: erdogan2020scapegoats
+    title: "Scapegoats to be “Served Hot”: local perceptions about Syrians in a fragile context"
+    label: "Scapegoats to be “Served"
+    short_venue: "JCTS 2020"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2020
+    venue: "Journal of Conflict Transformation & Security 8 (1), 28-54"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:hQUaER0FWQ4C"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018attitudes
+    title: "Attitudes towards Syrians in Turkey-2017"
+    label: "Attitudes towards Syrians in"
+    short_venue: "German Marshall Fund… 2018"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2018
+    venue: "German Marshall Fund Discussion on Turkish Perceptions of Syrian Refugees 12"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:C33y2ycGS3YC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018gocmen
+    title: "Göçmen Karşıtlığında Tehdit Algısının Rolü: Korku ve Endişe Duygusu"
+    label: "Göçmen Karşıtlığında Tehdit"
+    short_venue: "Siyasetteki Gölge: K… 2018"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2018
+    venue: "Siyasetteki Gölge: Korku, 53-74"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:orDZ08hpP44C"
+    abstract: ""
+
+  - key: erdogan2018turkiye2
+    title: "Türkiye’deki Suriyelileri Düşünürken Sınırları Sorgulamak"
+    label: "Türkiye’deki Suriyelileri"
+    short_venue: "Teorik Bakış 10, 77-96 2018"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2018
+    venue: "Teorik Bakış 10, 77-96"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:Azgs6IHzeyYC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018cannot
+    title: "Who cannot access education? Difficulties of being a student for children from Syria in Turkey"
+    label: "Who cannot access education"
+    short_venue: "Vuln. Child. Youth 2018"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2018
+    venue: "Vulnerable Children and Youth Studies"
+    url: "https://doi.org/10.1080/17450128.2017.1372654"
+    where: ["Turkey"]
+    abstract: "According to the latest official figures, more than 3 million Syrians are residing in Turkey under the status of temporary protection, and more than 50% of these are under 18 years old. The number of children from Syria between 5 and 14 years of age is 677,217 and 315,000 for the 15–19 age group, meaning that more than 1 million children are at a school age. According to the temporary protection status, children from Syria have the right to access education, including preschool education in Turkey. However, the percentage of registered children in schools varies 15–30% and this ratio is significantly lower outside of the camps. After the introduction of new regulations, more registration is expected. In this article, we focus on the factors that determine being out of school for children from Syria living in Turkey. We use the findings of the fieldwork conducted for the Baseline Assessment Study for an NGO in Turkey as a basis in order to understand the current situation. Our data comprise 541 interviews conducted in Şanlıurfa and Hatay, two cities where Syrians form a significant portion of the population, in February and March 2016. According to the findings, providing support to families with the lowest incomes, those families who have more than four children and those parents with the lowest education will increase children’s access to school, which definitely contributes to their overall well-being."
+
+  - key: erdogan2016guests
+    title: "Guests to Neighbours. the Difficulty of Naming Syrians in Turkey"
+    label: "Guests to Neighbours. the"
+    short_venue: "Refugee Watch 48, 20… 2016"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2016
+    venue: "Refugee Watch 48, 20-34"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:ji7lAbPyDbYC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2014unwanted
+    title: "Unwanted, unwelcome: Anti-immigration attitudes in Turkey"
+    label: "Unwanted, unwelcome"
+    short_venue: "On Turkey Analysis 2014"
+    authors: ["Emre Erdoğan"]
+    year: 2014
+    venue: "On Turkey Analysis"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:X9ykpCP0fEIC"
+    where: ["Turkey"]
+    abstract: ""
+
+
+  # --- Youth, NEETs & Volunteering (21) -------------------------------------------
+
+  - key: erdogan2026youth
+    title: "From Youth Emigration to Evidence-Based Retention, Return and Circular Mobility"
+    label: "From Youth Emigration to"
+    short_venue: "Working paper 2026"
+    authors: ["Diacon Maria", "Muhammet Berigel", "Juc Victor", "Emre Erdoğan", "Ekrem Bahçekapılı", "et al."]
+    year: 2026
+    venue: "Working paper (Zenodo)"
+    url: "https://doi.org/10.5281/zenodo.24679461"
+    where: ["Turkey"]
+    abstract: "Youth emigration in Moldova and Türkiye cannot be explained by a single economic variable. The EMIYA project demonstrates that education and career expectations, employment quality, institutional and political conditions, social networks, regional opportunities, and migration-related concerns interact dynamically in shaping young people's migration intentions. The weight of these factors differs across demographic and territorial profiles. Consequently, policy responses require a common evidence framework combined with country-specific and place-based strategies."
+
+  - key: erdogan2026unpacking
+    title: "Unpacking gendered inequalities: a comprehensive analysis of school-to-work transitions"
+    label: "Unpacking gendered"
+    short_venue: "Edward Elgar 2026"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2026
+    venue: "Edward Elgar Publishing"
+    url: "https://doi.org/10.4337/9781035359448.00013"
+    abstract: ""
+
+  - key: erdogan2025right
+    title: "The right to stay, the right to move : young people’s views on the future of im/mobility in rural areas"
+    label: "The right to stay"
+    short_venue: "EURYO Report 2025"
+    authors: ["Frida Jönsson", "Adriano Mauro Ellena", "Fatma Handan Giray", "Marta Rodrigues", "Emre Erdoğan", "et al."]
+    year: 2025
+    venue: "Research Report (EURYO)"
+    url: "http://urn.kb.se/resolve?urn=urn:nbn:se:umu:diva-244997"
+    where: ["Turkey"]
+    abstract: "This policy brief examines young people’s views on the future of mobility and immobility in rural areas across four countries: Italy, Portugal, Sweden, and Türkiye. Between April and May 2025, one participatory workshop was conducted in each country, with 64 young people from Cremona in Italy (17 participants), Vila Real in Portugal (10 participants), Vindeln in Sweden (17 participants), and Eskişehir in Türkiye (20 participants). By considering future views on both mobility and immobility (i.e., henceforth im/mobility), our goal was to explore young people’s opportunities and capabilities to leave, stay in, and return to rural areas. Across the four contexts, participants envisioned a future where rural areas are more responsive to their diverse needs, aspirations, and identities, and where they have greater flexibility and agency. Both mobility and immobility were seen as part of a dynamic, self-directed process rather than a static state and as a social right that is often constrained by structural factors. Participants from Italy and Türkiye also emphasised the importance of gender dynamics, family ties, and traditional values, as these factors are likely to continue shaping im/mobility in the future. Based on the findings, three main implications and recommendations are discussed. Firstly, we propose a shift in how im/mobility is perceived and framed in research, policymaking, and community interventions. Im/mobility should be approached as a right and a self-directed continuum. Secondly, while specific policies targeting im/mobility are needed, these should focus on the structural barriers to im/mobility. This means that addressing im/mobility is impossible without considering other key issues, such as education and employment opportunities, housing conditions, and the cost-of-living crisis. Finally, facilitating a youth-based rights approach to rural im/mobility requires a concerted effort to create opportunities for rural youth to imagine and co-construct policies addressing issues relevant to them, such as im/mobility."
+
+  - key: erdogan2024more
+    title: "A More Youth-Centered Policy Development Perspective in NEET Policies"
+    label: "A More Youth-Centered Policy"
+    short_venue: "SpringerBriefs 2024"
+    authors: ["Emre Erdoğan", "Heidi Paabort"]
+    year: 2024
+    venue: "SpringerBriefs in Sociology"
+    url: "https://doi.org/10.1007/978-3-031-45679-4_6"
+    abstract: "Understanding young people’s needs from their own perspective is important for effective policy making. The Youth Guarantee (YG) has been successful in providing training, job search assistance, monitoring, and public work programs for vulnerable young people (NEETs). However, the YG primarily focuses on economic aspects, ignoring multidimensional social problems faced by this vulnerable group. Our chapter focuses on the factors behind the need and on the potential of young people’s contribution to policy-making making it more youth-centered. Recent academic discussions have focused on improving policy development processes beyond the classic or rationalist approach, incorporating cognitive biases, power factors, the multiplicity of actors, and the importance of the environment. To address these challenges, we present the results of a multi-country thought experiment that revealed that the national government is the most important actor in policy development for NEETs, followed by public employment services, local government, civil society organizations, and regional governments. Subsequently, we explore the potential benefits for policy development of new design thinking approaches based on the case example of the Reinforced YG of Estonia. The Estonian approach aims to address the multidimensionality of social problems faced by vulnerable young people and to promote a design-based policy development mindset, creating new avenues for support and services."
+
+  - key: erdogan2024istihdam
+    title: "Bir İstihdam Meselesinin Ötesinde: Yapabilirlik Yaklaşımıyla NEET Gençleri Düşünmek"
+    label: "Bir İstihdam Meselesinin"
+    short_venue: "Heybe Sosyal Hizmet… 2024"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2024
+    venue: "Heybe Sosyal Hizmet ve Sosyal Politika Dergisi"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:3lUAU8Oskd0C"
+    abstract: ""
+
+  - key: erdogan2024neets
+    title: "NEETs in European rural areas: Individual features, support systems and policy measures"
+    label: "NEETs in European rural"
+    short_venue: "SpringerBriefs 2024"
+    authors: ["Francisco Simões", "Emre Erdoğan"]
+    year: 2024
+    venue: "SpringerBriefs in Sociology"
+    url: "https://doi.org/10.1007/978-3-031-45679-4"
+    where: ["Europe"]
+    abstract: "This open access book discusses the most pressing challenges faced by vulnerable youth in rural areas in Europe and sets a policy agenda."
+
+  - key: erdogan2021neet
+    title: "NEET Rural–Urban Ecosystems: The Role of Urban Social Innovation Diffusion in Supporting Sustainable Rural Pathways to Education, Employment, and Training"
+    label: "NEET Rural–Urban Ecosystems"
+    short_venue: "Sustainability 2021"
+    authors: ["Emre Erdoğan", "Paul Flynn", "Bahanur Nasya", "Heidi Paabort", "Vladislava Lendzhova"]
+    year: 2021
+    venue: "Sustainability"
+    url: "https://doi.org/10.3390/su132112053"
+    where: ["Europe"]
+    abstract: "Common themes of EU social policy include: the promotion of employment; improved living and working conditions; the equal treatment of employees; adequate social protection; and capacity building of the European citizenship. However, it is often the case that rural dwellers and, more specifically, rural NEETs, experience higher levels of marginalisation than their urban counterparts. Such marginalisation is evidenced by their exclusion from decision-making, public life, community, and society. These issues are compounded by an underdeveloped rural infrastructure, problematic access to education, limited employment opportunities, and a lack of meaningful social interaction. This study, a cross-sectional analysis, assesses a number (n = 51) of social interventions under the Youth Guarantee Programme from a social innovation perspective and presents a characterisation of examples of best practice across different dimensions of social innovations. This paper presents an examination of the potential of sustainable rural–urban ecosystems that are focused on supporting the symbiotic social innovation diffusion methods which can help to establish and sustain rural–urban pathways to improved education, employment, and training."
+
+  - key: erdogan2021scrutinising
+    title: "Scrutinising the Exceptionalism of Young Rural NEETs: A Bibliometric Review"
+    label: "Scrutinising the"
+    short_venue: "Youth & Society 2021"
+    authors: ["Francisco Simões", "Emre Erdoğan", "Melisa Muratović", "Dorottya Sik"]
+    year: 2021
+    venue: "Youth & Society"
+    url: "https://doi.org/10.1177/0044118x211040534"
+    where: ["Europe"]
+    abstract: "The situation of rural NEETs aged 15 to 24 remains understudied. However, transitions from adolescence to emerging adulthood are very demanding for those in the countryside. Our paper discusses this gap by characterising the scholarship focusing on rural NEETs. We undertook a bibliometric review based on 325 entries on Web of Science (WoS) using the Bibliometrix analysis package. Our approach included descriptive bibliometric analysis, co-citation networks assessment, and thematic analysis. Our findings show that the investigation efforts depicting younger rural NEET are recent and marginal in the larger context of international NEETs scholarship. The field is dominated by economy- and sociology-led networks. Concerns regarding health and employment issues are central in international publishing trends, showing a dominant youth-at-risk approach to this group. Still, themes associated with adolescent NEETs and relevant programs’ assessment are gaining traction. Our findings show a need for funding research initiatives to reduce the invisibility of young rural NEETs."
+
+  - key: erdogan2020manual
+    title: "Manual for the classification of intervention best-practices with rural NEETs"
+    label: "Manual for the"
+    short_venue: "COST Action CA 18213 2020"
+    authors: ["Claudia Petrescu", "Emre Erdoğan", "Paul Flynn"]
+    year: 2020
+    venue: "COST Action CA 18213"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:4e5Qn2KL_jwC"
+    where: ["Europe"]
+    abstract: ""
+
+  - key: erdogan2020rural
+    title: "Rural NEETs in Turkey: 2009/2019 Overview"
+    label: "Rural NEETs in Turkey"
+    short_venue: "COST CA18213, 1-36 2020"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2020
+    venue: "COST CA18213, 1-36"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:DQNrXyjhriIC"
+    where: ["Turkey", "Europe"]
+    abstract: ""
+
+  - key: erdogan2020turkiye
+    title: "Türkiye’de gönüllülük: deneyimler, sınırlılıklar ve yeni açılımlar/derleyen Emre Erdoğan, Pınar Uyan-Semerci, Nurhan Yentürk, Laden Yurttagüler"
+    label: "Türkiye’de gönüllülük"
+    short_venue: "Bilgi Üniv. Yay. 2020"
+    authors: ["Nurhan Yentürk", "Emre Erdoğan", "Pınar Uyan-Semerci", "Laden Yurttagüler"]
+    year: 2020
+    venue: "İstanbul Bilgi Üniversitesi Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:vnF2_uLGgtgC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2017biz
+    title: " Biz\" liğin aynasından yansıyanlar: Türkiye gençliğinde kimlikler ve ötekileştirme"
+    label: "Biz\" liğin aynasından"
+    short_venue: "Bilgi Üniv. Yay. 2017"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan", "E. Şerife Önal"]
+    year: 2017
+    venue: "İstanbul Bilgi Üniversitesi Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:YlPif8NxrbYC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2017being
+    title: "Being a NEET in Turkey: Determinants and consequences"
+    label: "Being a NEET in"
+    short_venue: "Bilgi Üniv. 2017"
+    authors: ["Emre Erdoğan", "Nurhan Yentürk", "AA Akyüz", "Y Kurtaran", "Laden Yurttagüler", "K Dursun"]
+    year: 2017
+    venue: "İstanbul Bilgi University"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:wE-fMHVdjMkC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2017turkiye
+    title: "Türkiye'de Gençlerin İyi Olma Hali Saha Araştırması Bulguları"
+    label: "Türkiye'de Gençlerin İyi"
+    short_venue: "İstanbul, Habitat De… 2017"
+    authors: ["Emre Erdoğan"]
+    year: 2017
+    venue: "İstanbul, Habitat Derneği"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:nqdriD65xNoC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2017internet
+    title: "İnternet ve siyasal katılım: Türkiye gençliği üzerinden bir değerlendirme"
+    label: "İnternet ve siyasal katılım"
+    short_venue: "Gençlik araştırmalar… 2017"
+    authors: ["Emre Erdoğan"]
+    year: 2017
+    venue: "Gençlik araştırmaları dergisi"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:qe6vwMD2xtsC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2016understanding
+    title: "Understanding young citizens’ political participation in Turkey: does ‘being young’ matter?"
+    label: "Understanding young"
+    short_venue: "SEEBSS 2016"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2016
+    venue: "Journal of Southeast European and Black Sea Studies"
+    url: "https://doi.org/10.1080/14683857.2016.1235000"
+    where: ["Turkey"]
+    abstract: "Participation is key to the discussions of democracy and justice. For all citizens, no matter their differences, having the ability to participate is a difficult but required condition for a just and democratic political community. Based on the recent research on citizenship in Turkey, this article aims to explore, first, whether young citizens’ political participation shows a different pattern when compared to the rest of the population and, second, whether being young still determines the outcome when controlled for demographical factors and economic status. We then question whether belonging to different collective identities plays a different role in the way young citizens participate, and how. Last, mostly focusing on young citizens’ perceptions of the Gezi Park protests, the paper will discuss the role of politicized collective identities in the formation of conventional and unconventional political participation."
+
+  - key: erdogan2013turkiye
+    title: "Türkiye’de gençlerin siyasal ve sivil katılımı"
+    label: "Türkiye’de gençlerin siyasal"
+    short_venue: "Ankara: Sage Yayınevi 2013"
+    authors: ["Emre Erdoğan"]
+    year: 2013
+    venue: "Ankara: Sage Yayınevi"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:YB4bud6kWLwC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2012tegv
+    title: "TEGV gönüllülük araştırmaları"
+    label: "TEGV gönüllülük araştırmaları"
+    short_venue: "İstanbul: Türkiye Eğ… 2012"
+    authors: ["Emre Erdoğan"]
+    year: 2012
+    venue: "İstanbul: Türkiye Eğitim Gönüllüleri Vakfı"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:M0leSnx2MbUC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2009olasiliksizligin
+    title: "Olasılıksızlığın kuramını aramak: Türk gençliği ve siyasal partilere katılım"
+    label: "Olasılıksızlığın kuramını"
+    short_venue: "içinde Gençler Tartı… 2009"
+    authors: ["Emre Erdoğan"]
+    year: 2009
+    venue: "içinde Gençler Tartışıyor: Siyasete Katılım, Sorunlar ve Çözüm Önerileri …"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:qUcmZB5y_30C"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2006sosyal
+    title: "Sosyal sermaye, güven ve Türk gençliği"
+    label: "Sosyal sermaye, güven ve"
+    short_venue: "Toplumsal Katılım ve… 2006"
+    authors: ["Emre Erdoğan"]
+    year: 2006
+    venue: "Toplumsal Katılım ve Gelişim Vakfı"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:u-x6o8ySG0sC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2003turk
+    title: "Türk gençliği ve siyasal katılım: 1999-2003"
+    label: "Türk gençliği ve siyasal"
+    short_venue: "İstanbul: Toplumsal… 2003"
+    authors: ["Emre Erdoğan"]
+    year: 2003
+    venue: "İstanbul: Toplumsal Katılım ve Gelişim Vakfı"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:d1gkVwhDpl0C"
+    where: ["Turkey"]
+    abstract: ""
+
+
+  # --- Child Well-Being & Child Labor (19) ----------------------------------------
+
+  - key: erdogan2026mevsimlik
+    title: "Mevsimlik Tarımın Zor Sahası:\" Hiçbir Şey Değişmez mi?"
+    label: "Mevsimlik Tarımın Zor Sahası"
+    short_venue: "TÜRKİYE’DE KENTLEŞME… 2026"
+    authors: ["Emre Erdoğan"]
+    year: 2026
+    venue: "TÜRKİYE’DE KENTLEŞME, YEREL SİYASET VE GÖÇ"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=100&pagesize=100&citation_for_view=NDUh_mUAAAAJ:nWoA1JPTheMC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2026cocuklarin
+    title: "Çocukların Gözünden Dijital Alan Deneyimleri"
+    label: "Çocukların Gözünden Dijital"
+    short_venue: "Working paper 2026"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2026
+    venue: "Working paper (Zenodo)"
+    url: "https://doi.org/10.5281/zenodo.20960928"
+    where: ["Turkey"]
+    abstract: "Öz Bu çalışma, Covid-19 pandemisi sonrasında Türkiye’deki çocukların dijital alan deneyimlerini ve bu sürecin onların çok boyutlu “iyi olma halleri” üzerindeki etkilerini bütüncül bir yaklaşımla incelemektedir. “Çocuğun iyi olma hali” teorik çerçevesini merkeze alan araştırma, çocukları kendi yaşamlarının ve hikayelerinin aktif özneleri olarak konumlandırmaktadır. Nitel araştırma bulgularının yansıtıldığı bu çalışmada, krizlerin katmanlı etkilerini gözlemlemek amacıyla İstanbul ve Şanlıurfa illerinde, farklı sosyoekonomik statü, yaş ve cinsiyet gruplarından 53 çocukla derinlemesine bireysel görüşmeler ve 68 çocukla odak grup görüşmeleri gerçekleştirilmiştir. Bulgular, çocukların dijital alanı öğrenme, üretim, dil geliştirme ve sosyalleşme bağlamında önemli bir fırsat alanı olarak değerlendirdiklerini göstermiştir. Ancak eş zamanlı olarak, artan katılımla birlikte siber zorbalık, veri ihlalleri ve çocuklara uygun olmayan içerikler çocukların karşılaştıkları risklerdir. Çocukların bu risklere karşı sadece mağdur olmadıkları, aksine teknolojik ve bilişsel düzeyde kendi dayanıklılık stratejilerini ürettikleri gözlemlenmiştir. Öte yandan, çocukların anlatılarında kent yaşamının yarattığı güvensizlikler ve pandemi döneminde sokağa çıkma kısıtları dijital alanın sosyalleşme açısından da önemini ortaya çıkarmıştır. Bilhassa ev dışına çıkmaları sınırlanan kız çocukları için bir “zorunlu dijitalleşme”den söz etmek mümkündür. Bir başka vurgulanması gereken nokta ise makroekonomik eşitsizliklerin çocukların dijital alana erişimlerini ve deneyimlerini etkilediğidir. Sonuç olarak, çocukların dijital dayanıklılığının salt çevrimiçi faktörler ve bireysel kapasiteyle değil cinsiyet, mekân, ebeveynlik ve yapısal-ekonomik koşullarla şekillendiği tespit edilmiştir. Abstract This study examines the digital experiences of children in Türkiye following the Covid-19 pandemic and the effects of this process on their “well-being.” Centering on the theoretical framework of “child well-being,” the research positions children as active subjects of their own lives and stories. Focusing on the qualitative findings, this study involved in-depth individual interviews with 53 children from different socioeconomic status, age, and gender groups; and focus group interviews with 68 children in Istanbul and Şanlıurfa provinces to observe the layered effects of the crisis. The findings show that children perceive the digital space as a significant opportunity for learning, production, language development, and socialization. However, simultaneously, with increasing participation, they also face risks such as cyberbullying, data breaches, and inappropriate content for children. It has been observed that children are not only victims of these risks and threats, but also develop their own resilience strategies at the technological and cognitive levels. On the other hand, the narratives of children highlight the insecurities created by urban life and the curfews during the pandemic, revealing the importance of the digital space for socialization. It is possible to speak of a “forced digitalization,” especially for girls whose movements outside the home were restricted. Another point that needs to be emphasized is that macroeconomic inequalities affect children’s access to and experiences in the digital space. It has been determined that this has a profound intersectional impact, creating a situation of “forced digitalization,” particularly for girls. In conclusion, it has been found that children’s digital resilience is shaped not solely by online factors and individual capacity, but also by gender, location, parenting, and structural-economic conditions."
+
+  - key: erdogan2025narrating
+    title: "Narrating Oneself: How Do Children Negotiate the Telling of Their Lives to Adult Researchers and How Can We Provide an Adequate Research Frame?"
+    label: "Narrating Oneself"
+    short_venue: "Bristol Univ. Press 2025"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci", "Başak Akkan"]
+    year: 2025
+    venue: "Bristol University Press"
+    url: "https://doi.org/10.46692/9781529228083.011"
+    abstract: "I: Hello A: Hello I: We attach great importance to hearing from children how they spend their time, what they do and what they think. We care very much about children's own ideas about their own lives. There will be no right or wrong answer to the questions I will ask you. You can give exactly the answer you want. If there is a question that you do not want to answer, you can tell me, or if there is anything you want to ask, you can ask me. Now I will take notes of what you said, but since it is very difficult to take notes and talk, I will also record our voices. A: OK. I: If you want to turn off the audio recording, tell me when you want to stop it, if you say you don't want what I said to be recorded, we can turn off the audio recording, so that's fine. Now let me introduce myself a little bit and tell you about my life. By the way, let me also say that everything you say will stay between us, I will not tell your parents, your family, or I will not tell my family about any of these, this is a very different private meeting. Now let me introduce myself to you first. My name is …, I am studying psychology at … University. I love my school very much, I love my department very much. I stay in the dormitory at school, so I come home on the weekends."
+
+  - key: erdogan2023child
+    title: "Child well-being and social justice: findings from a multinational qualitative study"
+    label: "Child well-being and social"
+    short_venue: "Edward Elgar 2023"
+    authors: ["Tobia Fattore", "Sabirah Adams", "Başak Akkan", "Ravinder Barn", "Emre Erdoğan", "et al."]
+    year: 2023
+    venue: "Edward Elgar Publishing"
+    url: "https://doi.org/10.4337/9781803926155.00016"
+    abstract: "This chapter starts from the premise that children's position in intergenerational orders places them in a structurally unequal position in that their social positioning means that the operation of social institutions limits their opportunities to engage in social practices that have implications for their well-being. This structural inequality is ameliorated or exacerbated through systems of necessary and socially created dependency (e.g. via the family and education), which create vast inequalities between groups of children both within and across nations. Starting from this premise, we draw upon our research taken as part of the Children's Understandings of Wellbeing: Global and Local Contexts (CUWB) study, which seeks to understand the relationship between social, political, economic, and cultural contexts, and children's experiences and perspectives of well-being. Using Fraser's theory of justice, which accounts for justice claims along dimensions of recognition and redistribution, we reconstruct, from children's perspectives, certain justice claims that could contribute to a broader normative framework addressing intergenerational inequalities and which has relevance for children from diverse contexts."
+
+  - key: erdogan2023experiences
+    title: "Experiences of Children During the Pandemic: Scrutinizing Increased Vulnerabilities in Education in the Case of Turkey"
+    label: "Experiences of Children"
+    short_venue: "IJCM 2023"
+    authors: ["Serra Müderrisoğlu", "Başak Akkan", "Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2023
+    venue: "International Journal on Child Maltreatment: Research, Policy and Practice"
+    url: "https://doi.org/10.1007/s42448-023-00152-1"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2022child
+    title: "Child Labor in Turkey: An Overview"
+    label: "Child Labor in Turkey"
+    short_venue: "Science across cultu… 2022"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2022
+    venue: "Science across cultures"
+    url: "https://doi.org/10.1007/978-3-031-08208-5_3"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2022research
+    title: "From Research to Policy Implementation: An Overview of Child Well-Being Studies in Turkey"
+    label: "From Research to Policy"
+    short_venue: "Science across cultu… 2022"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2022
+    venue: "Science across cultures"
+    url: "https://doi.org/10.1007/978-3-031-08208-5_2"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2022wellbeing
+    title: "The Wellbeing of Children in the Vulnerable Context of Seasonal Migrant Workers in Turkey"
+    label: "The Wellbeing of Children"
+    short_venue: "International Handbo… 2022"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2022
+    venue: "International Handbooks of Quality-of-Life"
+    url: "https://doi.org/10.1007/978-3-031-01783-4_16"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2021socioeconomic
+    title: "Does Socioeconomic Status Matter? Exploring Commonalities and Differences in the Construction of Subjective Well-Being of Children in the Relational Spaces of Home and School in Istanbul"
+    label: "Does Socioeconomic Status"
+    short_venue: "Children's well-being 2021"
+    authors: ["Başak Akkan", "Serra Müderrisoğlu", "Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2021
+    venue: "Children's well-being"
+    url: "https://doi.org/10.1007/978-3-030-67167-9_10"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2019turkiye
+    title: "Türkiye’de 2000 sonrası akademik yazında çocuk işçiliği çalışmalarının değerlendirilmesi"
+    label: "Türkiye’de 2000 sonrası"
+    short_venue: "Çalışma ve Toplum 4… 2019"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2019
+    venue: "Çalışma ve Toplum 4 (63), 2503-2538"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:Wq2b2clWBLsC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018children
+    title: "How Do Children Contextualize Their Well-Being? Methodological Insights from a Neighborhood Based Qualitative Study in Istanbul"
+    label: "How Do Children"
+    short_venue: "Child Ind. Res. 2018"
+    authors: ["Başak Akkan", "Serra Müderrisoğlu", "Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2018
+    venue: "Child Indicators Research"
+    url: "https://doi.org/10.1007/s12187-018-9532-9"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2018illegality
+    title: "Illegality in the informal labour market: findings from pilot research on child labour in Istanbul"
+    label: "Illegality in the informal"
+    short_venue: "Research and Policy… 2018"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2018
+    venue: "Research and Policy on Turkey"
+    url: "https://doi.org/10.1080/23760818.2018.1517448"
+    where: ["Turkey"]
+    abstract: "Children consist of one-third of the population of Turkey that has the second highest level of child poverty among the OECD countries. Child labour is widely observed, especially in the poor families, according to the last official statistics obtained in 2013 in Turkey more than 900.000 children are working. Child labour deprives children of their childhood with short-term and long-term negative consequences. Not only those children who work under the legal age but also children aged 15–18 who can legally work are often working illegally due to existing informal labour market conditions that do not fulfil legal requirements. Using the findings of the pilot research project on child labour in 2017 in Istanbul (Bağcılar and Küçükçekmece), we will elaborate on various dimensions of child labour in urban settings. The research was conducted, in thirty-seven neighbourhoods with 301 working children between the ages of 12–18 and with one of their parents. Acknowledging its limitations, the findings of the pilot research still provide important insights. Poverty is the root cause of child labour, especially in urban Turkey, nevertheless, our work seeks to determine which other factors play an important role in influencing the decision to enter a child into the labour market. Material well-being is crucial for children's wellbeing, but it is not the only determining factor. By clustering analysis, we elaborate on which group of children are more vulnerable and therefore should be immediately targeted. Presenting the environment in which children are working, the costs of being a child-worker are discussed in terms of school performance and drop-out, housework and leisure time activities. Finally, we focus on the reasons of being a child worker."
+
+  - key: erdogan2017ben
+    title: "Ben kendim büyüdüm demiyorum - Adana'da mevsimlik tarım işçilerinin çocuklarının yaşam koşullarının iyileştirilmesi"
+    label: "Ben kendim büyüdüm demiyorum"
+    short_venue: "Bilgi Üniv. 2017"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2017
+    venue: "İstanbul Bilgi University"
+    url: "http://hdl.handle.net/11411/1892"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2017contextualizing
+    title: "Contextualizing subjective well-being of children in different domains: Does higher safety provide higher subjective well-being for child citizens?"
+    label: "Contextualizing subjective"
+    short_venue: "CYSR 2017"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan", "Başak Akkan", "Serra Müderrisoğlu", "Abdullah Karatay"]
+    year: 2017
+    venue: "Children and Youth Services Review"
+    url: "https://doi.org/10.1016/j.childyouth.2017.06.050"
+    abstract: ""
+
+  - key: erdogan2017calisan
+    title: "Çalışan çocuk: Bağcılar ve Küçükçekmece pilot araştırması"
+    label: "Çalışan çocuk"
+    short_venue: "Bilgi Üniv. 2017"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan", "Gözde Nur Durmuş"]
+    year: 2017
+    venue: "İstanbul Bilgi University"
+    url: "http://hdl.handle.net/11411/1896"
+    where: ["Turkey"]
+    abstract: "\"Çocuk İşçiliğinin Önlenmesi Araştırma ve Model Geliştirme Projesi\" 2017 yılında İstanbul Bilgi Üniversitesi Çocuk Çalışmaları Birimi tarafından Göç Çalışmaları Uygulama ve Araştırma Merkezi iş birliğiyle yürütüldü. \\n \\nÇalışan çocukların yaşadığı sorunları tüm boyutları ile anlamaya çalışan bu pilot çalışma, İstanbul’da Bağcılar ve Küçükçekmece’de gerçekleştirilmiştir. Bu çalışmanın çocuk işçiliği alanında yapılacak diğer araştırmalara ışık tutmasını temenni ediyoruz. Bu iki bölgede çalışan çocukların durumunu ortaya çıkarmanın sınırlılıklarını ve güçlüklerini bilmekle beraber hem çocukları hem de çalışan çocukların ebeveynlerine yönelik bu saha araştırmasının, Türkiye’de çocuk işçiliğini anlamaya dair önemli ipuçları sunabileceğini ve çocuk işçiliğini önlemeye dair mücadelede doğru politikaların ve uygulamaların izlenmesine katkı sunabileceğini umuyoruz. \\n \\nYoksulluk, çocuk işçiliğinin en önemli nedeni olarak görülmektedir. Yoksullukla birlikte, eğitime erişememe, göç, yetişkinlerin işsiz kalması ve aile gelirinin düşüklüğü, ailedeki geleneksel bakış açısı, mevzuatın eksiklikleri ve uygulanamaması ve işverenlerin çocuk işgücü talebi gibi nedenler de çocuk işçiliğine yol açmaktadır. Bu araştırma raporu; kentte çocuk işçiliğini önlemeye yönelik model geliştirme konusunda yürüttüğümüz bir projenin parçasıdır. Tüm çocukların çocuk hakları kapsamında üstün yararlarını gözetmeyi ve bu perspektifle çocuk işçiliğiyle mücadeleyi hedeflemektedir. \\n \\nÇalışan Çocuk Araştırma Sonuçları Videografik- Hiç Karşılaşmadınız Mı?"
+
+  - key: erdogan2016child
+    title: "Child Well-Being Indicators Through the Eyes of Children in Turkey: A Happy Child Would be One Who…"
+    label: "Child Well-Being Indicators"
+    short_venue: "Child Ind. Res. 2016"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2016
+    venue: "Child Indicators Research"
+    url: "https://doi.org/10.1007/s12187-016-9377-z"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2016turkey
+    title: "Turkey in Between: The Continuing Search for Development"
+    label: "Turkey in Between"
+    short_venue: "Springer 2016"
+    authors: ["Abdullah Karatay", "Emre Erdoğan", "Pınar Uyan-Semerci", "Serra Müderrisoğlu"]
+    year: 2016
+    venue: "Springer"
+    url: "https://doi.org/10.1007/978-3-319-24774-8_10"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2015seasonal
+    title: "Seasonal Agricultural Work in Turkey"
+    label: "Seasonal Agricultural Work"
+    short_venue: "Lund University Publ… 2015"
+    authors: ["Sinem Kavak", "Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2015
+    venue: "Lund University Publications"
+    url: "https://lup.lub.lu.se/record/4900290a-1993-44d0-93b4-e431d4e06296"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2014turkiye
+    title: "Türkiye’de çocukların gözünden çocuğun iyi olma hali alanlarının ve göstergelerinin tanımlanması ve değerlendirilmesi"
+    label: "Türkiye’de çocukların"
+    short_venue: "Ankara: Unicef 2014"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2014
+    venue: "Ankara: Unicef"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:1tZ8xJnm2c8C"
+    where: ["Turkey"]
+    abstract: ""
+
+
+  # --- Methods, Academia & Political Economy (9) ---------------------------------
+
+  - key: erdogan2026rethinking
+    title: "Rethinking higher education in the case of Türkiye: Who has a chance at higher education?"
+    label: "Rethinking higher education"
+    short_venue: "Edward Elgar 2026"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2026
+    venue: "Edward Elgar Publishing"
+    url: "https://doi.org/10.4337/9781035349982.00014"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2024turkiye
+    title: "Türkiye'deki Siyaset Bilimi ve Uluslararası İlişkiler Akademisyenlerinin Yöntemsel Tercihleri, Yayın Eğilimleri ve Kamusal Görünürlük Dinamikleri"
+    label: "Türkiye'deki Siyaset Bilimi"
+    short_venue: "Reflektif 2024"
+    authors: ["Emre Erdoğan"]
+    year: 2024
+    venue: "Reflektif Journal of Social Sciences"
+    url: "https://doi.org/10.47613/reflektif.2024.189"
+    where: ["Turkey"]
+    abstract: "Bu çalışma, Türkiye’deki siyaset bilimi ve uluslararası ilişkiler akademisyenlerinin araştırma yöntemleri, yayın yapma eğilimleri ve kamusal görünürlük düzeylerini incelemektedir. Araştırma, COVID-19 pandemisinin ilk yılı olan 2021’de gerçekleştirilmiş ve çevrimiçi anketler yoluyla 258 akademisyenden veri toplanmıştır. Çalışmanın temel amacı, akademisyenlerin yöntemsel tercihlerinin, yayın yapma alışkanlıklarının ve toplumsal etkileşim düzeylerinin nasıl şekillendiğini anlamaktır. Araştırma bulguları, akademisyenlerin yöntemsel tercihlerinin toplumsal cinsiyet, eğitim geçmişi, akademik unvan ve çalışılan üniversite türü gibi faktörlerden etkilendiğini göstermektedir. Özellikle yurt dışında eğitim almış olanların, uluslararası yayınlara yönelme eğiliminde olduğu tespit edilmiştir. Deney ve anket gibi niceliksel yöntemleri tercih eden akademisyenlerin, ulusal ve uluslararası yayınlarda daha aktif olduğu gözlemlenmiştir. Ayrıca, vakıf üniversitelerinde çalışan akademisyenlerin, devlet üniversitelerindekilere göre daha fazla uluslararası yayın yapma eğiliminde olduğu saptanmıştır. Pandemi döneminde akademisyenlerin iş yükü dağılımlarında ve kamusal görünürlük düzeylerinde önemli farklılıklar gözlenmiştir. Geleneksel medya kanallarını kullanma konusunda araştırma görevlileri ve vakıf üniversiteleri arasında belirgin farklar olduğu, sosyal medyanın ise akademik bilgiyi yaymada giderek daha önemli bir rol oynadığı tespit edilmiştir."
+
+  - key: erdogan2023akademide
+    title: "Akademide eşitsizlik nasıl kurumsallaşıyor: sıralama, ölçme ve etki"
+    label: "Akademide eşitsizlik nasıl"
+    short_venue: "Reflektif 2023"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan", "Emre Toros", "Zehra Taşkın", "Güleda Doğan"]
+    year: 2023
+    venue: "Reflektif Journal of Social Sciences"
+    url: "https://doi.org/10.47613/reflektif.2023.97"
+    where: ["Turkey"]
+    abstract: "PUS: Akademide Eşitsizlik Nasıl Kurumsallaşıyor? Sıralama Ölçme ve Etki başlıklı panel bizi çok kıymetli hocalarımızla bir araya getirdi. Ben Pınar Uyan-Semerci, İstanbul Bilgi Üniversitesi'nde, Sosyal ve Beşeri Bilimler Fakültesi'ndeyim, Uluslararası İlişkiler Bölümü'ndeyim ama aslında siyaset bilimciyim. Disiplinlerarası çalıştığım için sosyal bilimci, sosyal bilim öğrencisiyim diyeyim. Panelin konusu bizim açımızdan -yani dinleyicilerimizin bir kısmının da akademisyenler olduğunu düşünüyorum-herhalde hem varoluşsal, hem de epistemolojik bir sorun. Neyi üretiyoruz, nasıl üretiyoruz ve eşitsizlikler çerçevesinde de değerlendirmek gerçekten çok kıymetli geliyor bana düşünmek için. Çünkü içinde olduğumuz dünyada çok ciddi bir biçimde hepimiz koşturma halindeyiz. Derslerimize, üretimimize hem yaşamla baş etmeye hem de akademik açıdan arzu ettiğimiz şeylere yetişmeye çalışıyoruz. Yapılması gerekenler arasındaki böyle bir sıkışmışlık halinde çalışmaya devam ediyoruz. Özellikle daha yeni gelen nesiller belki bizler kadar da bazen şanslı olmayabiliyorlar, çok daha farklı kriterler devreye giriyor. Bugün işte bu kriterleri ve bu kriterlerin etkisiyle üniversitelerin kendilerini sıraladıkları bu sıralama dünyasını ve belki de buradaki eşitsizliklerin, halihazırda var olan eşitsizliklerin, ne anlama geldiğini öğrenmeye, düşünmeye, böyle bir diyalogu, böyle bir tartışmayı başlatmaya çalışacağız."
+
+  - key: erdogan2022mesaiyi
+    title: "Mesaiyi Unutanlar: COVID-19 Pandemisinin Siyaset Bilimi ve Uluslararası İlişkiler Çalışan Akademisyenler Üzerine Etkisi"
+    label: "Mesaiyi Unutanlar"
+    short_venue: "Reflektif 2022"
+    authors: ["Emre Erdoğan"]
+    year: 2022
+    venue: "Reflektif Journal of Social Sciences"
+    url: "https://doi.org/10.47613/reflektif.2022.66"
+    where: ["Turkey"]
+    abstract: "Impact of the COVID-19 Pandemic on Academics in the Field of Political Science and International Relations ÖzCOVID-19 Pandemisi bireylerin hem iş hem de özel yaşamlarında köklü değişimler yaşanmasına yol açtı. Pandeminin yarattığı endişe ortamının yanı sıra evdeki bakım yükünün artmasına karşın iş yaşamının uzaktan erişimli toplantılarda somutlaşan taleplerinde bir azalma olmadı, bilakis daha rekabetçi ve talepkar hale geldi. Amacını içinde yaşadığı dünyayı anlamak/açıklamak olarak tanımlayan sosyal bilim ile meşgul olan akademisyenlerin bu değişimden etkilenmemesi imkansızdı, özellikle incelediği alanın bir parçası olarak bu değişimden daha da fazla etkilenmiş olabiliriz. Türkiye'de siyaset bilimi ve uluslarası ilişkiler alanında çalışan 258 akademisyenin Mart 2021'de yürütülen bir internet anketi çalışmasına verdikleri yanıtlardan yola çıkarak COVID-19 Pandemisi'nin akademisyenlerin iş ve özel yaşamı üzerindeki etkilerini keşfetmeyi amaçlayan bu çalışma, bu sürecin akademisyenler üzerindeki olumsuz etkisini açıkça gösterirken; toplumsal cinsiyet rolleri, yaş, unvan ve benzeri ayrışmaların olumsuz etkileri katladığını ortaya koymuştur. Araştırma çalışması, akademisyenlerin iyi olma halinin önceliklendirilmesi gerektiğini vurgulayarak sona ermiştir."
+
+  - key: erdogan2021sonsuz
+    title: "Sonsuz Olasılıklar Diyarında: Dış Politika Analizi ve Araştırma Yöntemi Tercihleri"
+    label: "Sonsuz Olasılıklar Diyarında"
+    short_venue: "Dış Politika Analizi… 2021"
+    authors: ["Emre Erdoğan"]
+    year: 2021
+    venue: "Dış Politika Analizi: Konu, Kuram, Yöntem, 43-66"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:oTdOBqtIf_kC"
+    abstract: ""
+
+  - key: erdogan2021toplumsal
+    title: "Toplumsal araştırma yöntemleri için bir rehber: Gereklilikler, sınırlılıklar ve incelikler"
+    label: "Toplumsal araştırma"
+    short_venue: "Bilgi Üniv. Yay. 2021"
+    authors: ["Emre Erdoğan", "Pınar Uyan-Semerci"]
+    year: 2021
+    venue: "İstanbul Bilgi Üniversitesi Yayınları"
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&citation_for_view=NDUh_mUAAAAJ:nPTYJWkExTIC"
+    where: ["Turkey"]
+    abstract: ""
+
+  - key: erdogan2015foreign
+    title: "Are Foreign Banks Better Performers Than Domestic Counterparts? Examining the Financialization Hypothesis in Mexico"
+    label: "Are Foreign Banks Better"
+    short_venue: "Latin Am. Bus. Rev. 2015"
+    authors: ["Mine Aysen Doyran", "Emre Erdoğan"]
+    year: 2015
+    venue: "Latin American Business Review"
+    url: "https://doi.org/10.1080/10978526.2015.1115730"
+    where: ["Mexico"]
+    abstract: "This article analyzes the relationship between “financialization” and the performance of credit institutions in Mexico over the period 1999–2013. On average, foreign banks have higher cost-to-income ratio and return on assets than domestically owned banks. Non-interest income to gross revenue positively contributes to foreign bank profits, which highlights income other than conventional banking transactions. When considering references in the literature to non-interest income as a proxy for financialization, our results imply that domestic banks are more dependent on traditional lending, such as interest-earning assets, whereas foreign banks seem to engage in greater diversification to support profitability. Overall, the banking system reveals tendencies (“financialization”) that can possibly work against credit facilitation in Mexico."
+
+  - key: erdogan2013contending
+    title: "Contending with liberalisation: crisis and recovery of the Argentine banking sector in the period of 1994 to 2011"
+    label: "Contending with liberalisation"
+    short_venue: "IJEBR 2013"
+    authors: ["Mine Aysen Doyran", "Emre Erdoğan"]
+    year: 2013
+    venue: "International Journal of Economics and Business Research"
+    url: "https://doi.org/10.1504/ijebr.2013.056123"
+    where: ["Argentina"]
+    abstract: "From the early 1990s until 1998, Argentina liberalised its banking system as part of a strategy to enter a globalised economy. The subsequent monetary policies, combined with ‘convertibilidad’ and an elevated government debt, led to a loss of confidence in the financial system, ending in the deep recession of 1998–2002. A sovereign debt default of $100 billion in December 2001 followed, and in January 2002 the fixed exchange regime was officially abandoned. This paper examines how firm-specific characteristics and the overall financial and macroeconomic environment affected Argentine bank profitability over the period 1994-2011. We use a large panel data of 62 commercial banks drawn from the Bankscope database. Our findings highlight that internal characteristics of banks (i.e., capitalisation, credit risk, operating expenses), financial environment of the banking industry and macroeconomic trends such as the growth in GDP per capita income have a significant effect on bank returns. Finally, we discuss policy outcomes including the way Central Bank of Argentina handled the crisis and trends in the banking industry. This study seeks to draw the strategic implications for banking systems in developing countries that are contending with globalisation."
+
+  - key: erdogan2013farkli
+    title: "Farklı Pencereler, Farklı Manzaralar: Sosyal Bilimlerde Yöntem Tartışmaları"
+    label: "Farklı Pencereler, Farklı"
+    short_venue: "Hiperlink eğit. ilet… 2013"
+    authors: ["Pınar Uyan-Semerci", "Emre Erdoğan"]
+    year: 2013
+    venue: "Hiperlink eğit. ilet. yay. san. tic. ve ltd. sti."
+    url: "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=NDUh_mUAAAAJ&cstart=20&pagesize=80&citation_for_view=NDUh_mUAAAAJ:gV6rEsy15s0C"
+    abstract: ""

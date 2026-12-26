@@ -1,59 +1,26 @@
-# Your themes: the groups you see your work in. Name them yourself; every paper in papers.yaml goes
-# into exactly one theme. Two to six themes read best. List related themes next to each other: the
-# map places them in this order around a ring.
-#
-#   name     the theme's name, shown on the map
-#   color    optional; a default color is used if you leave it out
-#   papers   the keys of its papers (from papers.yaml)
-#   also     optional, with layout: overlap or network: papers from another theme that belong here too
-#
-# layout: bubbles (the default) draws each theme as its own bubble.
-#         overlap draws two or three themes as overlapping circles. A paper listed under also: of a
-#         second theme sits where the two circles overlap; its home theme (where it is under papers:)
-#         sets its color. See examples/overlap-themes.yaml.
-#         network draws each theme as a hub and each paper on a line from its hub, with a few words
-#         under its dot (label: in papers.yaml). A paper listed under also: of a second theme sits
-#         between the two hubs. See examples/network-themes.yaml.
-#         partition fills one oval with the papers, a cell each, with the paper's name in it. See
-#         examples/partition-themes.yaml.
-# open: papers (the default): with layout: partition, the map shows every paper at once.
-#       themes: it starts from the themes, and a click on one shows its papers, with their sketches
-#       (sketch: in papers.yaml). See examples/themes-first-themes.yaml.
-# timeline: switch (the default): Map and Timeline links swap the two views.
-#           beside: on a wide screen, the map and the timeline sit side by side.
-# where: (not set, the default): no buttons.
-#        all: buttons above the map, one for each place named under where: in papers.yaml; a click
-#        lights up the papers set there. A list, such as [Brazil, Mexico], shows those places only.
-layout: bubbles
-timeline: switch
+# Emre Erdoğan — themes (partition, open: themes)
+layout: partition
+open: themes
+where: [Turkey, Europe]
 
 themes:
-  - name: Survey methods
-    color: '#0b4f6c'
-    papers: [placeholder2026satisficing, placeholder2025weighting, placeholder2024nonresponse, placeholder2023list,
-             placeholder2021mode, placeholder2019attention, placeholder2017panel, placeholder2015social]
-  - name: Elections and turnout
-    color: '#5f8a3a'
-    papers: [placeholder2026mail, placeholder2025registration, placeholder2024polling, placeholder2022validated,
-             placeholder2020wait, placeholder2018reminders, placeholder2016local]
-  - name: Climate opinion
+  - name: "Polarization & Populism"
     color: '#c2563f'
-    papers: [placeholder2026heat, placeholder2025carbon, placeholder2024weather, placeholder2023trust, placeholder2021local,
-             placeholder2019measuring]
+    papers: [erdogan2026algorithms, erdogan2026polarization, erdogan2026impact, erdogan2026affective, erdogan2026evolving, erdogan2025abd, erdogan2025komplo, erdogan2025othering, erdogan2025spiking, erdogan2023foreign, erdogan2023reproduction, erdogan2022impact, erdogan2022kutuplasmayi, erdogan2022infodemi, erdogan2022whole, erdogan2021kuresel, erdogan2021mirror, erdogan2020winds, erdogan2020hakikat, erdogan2020populist, erdogan2020turkiye2, erdogan2019populist, erdogan2019siyasetteki, erdogan2018dimensions, erdogan2018fanusta, erdogan2018growing, erdogan2018turkey, erdogan2018teror, erdogan2018turkiye, erdogan2016turkey3]
+  - name: "Democracy, Elections & Public Opinion"
+    color: '#0b4f6c'
+    papers: [erdogan2026conceptualization, erdogan2025reconstructing, erdogan2024overview, erdogan2023faultline, erdogan2023rising, erdogan2022turkey, erdogan2021istanbul, erdogan2019haziran, erdogan2018obscurities, erdogan2016turkey2, erdogan2015buyuksehir, erdogan2015siyasal, erdogan2015turkey, erdogan2014effects, erdogan2013dis, erdogan2013revising, erdogan2012bizi, erdogan2011european, erdogan2007determinants, erdogan2005missing, erdogan1999secim, erdogan1998fairness]
+  - name: "Migration & Attitudes toward Syrians"
+    color: '#2f7f7a'
+    papers: [erdogan2024well, erdogan2021inclusive, erdogan2020scapegoats, erdogan2018attitudes, erdogan2018gocmen, erdogan2018turkiye2, erdogan2018cannot, erdogan2016guests, erdogan2014unwanted]
+  - name: "Youth, NEETs & Volunteering"
+    color: '#5a5ea8'
+    papers: [erdogan2026youth, erdogan2026unpacking, erdogan2025right, erdogan2024more, erdogan2024istihdam, erdogan2024neets, erdogan2021neet, erdogan2021scrutinising, erdogan2020manual, erdogan2020rural, erdogan2020turkiye, erdogan2017biz, erdogan2017being, erdogan2017turkiye, erdogan2017internet, erdogan2016understanding, erdogan2013turkiye, erdogan2012tegv, erdogan2009olasiliksizligin, erdogan2006sosyal, erdogan2003turk]
+  - name: "Child Well-Being & Child Labor"
+    color: '#5f8a3a'
+    papers: [erdogan2026mevsimlik, erdogan2026cocuklarin, erdogan2025narrating, erdogan2023child, erdogan2023experiences, erdogan2022child, erdogan2022research, erdogan2022wellbeing, erdogan2021socioeconomic, erdogan2019turkiye, erdogan2018children, erdogan2018illegality, erdogan2017ben, erdogan2017contextualizing, erdogan2017calisan, erdogan2016child, erdogan2016turkey, erdogan2015seasonal, erdogan2014turkiye]
+  - name: "Methods, Academia & Political Economy"
+    color: '#b07d1a'
+    papers: [erdogan2026rethinking, erdogan2024turkiye, erdogan2023akademide, erdogan2022mesaiyi, erdogan2021sonsuz, erdogan2021toplumsal, erdogan2015foreign, erdogan2013contending, erdogan2013farkli]
 
-# Links come from the words papers share. Better: links made by reading the papers, listed with their
-# reasons in a file of their own (see "Links from reading" in README.md). Then drop cut:, add: and ignore_words:.
-# links: links.yaml
-#
-# Links from shared words, fixed by hand where the words mislead (all optional):
-#
-# cut: links to leave out, because two papers share words but not a topic
-cut:
-  - [placeholder2018reminders, placeholder2021local]      # both say "local", nothing more
-
-# add: links to add, because two papers belong together though their words differ: [paper, paper, why]
-add:
-  - [placeholder2017panel, placeholder2022validated, measuring turnout in surveys]
-
-# ignore_words: words so common in your field that they say nothing about topic
-ignore_words: [survey, surveys, respondents, effects, people]
+ignore_words: [turkey, turkish, türkiye, türk, social, political, politics, public, analysis, case, context, study, studies, research]
