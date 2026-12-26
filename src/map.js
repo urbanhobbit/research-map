@@ -156,7 +156,7 @@
       var P = D.papers.map(function (f) {
         var ts = f.ts || [f.th];  // every theme the paper is in; f.th, its home theme, sets its color
         ts.forEach(function (k) { count[k]++; });
-        return { f: f, theme: f.th, ts: ts, nb: {} };
+        return { f: f, theme: f.th, ts: ts, nb: {}, st: {} };
       });
       P.forEach(function (p, i) { p.m = M[i]; p.tm = TM[i]; var at = view === "time" ? p.tm : p.m; p.x = at[0]; p.y = at[1]; });
 
@@ -468,7 +468,7 @@
       D.links.forEach(function (l) {
         var a = l[0], b = l[1];
         var e = el("line", { class: "rmap-link", "stroke-width": 0.6 + 5 * l[2] }, linkG);
-        P[a].nb[b] = l[3]; P[b].nb[a] = l[3];
+        P[a].nb[b] = l[3]; P[b].nb[a] = l[3]; P[a].st[b] = P[b].st[a] = l[2];
         links.push({ a: a, b: b, e: e });
       });
       var place = function () {
@@ -588,6 +588,15 @@
         lit = null; sync();
       };
 
+      // with a links file: the papers linked to this one, strongest first, and what connects them
+      var why = function (p) {
+        if (!D.why) return "";
+        var near = Object.keys(p.nb).map(Number).sort(function (a, b) { return p.st[b] - p.st[a] || a - b; });
+        return near.length ? '<div class="rmap-why"><b>Linked papers</b><ul>' + near.map(function (j) {
+          return '<li><button type="button" data-i="' + j + '">' + esc(P[j].f.h || P[j].f.t.split(": ")[0]) + "</button>: " + esc(p.nb[j]) + "</li>";
+        }).join("") + "</ul></div>" : "";
+      };
+
       // the card: opens beside the dot, inside the map's box, never over the dot
       var openPop = function (i) {
         var p = P[i], f = p.f, u = safeUrl(f.u), img = safeUrl(f.f);
@@ -602,9 +611,12 @@
           '<div class="rmap-au">' + byLine(f) + '</div><div class="rmap-ve"><em>' + esc(f.v) + "</em>" + yearOf(f) + "</div>" +
           (f.ps ? '<div class="rmap-ve">Working paper ' + esc(f.ps) + " \u2192 published " + esc(f.y) + "</div>" : "") + "</div></div>" +
           (f.s ? '<p class="rmap-s">' + esc(f.s) + "</p>" : f.ab ? '<p class="rmap-ab">' + esc(f.ab) + "</p>" : "") +
-          (u ? '<p class="rmap-go"><a href="' + esc(u) + '" target="_blank" rel="noopener">Read the paper \u2197</a></p>' : "");
+          why(p) + (u ? '<p class="rmap-go"><a href="' + esc(u) + '" target="_blank" rel="noopener">Read the paper \u2197</a></p>' : "");
         pop.hidden = false;
         pop.querySelector(".rmap-x").addEventListener("click", function (e) { e.stopPropagation(); closePop(); });
+        pop.querySelectorAll(".rmap-why button").forEach(function (b) {
+          b.addEventListener("click", function (e) { e.stopPropagation(); openPop(+b.getAttribute("data-i")); });
+        });
         placePop(p);
       };
       pop.addEventListener("click", function (e) { e.stopPropagation(); });

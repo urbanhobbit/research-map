@@ -41,7 +41,11 @@ themes:
     papers: [placeholder2026heat, placeholder2025carbon, placeholder2024weather, placeholder2023trust, placeholder2021local,
              placeholder2019measuring]
 
-# Links come from the words papers share. Fix them by hand where the words mislead (all optional).
+# Links come from the words papers share. Better: links made by reading the papers, listed with their
+# reasons in a file of their own (see "Links from reading" in README.md). Then drop cut:, add: and ignore_words:.
+# links: links.yaml
+#
+# Links from shared words, fixed by hand where the words mislead (all optional):
 #
 # cut: links to leave out, because two papers share words but not a topic
 cut:

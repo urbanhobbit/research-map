@@ -1,0 +1,33 @@
+# Links made by reading the papers, for themes.yaml with
+#   links: examples/links.yaml
+# (put your own next to papers.yaml, as links.yaml). One line per link:
+#   - [paper, paper, what connects them]
+#   - [paper, paper, what connects them, strong]     strong: one builds on the other, or both answer the same question
+# These are the only links on the map, and a paper's card lists them with their reasons.
+
+# survey methods
+- [placeholder2026satisficing, placeholder2019attention, two ways to screen careless respondents, strong]
+- [placeholder2025weighting, placeholder2024nonresponse, whether weighting removes nonresponse bias, strong]
+- [placeholder2015social, placeholder2022validated, why people overstate voting and by how much, strong]
+- [placeholder2023list, placeholder2015social, getting honest answers about behavior, strong]
+- [placeholder2026satisficing, placeholder2025weighting, repairing estimates from online panels]
+- [placeholder2024nonresponse, placeholder2022validated, people who take surveys vote more]
+- [placeholder2024nonresponse, placeholder2021mode, who answers by phone and who answers online]
+- [placeholder2023list, placeholder2021mode, sensitive questions in surveys]
+- [placeholder2021mode, placeholder2015social, socially desirable answers]
+- [placeholder2017panel, placeholder2022validated, why surveys report too much turnout]
+- [placeholder2015social, placeholder2019measuring, how question wording moves answers]
+- [placeholder2021mode, placeholder2019measuring, estimates that hold across survey modes]
+
+# elections and turnout
+- [placeholder2026mail, placeholder2024polling, mail voting in place of a polling place, strong]
+- [placeholder2024polling, placeholder2020wait, the cost of voting in person, strong]
+- [placeholder2026mail, placeholder2025registration, reforms that bring in young voters]
+- [placeholder2024polling, placeholder2018reminders, knowing where to vote]
+- [placeholder2018reminders, placeholder2016local, raising turnout in local elections]
+
+# climate opinion
+- [placeholder2025carbon, placeholder2021local, support grows when people share the revenue, strong]
+- [placeholder2026heat, placeholder2024weather, "what local weather does to opinion and votes, and how fast it fades", strong]
+- [placeholder2025carbon, placeholder2023trust, what raises support for climate policy]
+- [placeholder2026heat, placeholder2019measuring, measuring concern about climate change]

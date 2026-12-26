@@ -335,7 +335,7 @@
       // every linked paper, closest first, as numbers in D.papers; with one theme open, some are in other themes
       var related = function (i) {
         var g = P[i].g;
-        return D.links.filter(function (l) { return l[0] === g || l[1] === g; }).sort(function (a, b) { return b[2] - a[2]; }).map(function (l) { return l[0] === g ? l[1] : l[0]; });
+        return D.links.filter(function (l) { return l[0] === g || l[1] === g; }).sort(function (a, b) { return b[2] - a[2]; }).map(function (l) { return { j: l[0] === g ? l[1] : l[0], why: l[3] }; });
       };
       var showPaper = function (i, sizing) {  // sizing: only to measure the height, so do not load the picture
         var f = P[i].f, u = safeUrl(f.u), img = safeUrl(f.f), card = mk("div", "rmap-panel", null, below);
@@ -353,10 +353,12 @@
         if (f.s || f.ab) mk("p", f.s ? "rmap-s" : "rmap-ab", f.s || f.ab, d);
         var rel = related(i);
         if (rel.length) {
-          var p = mk("p", "rmap-rel", "Related: ", d);
-          rel.forEach(function (j, n) {
-            if (n) p.appendChild(document.createTextNode(" \u00b7 "));
-            var q = D.papers[j], b = mk("button", "", q.n, p); b.type = "button"; b.title = q.t;
+          // with a links file, a line for each linked paper and what connects them
+          var p = mk(D.why ? "ul" : "p", "rmap-rel", D.why ? null : "Related: ", d);
+          rel.forEach(function (r, n) {
+            if (n && !D.why) p.appendChild(document.createTextNode(" \u00b7 "));
+            var j = r.j, q = D.papers[j], up = D.why ? mk("li", "", null, p) : p, b = mk("button", "", q.n, up); b.type = "button"; b.title = q.t;
+            if (D.why) up.appendChild(document.createTextNode(": " + r.why));
             if (single) b.style.color = mix(color[q.th], "#000000", lum(color[q.th]) > 0.3 ? 0.45 : 0.1);
             b.addEventListener("click", function (e) {
               e.stopPropagation();

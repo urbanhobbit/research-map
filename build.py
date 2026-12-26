@@ -12,7 +12,7 @@ site/index.html is a plain page that shows it.
 
 Links between papers come from the words their titles and abstracts share (TF-IDF cosine
 similarity: each paper's three closest papers, if close enough). themes.yaml can cut a link or
-add one by hand. The layout is computed here, once, so every visitor sees the same picture.
+add one by hand; or links: links.yaml there takes every link, with its reason, from that file. The layout is computed here, once, so every visitor sees the same picture.
 themes.yaml picks one of four layouts: bubbles (each theme its own bubble), overlap (two or three
 overlapping circles, so a paper can sit in two themes at once), network (each theme a hub, each
 paper on a line from its hub, its short name beside it) or partition (the papers fill one oval, a cell
@@ -33,7 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 # the template's version; a new one also gets an entry in CHANGELOG.md and a git tag (v1.0.0)
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 try:
     import yaml
@@ -43,7 +43,8 @@ except ImportError:
 HERE = Path(__file__).resolve().parent
 TOPK, FLOOR = 3, 0.10   # links: each paper's 3 closest papers, if their similarity is at least FLOOR
 SHAPES = {"svg", "g", "path", "line", "polyline", "polygon", "rect", "circle", "ellipse", "text"}  # in a sketch
-ADDED = 0.2             # strength given to a link added by hand
+ADDED = 0.2             # strength given to a link added by hand, or listed in a links file
+STRONG = 0.4            # and to one marked strong there
 COLORS = ["#0b4f6c", "#5f8a3a", "#c2563f", "#5a5ea8", "#a8003b", "#7b5e8f", "#b07d1a", "#2f7f7a"]
 
 # English stop words: the list scikit-learn uses (BSD-3-Clause; from the Glasgow Information Retrieval
@@ -252,7 +253,38 @@ def tfidf(docs, ignore=()):
     return vecs
 
 
-def links(papers, tdoc):
+def read_links(papers, path):
+    """The links of a links file (themes.yaml, links:): [paper, paper, why, strong], strong optional."""
+    if not path.is_file():
+        fail(f"themes.yaml, links: the file '{path.name}' is not there")
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        fail(f"{path.name}: {e}")
+    if not isinstance(doc, list):
+        fail(f"{path.name}: should be a list, one line per link: - [paper, paper, what connects them]")
+    idx, out = {p["key"]: i for i, p in enumerate(papers)}, {}
+    for item in doc:
+        if not isinstance(item, list) or not 3 <= len(item) <= 4 or not str(item[2] or "").strip():
+            fail(f"{path.name}: a link is [paper, paper, what connects them] or [paper, paper, what connects them, strong], not {item!r}")
+        for k in item[:2]:
+            if k not in idx:
+                fail(f"{path.name}: '{k}' is not in papers.yaml")
+        a, b = sorted(idx[k] for k in item[:2])
+        if a == b or (a, b) in out:
+            fail(f"{path.name}: {item[0]} and {item[1]} are " + ("the same paper" if a == b else "linked twice"))
+        if len(item) == 4 and item[3] != "strong":
+            fail(f"{path.name}: the fourth item of a link can only be strong, not {item[3]!r}")
+        out[(a, b)] = [a, b, STRONG if len(item) == 4 else ADDED, plain(item[2])]
+    return [out[k] for k in sorted(out)]
+
+
+def links(papers, tdoc, home=HERE):
+    if tdoc.get("links"):
+        for k in ("cut", "add", "ignore_words"):
+            if tdoc.get(k):
+                fail(f"themes.yaml: {k}: fixes links made from shared words; with links: {tdoc['links']}, edit that file instead")
+        return read_links(papers, home / str(tdoc["links"]))
     docs = [f"{plain(p['title'])}. {plain(p['title'])}. {plain(p.get('summary'))} {plain(p.get('abstract'))}"
             for p in papers]
     V = tfidf(docs, {str(w).lower() for w in tdoc.get("ignore_words") or []})
@@ -900,7 +932,7 @@ def trim(s, words=70):
 def build(papers_path, themes_path, out_dir, extra=None):
     """Build one map: out_dir/research-map.js and out_dir/index.html."""
     pdoc, tdoc, papers, themes, layout = load(papers_path, themes_path, extra)
-    E = links(papers, tdoc)
+    E = links(papers, tdoc, Path(papers_path).resolve().parent)
     where = places(papers, tdoc, Path(themes_path).name)
     overlap, net, part = layout == "overlap", layout == "network", layout == "partition"
 
@@ -982,7 +1014,7 @@ def build(papers_path, themes_path, out_dir, extra=None):
             **({"sk": p["art"]} if p["art"] else {}),
             **({"st": p["start"]} if part and p.get("start") else {}),
             **({"wh": p["where"]} if where and p["where"] else {})) for i, p in enumerate(papers)],
-        links=E, **({"where": where} if where else {}), **(data_part if part else {}), **({"open": "themes"} if zoom else {}),
+        links=E, **({"why": 1} if tdoc.get("links") else {}), **({"where": where} if where else {}), **(data_part if part else {}), **({"open": "themes"} if zoom else {}),
     )
     css = (HERE / "src" / "map.css").read_text(encoding="utf-8")
     js = (HERE / "src" / "map.js").read_text(encoding="utf-8")
@@ -1018,8 +1050,10 @@ YX = '<a href="https://yiqingxu.org">Yiqing Xu</a>'
 JL = '<a href="https://jonlib.com">Jonathan Libgober</a>'
 SL = '<a href="https://shengqiaolin.com">Shengqiao Lin</a>'
 TV = '<a href="https://venturatiago.com/research-map/">Tiago Ventura</a>'
-DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default.",
-          f"Source: the map on {YX}'s homepage.", None),
+DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default look, with links made by reading the papers "
+          "(<code>links:</code> in themes.yaml): click a dot, and its card says what connects it to other papers.",
+          f"Source: the map on {YX}'s homepage.",
+          {"links": "examples/links.yaml", "cut": None, "add": None, "ignore_words": None}),
          ("overlap", "Overlapping circles, side by side", "examples/overlap-themes.yaml", "overlap",
           "<code>layout: overlap</code> in themes.yaml: a paper can sit in two themes. <code>timeline: beside</code>: "
           "the map and the timeline next to each other on a wide screen.",

@@ -200,6 +200,35 @@ Words can mislead, so `themes.yaml` lets you fix links by hand:
 - `add:` links two papers that belong together though their words differ.
 - `ignore_words:` lists words so common in your field that they say nothing about topic.
 
+### Links from reading: `links:`
+
+Shared words are a weak guide. They can link two papers that both say "network" and miss a paper that
+applies another one's method under a different name. If you can, list the links yourself, from what the
+papers do, in a file next to `papers.yaml`:
+
+```yaml
+# links.yaml: [paper, paper, what connects them], and strong for the closest ones
+- [placeholder2025weighting, placeholder2024nonresponse, whether weighting removes nonresponse bias, strong]
+- [placeholder2018reminders, placeholder2016local, raising turnout in local elections]
+```
+
+Then put `links: links.yaml` in `themes.yaml`. Those are the only links on the map, and each paper's card
+lists the papers linked to it with the reasons, the strong ones first. `cut:`, `add:` and `ignore_words:` no longer apply.
+[examples/links.yaml](examples/links.yaml) has the links of the example papers.
+
+An AI assistant that can read files can write the first draft. Give it the full papers, not only the
+abstracts, and your research statement if you have one, since it says how you connect your own work:
+
+> Here are my papers in full, my research statement, and papers.yaml. Read every paper. Then list the pairs that are
+> connected in substance: one extends, corrects or replaces the other's method or argument; one uses a method, a measure
+> or data that the other introduced; one reruns or tests the other; both answer the same specific question; both rest on
+> the same data or case; or they solve the same problem in two ways. A citation, a shared coauthor, a shared country or field, or a shared
+> common word is not a connection. For each pair, quote the sentence in each paper that shows it, and
+> give the reason in at most nine plain words that a reader would understand. Mark a pair strong if one
+> cannot be explained well without the other. Answer in the format of links.yaml, with the quotes as comments.
+
+Check the quotes, and delete what you would not say yourself.
+
 ## Build it on your computer
 
 ```bash

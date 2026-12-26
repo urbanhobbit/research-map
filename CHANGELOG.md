@@ -4,6 +4,10 @@ The version number is in `build.py` (`VERSION`) and on the first line of the `re
 A bug fix raises the last number (1.0.1), a new feature or option the middle one (1.1.0), and a change
 that needs edits to your `papers.yaml` or `themes.yaml` the first one (2.0.0).
 
+## 1.3.0 (2026-12-25)
+
+- `links: links.yaml` in `themes.yaml`: the links come from a file you write, each with its reason, instead of from shared words. A paper's card then lists its linked papers and what connects them. The README has a request that lets an AI assistant draft the file from your full papers and research statement. (Letting an AI read the research statement to find links is Jonathan Libgober's idea.) A map without the setting draws as before.
+
 ## 1.2.0 (2026-12-25)
 
 Two options built on Jonathan Libgober's map of his papers, used with his permission. Both are off unless you turn them on; a map without it draws as before.
