@@ -49,7 +49,10 @@
       LINKS.forEach(function (l) { kin[l[0]][l[1]] = kin[l[1]][l[0]] = { s: l[2], why: l[3] }; });
       T.forEach(function (t, k) {  // each published paper gets its own shade of its theme's color
         var own = P.filter(function (p) { return p.k === k && p.status === "pub"; });
-        var deep = mix(color[k], "#000000", 0.09), soft = mix(color[k], "#ffffff", 0.14);
+        var deep = mix(color[k], "#000000", 0.09), lighter = 0.14;
+        // no lighter than keeps the words in one color across the theme
+        while (lighter > 0 && ink(mix(color[k], "#ffffff", lighter)) !== ink(color[k])) lighter -= 0.02;
+        var soft = mix(color[k], "#ffffff", Math.max(0, lighter));
         own.forEach(function (p, n) { p.shade = own.length > 1 ? mix(deep, soft, n / (own.length - 1)) : color[k]; });
       });
 
@@ -239,7 +242,7 @@
       // the words in a paper's cell, with its sketch above them when one theme is open and there is room
       var label = function (p, poly, o) {
         var lines = null, sk = single && p.f.sk;
-        for (var h = tall ? 62 : 104; sk && !lines && h >= 34; h -= 6) {
+        for (var h = tall ? (N < 6 ? 76 : 62) : N < 6 ? 140 : 104; sk && !lines && h >= 34; h -= 6) {
           lines = typeset(poly, p.f.n, p.f.sv, h);
           if (lines && lines[0].size < 12.5 && h > 46) lines = null;  // rather a smaller sketch than small words
           if (!lines) continue;
@@ -334,9 +337,9 @@
         var g = P[i].g;
         return D.links.filter(function (l) { return l[0] === g || l[1] === g; }).sort(function (a, b) { return b[2] - a[2]; }).map(function (l) { return l[0] === g ? l[1] : l[0]; });
       };
-      var showPaper = function (i) {
+      var showPaper = function (i, sizing) {  // sizing: only to measure the height, so do not load the picture
         var f = P[i].f, u = safeUrl(f.u), img = safeUrl(f.f), card = mk("div", "rmap-panel", null, below);
-        if (img) { var im = mk("img", "", null, card); im.alt = ""; im.src = /^(https?:|\/)/i.test(img) ? img : here + img; }
+        if (img) { var im = mk("img", "", null, card); im.alt = ""; if (!sizing) im.src = /^(https?:|\/)/i.test(img) ? img : here + img; }
         else if (f.sk && single) { var ar = mk("div", "rmap-art", null, card); ar.innerHTML = f.sk; ar.style.color = color[f.th]; }
         var d = mk("div", "", null, card), tag = mk("span", "rmap-tag", T[f.th].name, d);
         tag.style.color = mix(color[f.th], "#000000", lum(color[f.th]) > 0.3 ? 0.45 : 0);
@@ -392,7 +395,7 @@
         below.style.minHeight = ""; told = undefined;
         if (coarse) return; below.textContent = ""; key();
         var most = below.offsetHeight;
-        if (window.matchMedia && matchMedia("(hover: hover)").matches) P.forEach(function (p, i) { below.textContent = ""; showPaper(i); most = Math.max(most, Math.ceil(below.getBoundingClientRect().height) + 1); });
+        if (window.matchMedia && matchMedia("(hover: hover)").matches) P.forEach(function (p, i) { below.textContent = ""; showPaper(i, true); most = Math.max(most, Math.ceil(below.getBoundingClientRect().height) + 1); });
         below.textContent = ""; below.style.minHeight = most + "px";
       };
 
@@ -459,7 +462,7 @@
         W = w; tall = W < 560;
         // one screen for the themes; an open theme is as tall as its papers need
         if (coarse) H = Math.round(tall ? W * 1.7 : Math.max(380, Math.min(560, W * 0.52)));
-        else if (single) H = Math.round(tall ? Math.max(W * 0.95, W * 0.31 * N) : Math.max(400, Math.min(540, W * 0.5)) * Math.max(1, N / 12));
+        else if (single) H = Math.round(tall ? Math.max(W * 0.95, W * 0.31 * N) : Math.max(400, Math.min(540, W * 0.5)) * (N < 6 ? 0.85 : Math.max(1, N / 12)));
         else H = Math.round(tall ? W * 1.85 * Math.max(1, N / 16) : Math.max(440, Math.min(560, W * 0.62)) * Math.max(1, N / 20));
         family = getComputedStyle(root).fontFamily || family;
         solve(); omega = region(0, 120); edges(); reserve(); build();
