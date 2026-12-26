@@ -33,7 +33,7 @@ from collections import Counter
 from pathlib import Path
 
 # the template's version; a new one also gets an entry in CHANGELOG.md and a git tag (v1.0.0)
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 try:
     import yaml
@@ -1064,8 +1064,8 @@ DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default look, with links
           "<code>where: all</code> adds the Where buttons.",
           f"Source: {TV}'s version of the map.", None),
          ("partition", "Partition", "examples/partition-themes.yaml", "partition",
-          "<code>layout: partition</code> in themes.yaml: every paper is a cell with its name in it. Point at a cell "
-          "to see only that paper and the ones it is linked to.",
+          "<code>layout: partition</code> in themes.yaml: every paper is a cell with its name in it. Point at a cell, "
+          "and the papers it is not linked to fade.",
           f"Source: {JL}'s map of his papers.", None)]
 
 

@@ -14,9 +14,11 @@
       if (only === undefined) only = null;
       var coarse = !!openTheme && only === null, single = only !== null;
       var T = D.themes, NS = "http://www.w3.org/2000/svg", uid = "rmap" + Math.random().toString(36).slice(2, 8);
-      var GAP = { strand: 20, theme: 12, paper: 4 }, INK = "#1f2a30", LIGHT = "#ffffff", BG = "#ffffff";
+      var GAP = { strand: 20, theme: 12, paper: 4 }, INK = "#1f2a30", LIGHT = "#ffffff";
       var mk = function (tag, cls, txt, up) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; if (up) up.appendChild(e); return e; };
       var root = mk("div", "rmap-part", null, host);
+      // every paper at once: no wider than the names need, about 820 px for 21 papers, more for a longer list
+      if (!openTheme) root.style.maxWidth = Math.round(Math.max(640, 820 * Math.sqrt(D.papers.length / 21))) + "px";
       var top = mk("div", "rmap-edge", null, root);
       var svg = el("svg", { class: "rmap-cells", role: "group", "aria-label": single ? T[only].name + ": one cell for each paper" : "Map of " + D.papers.length + " papers, " + (coarse ? "one area for each theme" : "one cell each, grouped by theme") }, root);
       var bottom = mk("div", "rmap-edge", null, root);
@@ -218,7 +220,6 @@
           el("rect", { width: 8, height: 8, style: "fill:" + pale(k) }, d);
           [2, 6].forEach(function (z) { el("circle", { cx: z, cy: z, r: 1.05, style: "fill:" + color[k] + ";opacity:.38" }, d); });
         });
-        el("path", { class: "rmap-bound", d: path(omega) }, svg);
         seams(el("g", { class: "rmap-seams" }, svg));
         var inner = region(4.5, 120);
         cells = P.map(function (p, i) {
@@ -313,7 +314,7 @@
         var here1 = function (p) { return coarse ? P.some(function (q) { return q.k === p.k && okHere(q.f); }) : okHere(p.f); };
         P.forEach(function (p, i) {
           var o = cells[i], main = i === one, near = one !== null && !main && kin[one][i];
-          var full = p.status === "pub" && !coarse ? p.shade : color[p.k], c = near ? mix(full, BG, 0.72) : full, textured = !near && o.over;
+          var full = p.status === "pub" && !coarse ? p.shade : color[p.k], c = full, textured = !!o.over;
           o.g.setAttribute("class", "rmap-cell" + (main ? " rmap-main" : near ? " rmap-near" : one !== null ? " rmap-gone" : inGroup && !inGroup(p) || !here1(p) ? " rmap-back" : ""));
           o.g.setAttribute("aria-pressed", !!pin && pin.paper === i);
           o.base.style.fill = c;
@@ -465,7 +466,7 @@
         // one screen for the themes; an open theme is as tall as its papers need
         if (coarse) H = Math.round(tall ? W * 1.7 : Math.max(380, Math.min(560, W * 0.52)));
         else if (single) H = Math.round(tall ? Math.max(W * 0.95, W * 0.31 * N) : Math.max(400, Math.min(540, W * 0.5)) * (N < 6 ? 0.85 : Math.max(1, N / 12)));
-        else H = Math.round(tall ? W * 1.85 * Math.max(1, N / 16) : Math.max(440, Math.min(560, W * 0.62)) * Math.max(1, N / 20));
+        else H = Math.round(tall ? W * 1.45 * Math.max(1, N / 16) : Math.max(W * 0.5, Math.min(440 * Math.max(1, N / 20), 14000 * N / W)));
         family = getComputedStyle(root).fontFamily || family;
         solve(); omega = region(0, 120); edges(); reserve(); build();
       };

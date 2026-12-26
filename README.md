@@ -136,7 +136,7 @@ themes:
 ![Three themes sharing one oval; every paper is a cell with its name in it](assets/option-partition.png)
 
 With `layout: partition`, the papers fill one oval, a cell each, so a reader sees what every paper is
-about without pointing. Point at a cell, and only that paper and the ones it is linked to stay; its
+about without pointing. Point at a cell, and the papers it is not linked to fade; its
 details show under the map. It reads best with up to about 25 papers; the map grows taller with more.
 
 - `label:` in `papers.yaml` is the name in the cell (without one, the `handle` or the start of the title).

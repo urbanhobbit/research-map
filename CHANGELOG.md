@@ -4,6 +4,11 @@ The version number is in `build.py` (`VERSION`) and on the first line of the `re
 A bug fix raises the last number (1.0.1), a new feature or option the middle one (1.1.0), and a change
 that needs edits to your `papers.yaml` or `themes.yaml` the first one (2.0.0).
 
+## 1.3.1 (2026-12-25)
+
+- `layout: partition`: the papers not linked to the one you point at fade instead of vanishing, and the linked ones keep their colors.
+- `layout: partition`: the map takes less room: 820 by 410 pixels for the 21 example papers, down from 1080 by 588 on a wide screen, and a quarter shorter on a phone. It still grows with the number of papers.
+
 ## 1.3.0 (2026-12-25)
 
 - `links: links.yaml` in `themes.yaml`: the links come from a file you write, each with its reason, instead of from shared words. A paper's card then lists its linked papers and what connects them. The README has a request that lets an AI assistant draft the file from your full papers and research statement. (Letting an AI read the research statement to find links is Jonathan Libgober's idea.) A map without the setting draws as before.
