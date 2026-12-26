@@ -68,7 +68,7 @@ and move papers until the groups feel right:
 
 ## Options
 
-Seven settings change how the map looks. Each is off unless you turn it on. The demo page shows the
+Eight settings change how the map looks. Each is off unless you turn it on. The demo page shows the
 same made-up papers with these settings, in five tabs.
 
 | Option | Where | What it does | Example |
@@ -79,6 +79,7 @@ same made-up papers with these settings, in five tabs.
 | `layout: partition` | `themes.yaml` | The papers fill one oval, a cell each, with the paper's name in its cell | [live](https://teaching.yiqingxu.org/research-map/#partition) · [file](examples/partition-themes.yaml) |
 | `open: themes` | `themes.yaml`, with `sketch:` on papers in `papers.yaml` | The partition starts from the themes; a click opens one theme's papers, with a small drawing of each idea | [live](https://teaching.yiqingxu.org/research-map/#themes) · [file](examples/themes-first-themes.yaml) |
 | `where: all` | `themes.yaml`, with `where:` on papers in `papers.yaml` | Buttons above the map light up the papers set in one place | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
+| `links: links.yaml` | `themes.yaml` | The links come from a file you write, and each card says what connects the papers (see [Links from reading](#links-from-reading-links)) | [live](https://teaching.yiqingxu.org/research-map/) · [file](examples/links.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
 
 ### Overlapping circles: `layout: overlap`
@@ -190,9 +191,10 @@ have it.
 
 ## How papers are linked
 
-Two papers are linked when their titles and abstracts use the same distinctive words. Each paper is
-linked to its three closest papers, if they are close enough. (The measure is TF-IDF cosine
-similarity, which weighs words by how rare they are across your papers.)
+Unless you list the links yourself ([below](#links-from-reading-links)), two papers are linked when
+their titles and abstracts use the same distinctive words. Each paper is linked to its three closest
+papers, if they are close enough. (The measure is TF-IDF cosine similarity, which weighs words by how
+rare they are across your papers.)
 
 Words can mislead, so `themes.yaml` lets you fix links by hand:
 
@@ -203,8 +205,8 @@ Words can mislead, so `themes.yaml` lets you fix links by hand:
 ### Links from reading: `links:`
 
 Shared words are a weak guide. They can link two papers that both say "network" and miss a paper that
-applies another one's method under a different name. If you can, list the links yourself, from what the
-papers do, in a file next to `papers.yaml`:
+applies another one's method under a different name. If you can, list the
+links yourself, from what the papers do, in a file next to `papers.yaml`:
 
 ```yaml
 # links.yaml: [paper, paper, what connects them], and strong for the closest ones
@@ -227,7 +229,9 @@ abstracts, and your research statement if you have one, since it says how you co
 > give the reason in at most nine plain words that a reader would understand. Mark a pair strong if one
 > cannot be explained well without the other. Answer in the format of links.yaml, with the quotes as comments.
 
-Check the quotes, and delete what you would not say yourself.
+Check the quotes, and delete what you would not say yourself. For a long list of papers, a second
+opinion helps: in a new conversation, ask for a rating from 0 to 3 of every pair, with some random pairs
+mixed in and no word on where the pairs came from. Look again at the pairs where the two disagree.
 
 ## Build it on your computer
 
