@@ -1066,21 +1066,16 @@ DEMOS = [("bubbles", "Bubbles", "themes.yaml", "", "The default look, with links
          ("partition", "Partition", "examples/partition-themes.yaml", "partition",
           "<code>layout: partition</code> in themes.yaml: every paper is a cell with its name in it. Point at a cell "
           "to see only that paper and the ones it is linked to.",
-          f"Source: {JL}'s map of his papers.", None),
-         ("themes", "Partition, theme by theme", "examples/themes-first-themes.yaml", "themes",
-          "<code>layout: partition</code> with <code>open: themes</code> in themes.yaml: the map starts from the "
-          "themes, and a click opens one. <code>sketch:</code> in papers.yaml puts a small drawing of the idea "
-          "above a paper's name.",
-          f"Source: {JL}'s map, with a first view for many papers and the sketches added by {YX}.", None)]
+          f"Source: {JL}'s map of his papers.", None)]
 
 
 def demo(out):
     """Build each look (its script in its own folder) and one index.html with a tab for each. The old
-    addresses overlap/, beside/ and network/ forward to their tabs (beside/ to the overlap tab, which now
-    shows both)."""
+    addresses overlap/, beside/, network/ and themes/ forward to their tabs (beside/ to the overlap tab,
+    which now shows both; themes/, a tab until 2026-12-25, to the partition tab)."""
     for key, name, themes, sub, _, _, extra in DEMOS:
         build(HERE / "papers.yaml", HERE / themes, out / sub, extra)
-        for old in ([sub, "beside"] if key == "overlap" else [sub] if sub else []):
+        for old in ([sub, "beside"] if key == "overlap" else [sub, "themes"] if key == "partition" else [sub] if sub else []):
             (out / old).mkdir(parents=True, exist_ok=True)
             (out / old / "index.html").write_text(
                 f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../#{key}">'
@@ -1109,7 +1104,7 @@ TABS_CSS = """  .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom:
 """
 
 TABS_JS = """<script>
-(function () {  // tabs; the address ends in #overlap or #network to open that tab (#beside: the overlap tab)
+(function () {  // tabs; the address ends in #overlap or #network to open that tab (#beside: the overlap tab, #themes: partition)
   var tabs = document.querySelectorAll("[data-tab]");
   var show = function (k) {
     tabs.forEach(function (t) {
@@ -1121,7 +1116,7 @@ TABS_JS = """<script>
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { show(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
   });
-  var pick = function () { var k = location.hash.slice(1); if (k === "beside") k = "overlap"; show(document.getElementById("panel-" + k) ? k : tabs[0].dataset.tab); };
+  var pick = function () { var k = location.hash.slice(1); if (k === "beside") k = "overlap"; if (k === "themes") k = "partition"; show(document.getElementById("panel-" + k) ? k : tabs[0].dataset.tab); };
   window.addEventListener("hashchange", pick);
   pick();
 })();

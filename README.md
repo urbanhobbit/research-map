@@ -68,8 +68,8 @@ and move papers until the groups feel right:
 
 ## Options
 
-Eight settings change how the map looks. Each is off unless you turn it on. The demo page shows the
-same made-up papers with these settings, in five tabs.
+Eight settings change how the map looks. Each is off unless you turn it on. The demo page shows
+all but `open: themes` on the same made-up papers, in four tabs.
 
 | Option | Where | What it does | Example |
 |---|---|---|---|
@@ -77,7 +77,7 @@ same made-up papers with these settings, in five tabs.
 | `timeline: beside` | `themes.yaml` | The map and the timeline sit side by side on a wide screen | [live](https://teaching.yiqingxu.org/research-map/#overlap) · [file](examples/beside-themes.yaml) |
 | `layout: network` | `themes.yaml` | Each theme is a hub, each paper hangs from its hub on a line, a few words under its dot | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `layout: partition` | `themes.yaml` | The papers fill one oval, a cell each, with the paper's name in its cell | [live](https://teaching.yiqingxu.org/research-map/#partition) · [file](examples/partition-themes.yaml) |
-| `open: themes` | `themes.yaml`, with `sketch:` on papers in `papers.yaml` | The partition starts from the themes; a click opens one theme's papers, with a small drawing of each idea | [live](https://teaching.yiqingxu.org/research-map/#themes) · [file](examples/themes-first-themes.yaml) |
+| `open: themes` | `themes.yaml`, with `sketch:` on papers in `papers.yaml` | The partition starts from the themes; a click opens one theme's papers, with a small drawing of each idea | [picture](#one-theme-at-a-time-with-sketches-open-themes) · [file](examples/themes-first-themes.yaml) |
 | `where: all` | `themes.yaml`, with `where:` on papers in `papers.yaml` | Buttons above the map light up the papers set in one place | [live](https://teaching.yiqingxu.org/research-map/#network) · [file](examples/network-themes.yaml) |
 | `links: links.yaml` | `themes.yaml` | The links come from a file you write, and each card says what connects the papers (see [Links from reading](#links-from-reading-links)) | [live](https://teaching.yiqingxu.org/research-map/) · [file](examples/links.yaml) |
 | `posted: 2022` | a paper in `papers.yaml` | The timeline also shows the year a published paper first came out | [live](https://teaching.yiqingxu.org/research-map/) (Timeline) |
